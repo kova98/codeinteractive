@@ -3,6 +3,7 @@
 import { ChapterSelector } from '@/app/demo/chapter-selector';
 import { PartSelector } from '@/app/demo/part-selector';
 import * as React from 'react';
+import Editor from '@/components/editor';
 
 export default function Demo() {
   const [part, setPart] = React.useState(1);
@@ -46,7 +47,7 @@ export default function Demo() {
           </div>
         </div>
         <div className={'col-span-1 bg-gray-100'}>
-          <h1>editor</h1>
+          <Editor />
         </div>
       </div>
     </>
