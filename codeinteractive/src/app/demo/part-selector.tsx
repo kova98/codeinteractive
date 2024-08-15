@@ -7,38 +7,10 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { parts } from '@/app/demo/parts';
 
-const parts = [
-  {
-    value: 1,
-    chapter: 1,
-    label: '1. Benefits Of Unit Testing',
-  },
-  {
-    value: 2,
-    chapter: 1,
-    label: '2. Unit Testing Best Practices',
-  },
-  {
-    value: 3,
-    chapter: 1,
-    label: '3. Unit Testing Frameworks',
-  },
-  {
-    value: 4,
-    chapter: 1,
-    label: '4. Unit Testing Tools',
-  },
-  {
-    value: 5,
-    chapter: 1,
-    label: '5. Unit Testing Conclusion',
-  },
-];
-
-export function PartSelector() {
+export function PartSelector({ part, setPart }) {
   const [open, setOpen] = React.useState(false);
-  const [part, setPart] = React.useState(1);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
