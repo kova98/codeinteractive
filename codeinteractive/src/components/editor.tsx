@@ -6,22 +6,27 @@ import axios from 'axios';
 const MonacoEditor = dynamic(() => import('@monaco-editor/react'), { ssr: false });
 
 async function sendRequest(type, request) {
-  let endPoint = 'http://localhost:5280';
+  let endPoint = 'http://localhost:5000';
   switch (type) {
     case 'complete':
-      endPoint += '/completion/complete';
+      endPoint += '/completion';
       break;
     case 'signature':
-      endPoint += '/completion/signature';
+      endPoint += 'signature';
       break;
     case 'hover':
-      endPoint += '/completion/hover';
+      endPoint += 'hover';
       break;
     case 'codeCheck':
-      endPoint += '/completion/codeCheck';
+      endPoint += 'codeCheck';
       break;
   }
-  return await axios.post(endPoint, JSON.stringify(request));
+  const config = {
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  };
+  return await axios.post(endPoint, JSON.stringify(request), config);
 }
 
 const setupCSharpLanguage = () => {
@@ -43,19 +48,18 @@ const Editor = ({ initialCode }) => {
           Position: model.getOffsetAt(position),
         };
 
-        let resultQ = await sendRequest('complete', request);
-        console.log(resultQ);
-        for (let elem of resultQ.data) {
+        let result = await sendRequest('complete', request);
+        for (let elem of result.data) {
           suggestions.push({
             label: {
-              label: elem.Suggestion,
-              description: elem.Description,
+              label: elem.suggestion,
+              description: elem.description,
             },
             kind: monaco.languages.CompletionItemKind.Function,
-            insertText: elem.Suggestion,
+            insertText: elem.suggestion,
           });
         }
-
+        console.log(suggestions);
         return { suggestions: suggestions };
       },
     });
