@@ -4,18 +4,18 @@ import { ChapterSelector } from '@/app/demo/chapter-selector';
 import { PartSelector } from '@/app/demo/part-selector';
 import * as React from 'react';
 import dynamic from 'next/dynamic';
+import { Button } from '@/components/ui/button';
+import { run } from '@/lib/api-provider';
+import { useEffect } from 'react';
+import Editor from '@/components/editor';
 
 export default function Demo() {
   const [part, setPart] = React.useState(1);
-  const Editor = dynamic(() => import('@/components/editor'), { ssr: false });
+  const [output, setOutput] = React.useState('');
+  // const Editor = dynamic(() => import('@/components/editor'), { ssr: false });
   const initialCode = `
   public class CarService
-  {
-    public string[] GetModels(string make)
-    {
-        Console.WriteLine("Hello World");
-    }
-  
+  {  
     public string[] GetModels(string make) => make switch
     {
       "Honda" => new[] { "Civic", "Accord", "CR-V" },
@@ -25,6 +25,14 @@ export default function Demo() {
     };
   }
   `;
+  async function runCode(e) {
+    const codeText = document.querySelector('.monaco-scrollable-element').textContent;
+
+    // const model = this.refs.monaco.editor.getModel();
+    // const value = model.getValue();
+    const result = await run(codeText);
+    setOutput(result);
+  }
 
   return (
     <>
@@ -66,6 +74,14 @@ export default function Demo() {
         </div>
         <div className={'col-span-1 bg-gray-100'}>
           <Editor initialCode={initialCode} />
+          <ul>
+            {output.split('\n').map((line, index) => (
+              <li key={index}>{line}</li>
+            ))}
+          </ul>
+          <div className={'flex flex-row'}>
+            <Button onClick={runCode}>Run</Button>
+          </div>
         </div>
       </div>
     </>

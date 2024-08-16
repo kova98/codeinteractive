@@ -5,22 +5,8 @@ import axios from 'axios';
 
 const MonacoEditor = dynamic(() => import('@monaco-editor/react'), { ssr: false });
 
-async function sendRequest(type, request) {
-  let endPoint = 'http://localhost:5000';
-  switch (type) {
-    case 'complete':
-      endPoint += '/completion';
-      break;
-    case 'signature':
-      endPoint += 'signature';
-      break;
-    case 'hover':
-      endPoint += 'hover';
-      break;
-    case 'codeCheck':
-      endPoint += 'codeCheck';
-      break;
-  }
+async function complete(request) {
+  const endPoint = 'http://localhost:5000/completion';
   const config = {
     headers: {
       'Content-Type': 'application/json',
@@ -29,14 +15,9 @@ async function sendRequest(type, request) {
   return await axios.post(endPoint, JSON.stringify(request), config);
 }
 
-const setupCSharpLanguage = () => {
-  // Optionally add auto-completion, hover, and other language features.
-};
-
 const Editor = ({ initialCode }) => {
   const handleEditorDidMount = (editor, monaco) => {
     monaco.languages.register({ id: 'csharp' });
-    console.log('test');
     monaco.languages.registerCompletionItemProvider('csharp', {
       triggerCharacters: ['.', ' '],
       provideCompletionItems: async (model, position, context, token) => {
@@ -48,7 +29,7 @@ const Editor = ({ initialCode }) => {
           Position: model.getOffsetAt(position),
         };
 
-        let result = await sendRequest('complete', request);
+        let result = await complete(request);
         for (let elem of result.data) {
           suggestions.push({
             label: {
@@ -70,7 +51,7 @@ const Editor = ({ initialCode }) => {
   };
 
   return (
-    <MonacoEditor height="100%" language="csharp" value={initialCode} theme="vs-dark" onMount={handleEditorDidMount} />
+    <MonacoEditor height="80%" language="csharp" value={initialCode} theme="vs-dark" onMount={handleEditorDidMount} />
   );
 };
 
