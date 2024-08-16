@@ -3,16 +3,34 @@
 import { ChapterSelector } from '@/app/demo/chapter-selector';
 import { PartSelector } from '@/app/demo/part-selector';
 import * as React from 'react';
-import Editor from '@/components/editor';
+import dynamic from 'next/dynamic';
 
 export default function Demo() {
   const [part, setPart] = React.useState(1);
+  const Editor = dynamic(() => import('@/components/editor'), { ssr: false });
+  const initialCode = `
+  public class CarService
+  {
+    public string[] GetModels(string make)
+    {
+        Console.WriteLine("Hello World");
+    }
+  
+    public string[] GetModels(string make) => make switch
+    {
+      "Honda" => new[] { "Civic", "Accord", "CR-V" },
+      "Tesla" => new[] { "Model S", "Model Y" },
+      "Ford" => new[] { "Mustang" },
+      _ => throw new ArgumentException("Invalid car make", nameof(make))
+    };
+  }
+  `;
 
   return (
     <>
       <div className={'grid grid-cols-2 h-screen p-5'}>
         <div className={'col-span-1  flex-col'}>
-          <div className={'flex flex-row gap-3'}>
+          <div className={'flex flex-wrap gap-3'}>
             <ChapterSelector />
             <PartSelector part={part} setPart={setPart} />
           </div>
@@ -47,7 +65,7 @@ export default function Demo() {
           </div>
         </div>
         <div className={'col-span-1 bg-gray-100'}>
-          <Editor />
+          <Editor initialCode={initialCode} />
         </div>
       </div>
     </>
