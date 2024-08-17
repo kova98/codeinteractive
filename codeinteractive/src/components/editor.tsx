@@ -15,13 +15,12 @@ async function complete(request) {
   return await axios.post(endPoint, JSON.stringify(request), config);
 }
 
-const Editor = ({ initialCode }) => {
+const Editor = ({ initialCode, height }) => {
   const handleEditorDidMount = (editor, monaco) => {
     monaco.languages.register({ id: 'csharp' });
     monaco.languages.registerCompletionItemProvider('csharp', {
       triggerCharacters: ['.', ' '],
       provideCompletionItems: async (model, position, context, token) => {
-        console.log('model', model);
         let suggestions = [];
 
         let request = {
@@ -40,7 +39,6 @@ const Editor = ({ initialCode }) => {
             insertText: elem.suggestion,
           });
         }
-        console.log(suggestions);
         return { suggestions: suggestions };
       },
     });
@@ -51,7 +49,13 @@ const Editor = ({ initialCode }) => {
   };
 
   return (
-    <MonacoEditor height="80%" language="csharp" value={initialCode} theme="vs-dark" onMount={handleEditorDidMount} />
+    <MonacoEditor
+      height={height}
+      language="csharp"
+      value={initialCode}
+      theme="vs-dark"
+      onMount={handleEditorDidMount}
+    />
   );
 };
 
