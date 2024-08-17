@@ -5,16 +5,16 @@ import { CodeSnippet } from '@/app/demo/code-snippet';
 
 export const Part2: React.FC = () => {
   const codeSnippet = `
-  public class CarServiceTests
+public class CarServiceTests
+{
+  [Fact]
+  public void GetModels_ReturnsModelsForHonda()
   {
-    [Fact]
-    public void GetModels_ReturnsModelsForHonda()
-    {
-      var service = new CarService();
-      var result = service.GetModels("Honda");
-      Assert.Contains("Civic", result);
-    }
+    var service = new CarService();
+    var result = service.GetModels("Honda");
+    Assert.Contains("Civic", result);
   }
+}
   `;
 
   return (

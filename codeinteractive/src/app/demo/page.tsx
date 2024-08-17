@@ -47,6 +47,7 @@ const Demo: React.FC = () => {
     const nextPartIndex = parts.findIndex((p) => p.value === part) + 1;
     if (nextPartIndex < parts.length) {
       setPart(parts[nextPartIndex].value);
+      setOutput('');
     }
   };
 

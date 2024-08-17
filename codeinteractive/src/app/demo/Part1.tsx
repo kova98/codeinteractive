@@ -5,16 +5,16 @@ import { CodeSnippet } from '@/app/demo/code-snippet';
 
 export const Part1: React.FC = () => {
   const codeSnippet = `
-  public class CarService
-  {  
-    public string[] GetModels(string make) => make switch
-    {
-      "Honda" => new[] { "Civic", "Accord", "CR-V" },
-      "Tesla" => new[] { "Model S", "Model Y" },
-      "Ford" => new[] { "Mustang" },
-      _ => throw new ArgumentException("Invalid car make", nameof(make))
-    };
-  }
+public class CarService
+{  
+  public string[] GetModels(string make) => make switch
+  {
+    "Honda" => new[] { "Civic", "Accord", "CR-V" },
+    "Tesla" => new[] { "Model S", "Model Y" },
+    "Ford" => new[] { "Mustang" },
+    _ => throw new ArgumentException("Invalid car make", nameof(make))
+  };
+}
   `;
 
   return (
