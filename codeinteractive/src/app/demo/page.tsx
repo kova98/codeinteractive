@@ -8,6 +8,7 @@ import { run } from '@/lib/api-provider';
 import { useState, useEffect, useCallback } from 'react';
 import Editor from '@/components/editor';
 import { parts } from '@/app/demo/parts';
+import { ChevronRight } from 'lucide-react';
 // Import other parts as needed
 
 const Demo: React.FC = () => {
@@ -53,6 +54,12 @@ const Demo: React.FC = () => {
     return parts.find((p) => p.value === part)?.comp;
   };
 
+  function getPartLabel(number: number) {
+    const label = parts.find((p) => p.value === number)?.label;
+    const trimmed = label?.replace(/^[0-9.]+/, '');
+    return trimmed;
+  }
+
   return (
     <div className="grid grid-cols-2 h-screen p-5">
       <div className="col-span-1 flex-col">
@@ -77,6 +84,8 @@ const Demo: React.FC = () => {
           </Button>
           <Button onClick={goToNextPart} disabled={part >= parts.length}>
             Next
+            {/*{getPartLabel(part + 1)}*/}
+            {/*<ChevronRight className="h-4 w-4 ml-1" />*/}
           </Button>
         </div>
       </div>

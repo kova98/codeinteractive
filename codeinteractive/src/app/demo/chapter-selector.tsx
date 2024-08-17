@@ -11,23 +11,23 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 const chapters = [
   {
     value: 1,
-    label: 'Ch 1: Introduction',
+    label: 'Chapter 1: Introduction',
   },
   {
     value: 2,
-    label: 'Ch 2: Getting Started',
+    label: 'Chapter 2: Getting Started',
   },
   {
     value: 3,
-    label: 'Ch 3: Basic Concepts',
+    label: 'Chapter 3: Basic Concepts',
   },
   {
     value: 4,
-    label: 'Ch 4: Advanced Topics',
+    label: 'Chapter 4: Advanced Topics',
   },
   {
     value: 5,
-    label: 'Ch 5: Conclusion',
+    label: 'Chapter 5: Conclusion',
   },
 ];
 

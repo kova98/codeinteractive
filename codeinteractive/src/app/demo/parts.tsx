@@ -1,6 +1,6 @@
 import { Part1 } from '@/app/demo/parts/Part1';
-import { Part2 } from '@/app/demo/parts/Part2';
 import { Part3 } from '@/app/demo/parts/Part3';
+import { Part2 } from '@/app/demo/parts/Part2';
 import { Part4 } from '@/app/demo/parts/Part4';
 import { Part5 } from '@/app/demo/parts/Part5';
 import { Part6 } from '@/app/demo/parts/Part6';
@@ -16,8 +16,25 @@ export const parts = [
   {
     value: 2,
     chapter: 1,
-    label: '1.2. The Testing Framework — xUnit',
+    label: '1.2. Example Project',
     comp: <Part2 />,
+    initialCode: `
+public class CarService
+{
+    public string[] GetModels(string make) => make switch
+    {
+        "Honda" => new[] { "Civic", "Accord", "CR-V" },
+        "Tesla" => new[] { "Model S", "Model Y" },
+        "Ford" => new[] { "Mustang" },
+        _ => throw new ArgumentException("Invalid car make", nameof(make))
+    };
+}`.trim(),
+  },
+  {
+    value: 3,
+    chapter: 1,
+    label: '1.3. The Testing Framework — xUnit',
+    comp: <Part3 />,
     initialCode: `
 public class UnitTest1
 {
@@ -30,61 +47,30 @@ public class UnitTest1
   `.trim(),
   },
   {
-    value: 3,
-    chapter: 1,
-    label: '1.3. Example Project Setup',
-    comp: <Part3 />,
-    initialCode: `
-var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddScoped<CarService>();
-var app = builder.Build();
-app.MapGet("/cars/{make}/models", (string make, CarService cs) => cs.GetModels(make));
-app.Run();
-
-public class CarService
-{
-  public string[] GetModels(string make) => make switch
-  {
-    "Honda" => new[] { "Civic", "Accord", "CR-V" },
-    "Tesla" => new[] { "Model S", "Model Y" },
-    "Ford" => new[] { "Mustang" },
-    _ => throw new ArgumentException("Invalid car make", nameof(make))
-  };
-}`.trim(),
-  },
-  {
     value: 4,
     chapter: 1,
     label: '1.4. Creating the Test Project',
     comp: <Part4 />,
     initialCode: `
-dotnet new xunit -o YourProject.Tests
-dotnet sln add YourProject.Tests
+// Given
 
-public class UnitTest1
-{
-  [Fact]
-  public void Test1()
-  { }
-}`.trim(),
+// When
+
+// Then
+    
+    `.trim(),
   },
   {
     value: 5,
     chapter: 1,
-    label: '1.5. Writing and Running Your First Test',
+    label: '1.5. Your First Test',
     comp: <Part5 />,
     initialCode: `
-public class CarServiceTests
-{
-  [Fact]
-  public void GetModels_Ford_ReturnsMustang()
-  {
-    var carService = new CarService();
-    var models = carService.GetModels("Ford");
-    Assert.Single(models);
-    Assert.Single(models, "Mustang");
-  }
-}`.trim(),
+// Given a CarService
+
+// When GetModels is called with the parameter "Ford"
+
+// Then we should get a list containing one item - "Mustang"`.trim(),
   },
   {
     value: 6,

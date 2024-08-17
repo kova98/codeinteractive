@@ -1,44 +1,32 @@
 'use client';
 
 import * as React from 'react';
-import { TypographyH2, TypographyH3, TypographyInlineCode, TypographyP } from '@/app/demo/typography-components';
+import { TypographyH2, TypographyInlineCode, TypographyP } from '@/app/demo/typography-components';
 import { CodeSnippet } from '@/app/demo/code-snippet';
 
 export const Part2: React.FC = () => {
   const codeSnippet = `
-public class UnitTest1
+public class CarService
 {
-  [Fact]
-  public void Test1()
-  { 
-  
-  }
-} 
-  `.trim();
+    public string[] GetModels(string make) => make switch
+    {
+        "Honda" => new[] { "Civic", "Accord", "CR-V" },
+        "Tesla" => new[] { "Model S", "Model Y" },
+        "Ford" => new[] { "Mustang" },
+        _ => throw new ArgumentException("Invalid car make", nameof(make))
+    };
+}`.trim();
 
   return (
     <div>
-      <TypographyH2>The Testing Framework — xUnit</TypographyH2>
-      <TypographyP>
-        As we’re only covering the basics, the only thing we need is a <strong>testing framework</strong> to{' '}
-        <strong>run our tests</strong> and write <strong>basic assertions</strong>.
-      </TypographyP>
-      <TypographyP>
-        The most popular testing framework in the .NET ecosystem is <strong>xUnit</strong>. It’s free, open source, has
-        a long history, and a big community. This is what we will be using.
-      </TypographyP>
-      <TypographyH3>Creating a Test Project</TypographyH3>
-      <TypographyP>To create a test project, you can use the following command in your terminal:</TypographyP>
-      <br />
-      <TypographyInlineCode>dotnet new xunit -o YourProject.Tests</TypographyInlineCode>
-      <br />
-      <TypographyInlineCode>dotnet sln add YourProject.Tests</TypographyInlineCode>
-      <br />
-      <TypographyP>
-        This will create a new project with the xUnit template and add it to your solution. You will see that the
-        following class has been generated.
-      </TypographyP>
+      <TypographyH2>Example Project</TypographyH2>
+      <TypographyP>Consider the following example of a simple Car Service:</TypographyP>
       <CodeSnippet code={codeSnippet} />
+      <TypographyP>
+        The service has a single method, <TypographyInlineCode>GetModels</TypographyInlineCode>, which returns an array
+        of models for a given car make.
+      </TypographyP>
+      <TypographyP>This is what we will be testing.</TypographyP>
     </div>
   );
 };

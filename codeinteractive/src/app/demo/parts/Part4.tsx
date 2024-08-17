@@ -1,37 +1,54 @@
 'use client';
 
 import * as React from 'react';
-import { TypographyH2, TypographyP } from '@/app/demo/typography-components';
-import { CodeSnippet } from '@/app/demo/code-snippet';
+import { TypographyH2, TypographyH3, TypographyList, TypographyP } from '@/app/demo/typography-components';
 
 export const Part4: React.FC = () => {
-  const codeSnippet = `
-dotnet new xunit -o YourProject.Tests
-dotnet sln add YourProject.Tests
-`.trim();
-
-  const generatedTestCode = `
-public class UnitTest1
-{
-  [Fact]
-  public void Test1()
-  { }
-}
-`.trim();
-
   return (
     <div>
-      <TypographyH2>Creating the Test Project</TypographyH2>
+      <TypographyH2>Fact</TypographyH2>
       <TypographyP>
-        Let’s create the test project! First, make sure you’ve installed the latest .NET SDK. Then, starting in your
-        solution folder, execute the following commands:
+        Every test method in xUnit is decorated with either a <strong>Fact</strong> or a <strong>Theory</strong>{' '}
+        attribute, which are used by xUnit to discover tests in our solution.
       </TypographyP>
-      <CodeSnippet code={codeSnippet} />
       <TypographyP>
-        This will create a new project with the xUnit template and add it to your solution. You will see that the
-        following class has been generated:
+        Theories are beyond the scope of this guide. For now, it’s enough to mention that they’re used to write
+        parameterized tests. In this chapter, we will be focusing on simple Facts.
       </TypographyP>
-      <CodeSnippet code={generatedTestCode} />
+      <TypographyH3>Defining Test Cases</TypographyH3>
+      <TypographyP>
+        The behaviors we test are often referred to as test cases. When defining test cases, we follow a simple pattern:
+      </TypographyP>
+      <TypographyList>
+        <li>
+          <strong>Given</strong> these conditions
+        </li>
+        <li>
+          <strong>When</strong> this action is performed
+        </li>
+        <li>
+          <strong>Then</strong> this result will occur
+        </li>
+      </TypographyList>
+
+      <TypographyP>
+        The Given/When/Then pattern is more often referred to as <strong>AAA</strong>:
+      </TypographyP>
+      <TypographyList>
+        <li>
+          <strong>Arrange</strong> the initial state
+        </li>
+        <li>
+          <strong>Act</strong> on the behavior
+        </li>
+        <li>
+          <strong>Assert</strong> the result
+        </li>
+      </TypographyList>
+      <TypographyP>
+        I prefer calling it the Given/When/Then pattern as it seems more natural, but they’re essentially the same
+        thing.
+      </TypographyP>
     </div>
   );
 };
