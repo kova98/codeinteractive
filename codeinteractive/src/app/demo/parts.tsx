@@ -78,14 +78,17 @@ public class UnitTest1
     label: '1.6. Detecting Regressions',
     comp: <Part6 />,
     initialCode: `
-public string[] GetModels(string make) => make switch
+public class CarService
 {
-  "Honda" => new[] { "Civic", "Accord", "CR-V" },
-  "Tesla" => new[] { "Model S", "Model Y" },
-  "Ford" => new[] { "Mustnag" }, // Typo introduced
-  "Skoda" => new[] { "Fabia", "Octavia" },
-  _ => throw new ArgumentException("Invalid car make", nameof(make))
-};`.trim(),
+    public string[] GetModels(string make) => make switch
+    {
+        "Honda" => new[] { "Civic", "Accord", "CR-V" },
+        "Tesla" => new[] { "Model S", "Model Y" },
+        "Ford" => new[] { "Mustnag" }, // Typo introduced
+        "Skoda" => new[] { "Fabia", "Octavia" },
+        _ => throw new ArgumentException("Invalid car make", nameof(make))
+    };
+}`.trim(),
   },
   // Additional parts can be added as needed
 ];

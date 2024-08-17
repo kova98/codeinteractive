@@ -28,7 +28,10 @@ public class UnitTest1
         a long history, and a big community. This is what we will be using.
       </TypographyP>
       <TypographyH3>Creating a Test Project</TypographyH3>
-      <TypographyP>To create a test project, you can use the following command in your terminal:</TypographyP>
+      <TypographyP>
+        This guide sets up the test project for you, but in a real-world scenario, you would have to create it yourself.
+        To create a test project, you can use the following command in your terminal:
+      </TypographyP>
       <br />
       <TypographyInlineCode>dotnet new xunit -o YourProject.Tests</TypographyInlineCode>
       <br />

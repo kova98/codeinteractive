@@ -45,7 +45,7 @@ public class CarServiceTests
         the second one asserts that that item is “Mustang”.
       </TypographyP>
       <TypographyP>
-        Try running the test by copying it into the editor and hitting the <b>Run</b> button.
+        Try running the test by copying it into the editor and hitting the <b>Run Tests</b> button.
       </TypographyP>
     </div>
   );

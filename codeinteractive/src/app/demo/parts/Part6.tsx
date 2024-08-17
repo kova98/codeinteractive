@@ -25,7 +25,7 @@ public string[] GetModels(string make) => make switch
       </TypographyP>
       <CodeSnippet code={codeSnippet} />
       <TypographyP>
-        After running the tests again, you get a nice, descriptive message telling you exactly what you broke:
+        Try running the tests again. You should see that the test fails, and a nice descriptive message telling you why.
       </TypographyP>
     </div>
   );
