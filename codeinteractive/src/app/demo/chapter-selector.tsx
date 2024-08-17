@@ -51,7 +51,7 @@ export function ChapterSelector() {
               {chapters.map((chapter) => (
                 <CommandItem
                   key={chapter.value}
-                  value={chapter.value}
+                  value={chapter.value.toString()}
                   onSelect={(currentValue) => {
                     setChapter(chapter.value);
                     setOpen(false);
