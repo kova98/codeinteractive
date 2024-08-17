@@ -7,6 +7,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/co
 import { buttonVariants } from './ui/button';
 import { Menu } from 'lucide-react';
 import { ModeToggle } from './mode-toggle';
+import Image from 'next/image';
 
 interface RouteProps {
   href: string;
@@ -29,18 +30,16 @@ export const Navbar = () => {
   return (
     <header className="sticky border-b-[1px] top-0 z-40 w-full bg-white dark:border-b-slate-700 dark:bg-background">
       <NavigationMenu className="mx-auto">
-        <NavigationMenuList className="container h-14 px-4 w-screen flex justify-between ">
-          <NavigationMenuItem className="font-bold flex">
+        <NavigationMenuList className="container h-14 px-4 w-screen flex justify-end md:justify-center">
+          <NavigationMenuItem className="font-bold flex absolute left-2">
             <a rel="noreferrer noopener" href="/" className="ml-2 font-bold text-xl flex">
-              {/* logo icon */}
+              <Image src={`/logo.png`} alt={'logo'} width="32" height="32" className={'mr-3'} />
               Code Interactive
             </a>
           </NavigationMenuItem>
 
           {/* mobile */}
           <span className="flex md:hidden">
-            <ModeToggle />
-
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger className="px-2">
                 <Menu className="flex md:hidden h-5 w-5" onClick={() => setIsOpen(true)}>
@@ -84,10 +83,6 @@ export const Navbar = () => {
               </a>
             ))}
           </nav>
-
-          <div className="hidden md:flex gap-2">
-            <ModeToggle />
-          </div>
         </NavigationMenuList>
       </NavigationMenu>
     </header>

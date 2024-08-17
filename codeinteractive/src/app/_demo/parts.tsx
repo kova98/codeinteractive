@@ -1,9 +1,9 @@
-import { Part1 } from '@/app/demo/parts/Part1';
-import { Part3 } from '@/app/demo/parts/Part3';
-import { Part2 } from '@/app/demo/parts/Part2';
-import { Part4 } from '@/app/demo/parts/Part4';
-import { Part5 } from '@/app/demo/parts/Part5';
-import { Part6 } from '@/app/demo/parts/Part6';
+import { Part1 } from '@/app/_demo/parts/Part1';
+import { Part3 } from '@/app/_demo/parts/Part3';
+import { Part2 } from '@/app/_demo/parts/Part2';
+import { Part4 } from '@/app/_demo/parts/Part4';
+import { Part5 } from '@/app/_demo/parts/Part5';
+import { Part6 } from '@/app/_demo/parts/Part6';
 
 export const parts = [
   {

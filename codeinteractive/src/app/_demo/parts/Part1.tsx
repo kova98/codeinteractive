@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { TypographyH2, TypographyH3, TypographyP, TypographyList } from '@/app/demo/typography-components';
+import { TypographyH2, TypographyH3, TypographyP, TypographyList } from '@/app/_demo/typography-components';
 
 export const Part1: React.FC = () => {
   return (

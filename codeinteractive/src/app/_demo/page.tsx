@@ -1,13 +1,13 @@
 'use client';
 
-import { ChapterSelector } from '@/app/demo/chapter-selector';
-import { PartSelector } from '@/app/demo/part-selector';
+import { ChapterSelector } from '@/app/_demo/chapter-selector';
+import { PartSelector } from '@/app/_demo/part-selector';
 import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { run } from '@/lib/api-provider';
 import { useState, useEffect, useCallback } from 'react';
 import Editor from '@/components/editor';
-import { parts } from '@/app/demo/parts';
+import { parts } from '@/app/_demo/parts';
 import { cn } from '@/lib/utils';
 
 const Demo: React.FC = () => {

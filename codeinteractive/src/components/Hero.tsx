@@ -1,23 +1,22 @@
 import { Button } from './ui/button';
-// import { buttonVariants } from "./ui/button";
-// import { HeroCards } from "./HeroCards";
-// import { GitHubLogoIcon } from "@radix-ui/react-icons";
+
+import { Space_Grotesk } from 'next/font/google';
+import DemoVideo from '@/components/demo-video';
+
+const spaceGrotesk = Space_Grotesk({ subsets: ['latin'] });
 
 export const Hero = () => {
   return (
     <section className="container flex flex-col justify-center items-center min-h-screen py-20 md:py-32 gap-10">
       <div className="text-center space-y-6">
         <main className="text-5xl md:text-6xl font-bold">
-          <h1 className="inline">
-            <span className="inline bg-gradient-to-r from-[#F596D3] to-[#D247BF] text-transparent bg-clip-text">
-              Interactive
-            </span>{' '}
-            .NET tutorials
+          <h1 className={'inline ' + spaceGrotesk.className}>
+            <span className="inline bg-[#3841e3] text-transparent bg-clip-text">Interactive</span> .NET tutorials
           </h1>
         </main>
 
         <p className="text-xl text-muted-foreground md:w-10/12 mx-auto">
-          Learn .NET the easy way with hands-on interactive tutorials right in your browser. No setup required.
+          Learn .NET the easy way with hands-on interactive tutorials.
         </p>
 
         <div className="space-y-4 md:space-y-0 md:space-x-4">
@@ -25,7 +24,7 @@ export const Hero = () => {
         </div>
       </div>
 
-      <div className="w-full flex justify-center z-10">demo goes here</div>
+      <DemoVideo />
 
       {/*<div className="shadow"></div>*/}
     </section>
