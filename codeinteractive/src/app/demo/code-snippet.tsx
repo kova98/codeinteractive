@@ -16,7 +16,7 @@ export const CodeSnippet: React.FC<CodeSnippetProps> = ({ code, language = 'csha
   };
 
   return (
-    <div className="relative">
+    <div className="relative my-5">
       <Button onClick={copyToClipboard} className="absolute top-2 right-2">
         <Copy className="mr-2 h-4 w-4" />
         Copy

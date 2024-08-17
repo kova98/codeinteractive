@@ -8,17 +8,12 @@ import { run } from '@/lib/api-provider';
 import { useState, useEffect, useCallback } from 'react';
 import Editor from '@/components/editor';
 import { parts } from '@/app/demo/parts';
-import { Part1 } from '@/app/demo/Part1';
-import { Part2 } from '@/app/demo/Part2';
 // Import other parts as needed
-
-type PartComponentProps = {
-  part: number;
-};
 
 const Demo: React.FC = () => {
   const [part, setPart] = useState<number>(parts[0].value); // Start with the first part
   const [output, setOutput] = useState<string>('');
+  const [initialCode, setInitialCode] = useState<string>(parts[0].initialCode);
 
   const [editorHeight, setEditorHeight] = useState<string>('calc(100% - 100px)');
 
@@ -37,6 +32,10 @@ const Demo: React.FC = () => {
     };
   }, [calculateEditorHeight]);
 
+  useEffect(() => {
+    setInitialCode(parts.find((p) => p.value === part)?.initialCode || '');
+  }, [part]);
+
   const runCode = async () => {
     const codeText = document.querySelector('.monaco-scrollable-element')?.textContent || '';
     const result = await run(codeText);
@@ -47,20 +46,11 @@ const Demo: React.FC = () => {
     const nextPartIndex = parts.findIndex((p) => p.value === part) + 1;
     if (nextPartIndex < parts.length) {
       setPart(parts[nextPartIndex].value);
-      setOutput('');
     }
   };
 
   const renderPart = () => {
-    switch (part) {
-      case 1:
-        return <Part1 />;
-      case 2:
-        return <Part2 />;
-      // Add other cases for additional parts
-      default:
-        return null;
-    }
+    return parts.find((p) => p.value === part)?.comp;
   };
 
   return (
@@ -70,11 +60,11 @@ const Demo: React.FC = () => {
           <ChapterSelector />
           <PartSelector part={part} setPart={setPart} />
         </div>
-        <div className="pr-5 py-5">{renderPart()}</div>
+        <div className="pr-5 py-5 h-[calc(100%-100px)] overflow-y-auto">{renderPart()}</div>
       </div>
       <div id="editor-container" className="col-span-1 flex flex-col h-full">
         <div className="flex-grow rounded-t-md overflow-hidden">
-          <Editor initialCode={''} height={editorHeight} />
+          <Editor initialCode={initialCode} height={editorHeight} />
         </div>
         <ul id="output-container" className="h-1/5 bg-[#1e1e1e] rounded-b-md text-gray-300 overflow-y-auto">
           {output.split('\n').map((line, index) => (
