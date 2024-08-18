@@ -7,16 +7,22 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { parts } from '@/app/_demo/parts';
+import { Part } from '@/lib/part';
 
-export function PartSelector({ part, setPart }) {
+export interface PartSelectorProps {
+  parts: Part[];
+  selectedPart: Part;
+  setPart: (part: Part) => void;
+}
+
+export function PartSelector({ parts, selectedPart, setPart }: PartSelectorProps) {
   const [open, setOpen] = React.useState(false);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button variant="outline" role="combobox" aria-expanded={open} className=" justify-between">
-          {part ? parts.find((framework) => framework.value === part)?.label : ''}
+          {selectedPart ? parts.find((p) => p.value === selectedPart.value)?.label : ''}
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
@@ -28,13 +34,14 @@ export function PartSelector({ part, setPart }) {
               {parts.map((part) => (
                 <CommandItem
                   key={part.value}
-                  value={part.value}
+                  value={part.value.toString()}
                   onSelect={(currentValue) => {
-                    setPart(part.value);
+                    setPart(part);
                     setOpen(false);
                   }}
                 >
-                  <Check className={cn('mr-2 h-4 w-4', part === part.value ? 'opacity-100' : 'opacity-0')} />
+                  {/* TODO: enable check based on step completed */}
+                  {/*<Check className={cn('mr-2 h-4 w-4', part.value === part.value ? 'opacity-100' : 'opacity-0')} />*/}
                   {part.label}
                 </CommandItem>
               ))}

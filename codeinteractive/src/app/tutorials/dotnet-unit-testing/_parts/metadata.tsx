@@ -1,16 +1,18 @@
-import { Part1 } from '@/app/_demo/parts/Part1';
-import { Part3 } from '@/app/_demo/parts/Part3';
-import { Part2 } from '@/app/_demo/parts/Part2';
-import { Part4 } from '@/app/_demo/parts/Part4';
-import { Part5 } from '@/app/_demo/parts/Part5';
-import { Part6 } from '@/app/_demo/parts/Part6';
+import { Part1 } from '@/app/tutorials/dotnet-unit-testing/_parts/Part1';
+import { Part3 } from '@/app/tutorials/dotnet-unit-testing/_parts/Part3';
+import { Part2 } from '@/app/tutorials/dotnet-unit-testing/_parts/Part2';
+import { Part4 } from '@/app/tutorials/dotnet-unit-testing/_parts/Part4';
+import { Part5 } from '@/app/tutorials/dotnet-unit-testing/_parts/Part5';
+import { Part6 } from '@/app/tutorials/dotnet-unit-testing/_parts/Part6';
+import { Part } from '@/lib/part';
 
-export const parts = [
+export const parts: Part[] = [
   {
     value: 1,
     chapter: 1,
     label: '1.1. Benefits Of Unit Testing',
     comp: <Part1 />,
+    canRun: false,
     initialCode: ``,
   },
   {
@@ -18,6 +20,7 @@ export const parts = [
     chapter: 1,
     label: '1.2. Example Project',
     comp: <Part2 />,
+    canRun: false,
     initialCode: `
 public class CarService
 {
@@ -35,6 +38,7 @@ public class CarService
     chapter: 1,
     label: '1.3. The Testing Framework — xUnit',
     comp: <Part3 />,
+    canRun: false,
     initialCode: `
 public class UnitTest1
 {
@@ -51,6 +55,7 @@ public class UnitTest1
     chapter: 1,
     label: '1.4. Creating the Test Project',
     comp: <Part4 />,
+    canRun: false,
     initialCode: `
 // Given
 
@@ -65,6 +70,7 @@ public class UnitTest1
     chapter: 1,
     label: '1.5. Your First Test',
     comp: <Part5 />,
+    canRun: true,
     initialCode: `
 // Given a CarService
 
@@ -77,6 +83,7 @@ public class UnitTest1
     chapter: 1,
     label: '1.6. Detecting Regressions',
     comp: <Part6 />,
+    canRun: true,
     initialCode: `
 public class CarService
 {

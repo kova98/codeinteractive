@@ -1,8 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { TypographyH2, TypographyH3, TypographyInlineCode, TypographyP } from '@/app/_demo/typography-components';
-import { CodeSnippet } from '@/app/_demo/code-snippet';
+import { TypographyH2, TypographyH3, TypographyInlineCode, TypographyP } from '@/components/typography-components';
+import { CodeSnippet } from '@/components/tutorial-runner/code-snippet';
 
 export const Part3: React.FC = () => {
   const codeSnippet = `
