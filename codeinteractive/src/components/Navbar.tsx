@@ -16,11 +16,11 @@ interface RouteProps {
 
 const routeList: RouteProps[] = [
   {
-    href: '#features',
+    href: 'coming-soon',
     label: 'Features',
   },
   {
-    href: '#pricing',
+    href: 'coming-soon',
     label: 'Pricing',
   },
 ];
