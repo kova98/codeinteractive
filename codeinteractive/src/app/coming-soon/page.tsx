@@ -1,8 +1,37 @@
+'use client';
+
+import { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Navbar } from '@/components/Navbar';
 
-export default function Component() {
+export default function ComingSoon() {
+  const [email, setEmail] = useState<string>('');
+  const [success, setSuccess] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setLoading(true);
+
+    const res = await fetch('/api/subscribe', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ email }),
+    });
+
+    if (res.ok) {
+      setSuccess(true);
+      setEmail('');
+    } else {
+      setSuccess(false);
+    }
+
+    setLoading(false);
+  };
+
   return (
     <>
       <Navbar />
@@ -15,10 +44,23 @@ export default function Component() {
               Subscribe to get notified!
             </p>
           </div>
-          <form className="flex gap-2">
-            <Input type="email" placeholder="Enter your email" className="flex-1" />
-            <Button type="submit">Subscribe</Button>
-          </form>
+          {success && <p className="text-center">Subscribed successfully!</p>}
+          {!success && (
+            <form onSubmit={handleSubmit} className="flex gap-2">
+              <Input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                className="flex-1"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+              <Button disabled={loading} type="submit">
+                Subscribe
+              </Button>
+            </form>
+          )}
         </div>
       </div>
     </>
