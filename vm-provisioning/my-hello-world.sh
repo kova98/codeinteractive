@@ -1,7 +1,7 @@
 sudo apt-get install acl
 
 # get firecracker binary (TODO: verify that the url works, not sure)
-curl -Lo firecracker https://github.com/firecracker-microvm/firecracker/releases/download/v0.18.0/firecracker-v0.16.0
+curl -Lo firecracker https://github.com/firecracker-microvm/firecracker/releases/download/v0.18.0/firecracker-v0.18.0
 chmod +x firecracker
 
 # give read/write access to kvm
