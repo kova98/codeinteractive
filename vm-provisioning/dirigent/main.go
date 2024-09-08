@@ -45,7 +45,7 @@ func main() {
 	}
 
 	// Set up the kernel boot args
-	kernelBootArgs := fmt.Sprintf("ro console=ttyS0 noapic reboot=k panic=1 pci=off nomodules random.trust_cpu=on ip=%s::%s:%s::eth0:off", fcIP, tapIP, maskLong)
+	kernelBootArgs := fmt.Sprintf("ro console=ttyS0 noapic reboot=k panic=1 pci=off random.trust_cpu=on ip=%s::%s:%s::eth0:off", fcIP, tapIP, maskLong)
 
 	// Run the commands to set up the TAP device and network configuration
 	commands := [][]string{
@@ -69,9 +69,9 @@ func main() {
 
 	// Fetch and prepare the filesystem for the VM
 	fsPath := "/tmp/vm-filesystem"
-	if err := fetchAndPrepareFilesystem(fsPath, sshKeyPath); err != nil {
-		log.Fatalf("Failed to prepare filesystem: %v", err)
-	}
+	//if err := fetchAndPrepareFilesystem(fsPath, sshKeyPath); err != nil {
+	//	log.Fatalf("Failed to prepare filesystem: %v", err)
+	//}
 
 	// Start the VM
 	if err := startVM(fsPath, kernelBootArgs); err != nil {
@@ -102,60 +102,26 @@ func generateSSHKeyPair(sshKeyPath string) error {
 	return nil
 }
 
-func setupTAPDevice(tapDev, tapIP, mask string) error {
-	// Delete existing TAP device if it exists
-	if err := exec.Command("ip", "link", "del", tapDev).Run(); err != nil {
-		// If the device doesn't exist, ignore the error
-		fmt.Printf("TAP device %s does not exist, creating a new one.\n", tapDev)
-	}
-
-	// Create the TAP device
-	if err := exec.Command("ip", "tuntap", "add", "dev", tapDev, "mode", "tap").Run(); err != nil {
-		return fmt.Errorf("failed to create TAP device: %v", err)
-	}
-
-	// Enable proxy ARP for the TAP device
-	if err := exec.Command("sysctl", fmt.Sprintf("net.ipv4.conf.%s.proxy_arp=1", tapDev)).Run(); err != nil {
-		return fmt.Errorf("failed to enable proxy ARP on TAP device: %v", err)
-	}
-
-	// Disable IPv6 on the TAP device
-	if err := exec.Command("sysctl", fmt.Sprintf("net.ipv6.conf.%s.disable_ipv6=1", tapDev)).Run(); err != nil {
-		return fmt.Errorf("failed to disable IPv6 on TAP device: %v", err)
-	}
-
-	// Assign the IP address to the TAP device
-	if err := exec.Command("ip", "addr", "add", fmt.Sprintf("%s/%s", tapIP, mask), "dev", tapDev).Run(); err != nil {
-		return fmt.Errorf("failed to assign IP address to TAP device: %v", err)
-	}
-
-	// Bring up the TAP device
-	if err := exec.Command("ip", "link", "set", "dev", tapDev, "up").Run(); err != nil {
-		return fmt.Errorf("failed to bring up TAP device: %v", err)
-	}
-
-	return nil
-}
-
-func fetchAndPrepareFilesystem(fsPath, sshKeyPath string) error {
-	// Create the directory for the filesystem
-	if err := os.MkdirAll(fsPath, 0755); err != nil {
-		return err
-	}
-
-	// Create an ext4 filesystem image
-	ext4FilePath := filepath.Join(fsPath, "hello-rootfs.ext4")
-	if err := createExt4Image(ext4FilePath); err != nil {
-		return err
-	}
-
-	// Inject SSH public key into the VM filesystem
-	if err := injectSSHKeyIntoVM(ext4FilePath, "/root/.ssh/authorized_keys", sshKeyPath+".pub"); err != nil {
-		return err
-	}
-
-	return nil
-}
+//func fetchAndPrepareFilesystem(fsPath, sshKeyPath string) error {
+//	// Create the directory for the filesystem
+//	if err := os.MkdirAll(fsPath, 0755); err != nil {
+//		return err
+//	}
+//
+//	// Create an ext4 filesystem image
+//	//ext4FilePath := filepath.Join(fsPath, "hello-rootfs.ext4")
+//	ext4FilePath := filepath.Join(fsPath, "simple-rootfs.ext4")
+//	if err := createExt4Image(ext4FilePath); err != nil {
+//		return err
+//	}
+//
+//	// Inject SSH public key into the VM filesystem
+//	if err := injectSSHKeyIntoVM(ext4FilePath, "/root/.ssh/authorized_keys", sshKeyPath+".pub"); err != nil {
+//		return err
+//	}
+//
+//	return nil
+//}
 
 func createExt4Image(ext4FilePath string) error {
 	imageSize := "100M"
@@ -221,7 +187,8 @@ func injectSSHKeyIntoVM(ext4FilePath, targetPath, pubKeyPath string) error {
 func startVM(fsPath, kernelBootArgs string) error {
 	//ext4FilePath := filepath.Join(fsPath, "rootfs.ext4")
 
-	ext4FilePath := "hello-rootfs.ext4"
+	ext4FilePath := "../../dotnet-rootfs.ext4"
+	fcPath := "../../firecracker"
 
 	networkCfg := firecracker.NetworkInterface{
 		StaticConfiguration: &firecracker.StaticNetworkConfiguration{
@@ -265,7 +232,7 @@ func startVM(fsPath, kernelBootArgs string) error {
 
 	ctx := context.Background()
 	cmd := firecracker.VMCommandBuilder{}.
-		WithBin("firecracker").
+		WithBin(fcPath).
 		WithStdout(os.Stdout).
 		WithStderr(os.Stderr).
 		Build(ctx)
