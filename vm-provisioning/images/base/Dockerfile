@@ -30,6 +30,15 @@ ENV LC_ALL=en_US.UTF-8 \
 RUN useradd -m -s /bin/bash user
 RUN echo "user:pass" | chpasswd
 
+# Create .ssh directory and copy public key
+RUN mkdir -p /home/user/.ssh
+COPY id_rsa.pub /home/user/.ssh/authorized_keys
+
+# Set correct permissions for .ssh directory and authorized_keys
+RUN chown -R user:user /home/user/.ssh \
+    && chmod 700 /home/user/.ssh \
+    && chmod 600 /home/user/.ssh/authorized_keys 
+    
 EXPOSE 22
 
 ENTRYPOINT ["dumb-init", "--"]
