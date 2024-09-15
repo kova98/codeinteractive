@@ -187,7 +187,7 @@ func injectSSHKeyIntoVM(ext4FilePath, targetPath, pubKeyPath string) error {
 func startVM(fsPath, kernelBootArgs string) error {
 	//ext4FilePath := filepath.Join(fsPath, "rootfs.ext4")
 
-	ext4FilePath := "../../dotnet-rootfs.ext4"
+	ext4FilePath := "../../image.ext4"
 	fcPath := "../../firecracker"
 
 	networkCfg := firecracker.NetworkInterface{
@@ -201,6 +201,7 @@ func startVM(fsPath, kernelBootArgs string) error {
 	os.Remove(socketPath)
 
 	cfg := firecracker.Config{
+		VMID:              "fc",
 		LogPath:           "",
 		LogFifo:           "",
 		LogLevel:          "",
@@ -214,8 +215,10 @@ func startVM(fsPath, kernelBootArgs string) error {
 		FifoLogWriter:     nil,
 		VsockDevices:      nil,
 		MachineCfg: models.MachineConfiguration{
-			MemSizeMib: firecracker.Int64(256),
-			VcpuCount:  firecracker.Int64(2),
+			CPUTemplate:     models.CPUTemplateT2,
+			MemSizeMib:      firecracker.Int64(256),
+			TrackDirtyPages: false,
+			VcpuCount:       firecracker.Int64(2),
 		},
 		DisableValidation: false,
 		JailerCfg:         nil,
