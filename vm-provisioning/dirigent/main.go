@@ -10,7 +10,9 @@ import (
 	"net/http"
 	"os"
 	"os/exec"
+	"os/signal"
 	"path/filepath"
+	"syscall"
 
 	"github.com/firecracker-microvm/firecracker-go-sdk"
 )
@@ -67,28 +69,29 @@ func main() {
 	fmt.Println("TAP device setup complete with the following kernel boot args:")
 	fmt.Println(kernelBootArgs)
 
-	// Fetch and prepare the filesystem for the VM
-	fsPath := "/tmp/vm-filesystem"
-	//if err := fetchAndPrepareFilesystem(fsPath, sshKeyPath); err != nil {
-	//	log.Fatalf("Failed to prepare filesystem: %v", err)
-	//}
-
 	// Start the VM
-	if err := startVM(fsPath, kernelBootArgs); err != nil {
+	m, err := startVM(kernelBootArgs)
+	if err != nil {
 		log.Fatalf("Failed to start VM: %v", err)
 	}
 
-	// Set up HTTP server
-	http.HandleFunc("/run-code", func(w http.ResponseWriter, r *http.Request) {
-		handleRunCode(w, r, sshKeyPath)
-	})
-	fmt.Println("Server is listening on port 8080...")
-	if err := http.ListenAndServe(":8080", nil); err != nil {
-		log.Fatalf("Failed to start HTTP server: %v", err)
-	}
-}
+	defer m.StopVMM()
 
-func helloWorld() {
+	// Set up HTTP server
+	//http.HandleFunc("/run-code", func(w http.ResponseWriter, r *http.Request) {
+	//	handleRunCode(w, r, sshKeyPath)
+	//})
+	//fmt.Println("Server is listening on port 8080...")
+	//if err := http.ListenAndServe(":8080", nil); err != nil {
+	//	log.Fatalf("Failed to start HTTP server: %v", err)
+	//}
+
+	// Channel to listen for OS signals (interrupt, terminate)
+	stop := make(chan os.Signal, 1)
+	signal.Notify(stop, os.Interrupt, syscall.SIGTERM)
+
+	<-stop
+	fmt.Println("Shutting down server...")
 
 }
 
@@ -102,93 +105,12 @@ func generateSSHKeyPair(sshKeyPath string) error {
 	return nil
 }
 
-//func fetchAndPrepareFilesystem(fsPath, sshKeyPath string) error {
-//	// Create the directory for the filesystem
-//	if err := os.MkdirAll(fsPath, 0755); err != nil {
-//		return err
-//	}
-//
-//	// Create an ext4 filesystem image
-//	//ext4FilePath := filepath.Join(fsPath, "hello-rootfs.ext4")
-//	ext4FilePath := filepath.Join(fsPath, "simple-rootfs.ext4")
-//	if err := createExt4Image(ext4FilePath); err != nil {
-//		return err
-//	}
-//
-//	// Inject SSH public key into the VM filesystem
-//	if err := injectSSHKeyIntoVM(ext4FilePath, "/root/.ssh/authorized_keys", sshKeyPath+".pub"); err != nil {
-//		return err
-//	}
-//
-//	return nil
-//}
-
-func createExt4Image(ext4FilePath string) error {
-	imageSize := "100M"
-
-	// Create an empty file of the specified size
-	if err := exec.Command("truncate", "-s", imageSize, ext4FilePath).Run(); err != nil {
-		return err
-	}
-
-	// Format the empty file as an ext4 filesystem
-	if err := exec.Command("mkfs.ext4", "-F", ext4FilePath).Run(); err != nil {
-		return err
-	}
-
-	// Mount the ext4 image and prepare it
-	mountDir := filepath.Join("/tmp", "mnt")
-	if err := os.MkdirAll(mountDir, 0755); err != nil {
-		return err
-	}
-	defer os.RemoveAll(mountDir)
-
-	if err := exec.Command("sudo", "mount", "-o", "loop", ext4FilePath, mountDir).Run(); err != nil {
-		return err
-	}
-
-	if err := exec.Command("sudo", "umount", mountDir).Run(); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-func injectSSHKeyIntoVM(ext4FilePath, targetPath, pubKeyPath string) error {
-	mountDir := filepath.Join("/tmp", "mnt")
-	if err := os.MkdirAll(mountDir, 0755); err != nil {
-		return err
-	}
-	defer os.RemoveAll(mountDir)
-
-	if err := exec.Command("sudo", "mount", "-o", "loop", ext4FilePath, mountDir).Run(); err != nil {
-		return err
-	}
-
-	if err := os.MkdirAll(filepath.Join(mountDir, filepath.Dir(targetPath)), 0700); err != nil {
-		return err
-	}
-
-	pubKeyData, err := os.ReadFile(pubKeyPath)
-	if err != nil {
-		return err
-	}
-	if err := os.WriteFile(filepath.Join(mountDir, targetPath), pubKeyData, 0600); err != nil {
-		return err
-	}
-
-	if err := exec.Command("sudo", "umount", mountDir).Run(); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-func startVM(fsPath, kernelBootArgs string) error {
+func startVM(kernelBootArgs string) (*firecracker.Machine, error) {
 	//ext4FilePath := filepath.Join(fsPath, "rootfs.ext4")
 
 	ext4FilePath := "../../image.ext4"
 	fcPath := "../../firecracker"
+	kernelPath := "../../vmlinux-5.10.223"
 
 	networkCfg := firecracker.NetworkInterface{
 		StaticConfiguration: &firecracker.StaticNetworkConfiguration{
@@ -207,7 +129,7 @@ func startVM(fsPath, kernelBootArgs string) error {
 		LogLevel:          "",
 		MetricsPath:       "",
 		MetricsFifo:       "",
-		KernelImagePath:   "./hello-vmlinux.bin",
+		KernelImagePath:   kernelPath,
 		InitrdPath:        "",
 		KernelArgs:        kernelBootArgs,
 		Drives:            firecracker.NewDrivesBuilder(ext4FilePath).Build(),
@@ -252,7 +174,7 @@ func startVM(fsPath, kernelBootArgs string) error {
 		panic(fmt.Errorf("failed to create new machine: %v", err))
 	}
 
-	return m.Start(ctx)
+	return m, m.Start(ctx)
 }
 
 func handleRunCode(w http.ResponseWriter, r *http.Request, sshKeyPath string) {

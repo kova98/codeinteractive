@@ -27,8 +27,30 @@ RUN locale-gen en_US.UTF-8
 ENV LC_ALL=en_US.UTF-8 \
 	SHELL=/bin/bash
 
-RUN useradd -m -s /bin/bash user
-RUN echo "user:pass" | chpasswd
+# Create 'user' and set password
+RUN useradd -m user && \
+    echo 'user:pass' | chpasswd
+
+# Copy SSH key
+COPY id_rsa.pub /home/user/.ssh/authorized_keys
+
+# Set permissions
+RUN mkdir -p /home/user/.ssh && \
+    chown -R user:user /home/user/.ssh && \
+    chmod 700 /home/user/.ssh && \
+    chmod 600 /home/user/.ssh/authorized_keys
+
+# Generate SSH host keys
+RUN mkdir -p /run/sshd && ssh-keygen -A
+
+# Increase SSHD log level
+RUN echo "LogLevel DEBUG3" >> /etc/ssh/sshd_config
+
+RUN curl -SsL https://github.com/boxboat/fixuid/releases/download/v0.4/fixuid-0.4-linux-amd64.tar.gz | tar -C /usr/local/bin -xzf - && \
+  chown root:root /usr/local/bin/fixuid && \
+  chmod 4755 /usr/local/bin/fixuid && \
+  mkdir -p /etc/fixuid && \
+  printf "user: user\ngroup: user\n" > /etc/fixuid/config.yml
 
 # Create .ssh directory and copy public key
 RUN mkdir -p /home/user/.ssh
@@ -41,5 +63,5 @@ RUN chown -R user:user /home/user/.ssh \
     
 EXPOSE 22
 
-ENTRYPOINT ["dumb-init", "--"]
+ENTRYPOINT ["dumb-init", "fixuid", "-q"]
 CMD ["/usr/sbin/sshd", "-D"]
