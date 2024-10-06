@@ -3,14 +3,13 @@ package handlers
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
+	log "github.com/sirupsen/logrus"
 	"net/http"
 	"os"
 	"os/exec"
-	"path/filepath"
 )
 
-type RunCodeHandler struct {
+type CodeRunner struct {
 	SshKeyPath string
 }
 
@@ -24,7 +23,18 @@ type RunCodeRequest struct {
 	} `json:"changes"`
 }
 
-func (h RunCodeHandler) Handle(w http.ResponseWriter, r *http.Request) {
+func NewCodeRunner(sshKeyPath string) *CodeRunner {
+	cmd := exec.Command("chmod", "600", sshKeyPath)
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	if err := cmd.Run(); err != nil {
+		log.Fatalf("Failed to set permission for ssh key: %v\n", cmd)
+	}
+
+	return &CodeRunner{SshKeyPath: sshKeyPath}
+}
+
+func (h *CodeRunner) HandleRunCode(w http.ResponseWriter, r *http.Request) {
 	var reqBody RunCodeRequest
 	if err := json.NewDecoder(r.Body).Decode(&reqBody); err != nil {
 		http.Error(w, "Invalid request body", http.StatusBadRequest)
@@ -46,33 +56,26 @@ func processFilesAndExecute(changes []struct {
 }, sshKeyPath string) error {
 	vmIP := "169.254.0.21"
 	sshUser := "user"
+	dirPath := "../../tests/"
+	destPath := "/tmp/"
 
-	tmpDir, err := ioutil.TempDir("", "vm-files")
-	if err != nil {
-		return err
+	if _, err := os.Stat(dirPath); os.IsNotExist(err) {
+		log.Fatalf("Source directory does not exist")
 	}
-	defer os.RemoveAll(tmpDir)
 
-	for _, change := range changes {
-		filePath := filepath.Join(tmpDir, change.FileName)
-		if err := ioutil.WriteFile(filePath, []byte(change.Content), 0644); err != nil {
-			return err
+	cmds := [][]string{
+		{"ls", "-l", dirPath},
+		{"ssh", "-i", sshKeyPath, "-o", "StrictHostKeyChecking=no", fmt.Sprintf("%s@%s", sshUser, vmIP), "mkdir -p " + destPath},
+		{"scp", "-i", sshKeyPath, "-o", "StrictHostKeyChecking=no", "-r", dirPath, fmt.Sprintf("%s@%s:%s", sshUser, vmIP, destPath)},
+	}
+
+	for _, cmd := range cmds {
+		execCmd := exec.Command(cmd[0], cmd[1:]...)
+		execCmd.Stdout = os.Stdout
+		execCmd.Stderr = os.Stderr
+		if err := execCmd.Run(); err != nil {
+			log.Fatalf("Failed to execute command: %v\n", cmd)
 		}
-	}
-
-	scpCmd := exec.Command("scp", "-i", sshKeyPath, "-o", "StrictHostKeyChecking=no", "-r", tmpDir+"/.", fmt.Sprintf("%s@%s:/root/", sshUser, vmIP))
-	scpCmd.Stdout = os.Stdout
-	scpCmd.Stderr = os.Stderr
-	if err := scpCmd.Run(); err != nil {
-		return err
-	}
-
-	sshCmd := exec.Command("ssh", "-i", sshKeyPath, "-o", "StrictHostKeyChecking=no", fmt.Sprintf("%s@%s", sshUser, vmIP), "ls -l /root/")
-	sshCmd.Stdout = os.Stdout
-	sshCmd.Stderr = os.Stderr
-
-	if err := sshCmd.Run(); err != nil {
-		return err
 	}
 
 	return nil

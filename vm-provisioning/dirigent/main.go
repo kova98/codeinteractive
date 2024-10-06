@@ -13,10 +13,10 @@ import (
 )
 
 func main() {
-	runCode := handlers.RunCodeHandler{SshKeyPath: "./id_rsa"}
-	runVM := handlers.RunVMHandler{}
+	codeRunner := handlers.NewCodeRunner("./id_rsa")
+	machineRunner := handlers.MachineRunner{}
 
-	machine := runVM.Handle()
+	machine := machineRunner.RunVM()
 	defer machine.StopVMM()
 
 	stop := make(chan os.Signal, 1)
@@ -24,7 +24,7 @@ func main() {
 
 	server := &http.Server{Addr: ":8080"}
 
-	http.HandleFunc("/run-code", runCode.Handle)
+	http.HandleFunc("/run-code", codeRunner.HandleRunCode)
 	http.HandleFunc("/stop", func(w http.ResponseWriter, r *http.Request) {
 		err := machine.StopVMM()
 		if err != nil {

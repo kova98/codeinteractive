@@ -1,0 +1,20 @@
+﻿
+### Run code
+POST http://playground.rokokovac.com:8080/run-code
+Content-Type: application/json
+
+{
+  "user": "codeint",
+  "courseId": "course123",
+  "courseStep": 1,
+  "changes": [
+    {
+      "fileName": "file1.txt",
+      "content": "print(\"Hello World!\")"
+    }
+  ]
+}
+
+### Stop
+POST http://playground.rokokovac.com:8080/stop
+Content-Type: application/json

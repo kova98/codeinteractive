@@ -19,10 +19,10 @@ var (
 	fcMAC     = "02:FC:00:00:00:05"
 )
 
-type RunVMHandler struct {
+type MachineRunner struct {
 }
 
-func (h RunVMHandler) Handle() *firecracker.Machine {
+func (h MachineRunner) RunVM() *firecracker.Machine {
 
 	fmt.Println("Setting up TAP device...")
 
