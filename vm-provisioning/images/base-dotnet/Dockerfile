@@ -1,5 +1,4 @@
 FROM codeinteractive/img-base:latest
 
-RUN wget https://dot.net/v1/dotnet-install.sh -O dotnet-install.sh && \
-    chmod +x ./dotnet-install.sh && \
-    ./dotnet-install.sh --channel 8.0 
+RUN sudo apt-get update && \
+    sudo apt-get install -y dotnet-sdk-8.0 aspnetcore-runtime-8.0
