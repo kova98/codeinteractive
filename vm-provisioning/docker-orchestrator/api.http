@@ -1,0 +1,16 @@
+﻿
+### Run code
+POST http://localhost:8080/run-code
+Content-Type: application/json
+
+{
+  "user": "codeint",
+  "courseId": "course123",
+  "courseStep": 1,
+  "changes": [
+    {
+      "fileName": "file1.txt",
+      "content": "print(\"Hello World!\")"
+    }
+  ]
+}

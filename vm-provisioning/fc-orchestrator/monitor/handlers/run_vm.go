@@ -27,8 +27,8 @@ func (h MachineRunner) RunVM() *firecracker.Machine {
 	fmt.Println("Setting up TAP device...")
 
 	kernelBootArgs := fmt.Sprintf("ro console=ttyS0 noapic reboot=k panic=1 pci=off random.trust_cpu=on ip=%s::%s:%s::eth0:off", fcIP, tapIP, maskLong)
+
 	networkSetup := [][]string{
-		{"ip", "link", "del", tapDev},
 		{"ip", "tuntap", "add", "dev", tapDev, "mode", "tap"},
 		{"sysctl", fmt.Sprintf("net.ipv4.conf.%s.proxy_arp=1", tapDev)},
 		{"sysctl", fmt.Sprintf("net.ipv6.conf.%s.disable_ipv6=1", tapDev)},
@@ -36,8 +36,18 @@ func (h MachineRunner) RunVM() *firecracker.Machine {
 		{"ip", "link", "set", "dev", tapDev, "up"},
 	}
 
+	// Check if the device exists before deleting it
+	checkCmd := exec.Command("ip", "link", "show", tapDev)
+	if err := checkCmd.Run(); err == nil {
+		// Device exists, so add the delete command
+		networkSetup = append([][]string{{"ip", "link", "del", tapDev}}, networkSetup...)
+	}
+
 	for _, cmd := range networkSetup {
-		if err := exec.Command(cmd[0], cmd[1:]...).Run(); err != nil {
+		cmdExec := exec.Command(cmd[0], cmd[1:]...)
+		cmdExec.Stdout = os.Stdout
+		cmdExec.Stderr = os.Stderr
+		if err := cmdExec.Run(); err != nil {
 			log.Fatalf("Failed to execute command: %v\n", cmd)
 		}
 	}
@@ -77,7 +87,7 @@ func startVM(kernelBootArgs string) (*firecracker.Machine, error) {
 		VMID:              "fc",
 		LogPath:           "",
 		LogFifo:           "",
-		LogLevel:          "",
+		LogLevel:          "Debug",
 		MetricsPath:       "",
 		MetricsFifo:       "",
 		KernelImagePath:   kernelPath,

@@ -67,6 +67,7 @@ func processFilesAndExecute(changes []struct {
 		{"ls", "-l", dirPath},
 		{"ssh", "-i", sshKeyPath, "-o", "StrictHostKeyChecking=no", fmt.Sprintf("%s@%s", sshUser, vmIP), "mkdir -p " + destPath},
 		{"scp", "-i", sshKeyPath, "-o", "StrictHostKeyChecking=no", "-r", dirPath, fmt.Sprintf("%s@%s:%s", sshUser, vmIP, destPath)},
+		{"ssh", "-i", sshKeyPath, "-o", "StrictHostKeyChecking=no", fmt.Sprintf("%s@%s", sshUser, vmIP), "sudo dotnet test"},
 	}
 
 	for _, cmd := range cmds {
