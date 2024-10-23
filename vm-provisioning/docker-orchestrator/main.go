@@ -53,10 +53,16 @@ func main() {
 
 		}
 
-		//executeCmd([]string{"ls"}, folderPath)
-		executeCmd([]string{"dotnet", "test", "."}, folderPath)
+		// Execute command and capture output
+		output, err := executeCmd([]string{"dotnet", "test", "."}, folderPath)
+		if err != nil {
+			http.Error(w, "Failed to execute command: "+err.Error()+"\n"+output, http.StatusInternalServerError)
+			return
+		}
 
+		// Return the output of the command in the response
 		w.WriteHeader(http.StatusOK)
+		w.Write([]byte(output))
 	})
 
 	log.Println("Server is listening on port 8080...")
@@ -89,15 +95,17 @@ func initializeUser(username string) {
 
 }
 
-func executeCmd(cmd []string, path string) error {
+func executeCmd(cmd []string, path string) (string, error) {
 	execCmd := exec.Command(cmd[0], cmd[1:]...)
-	execCmd.Stdout = os.Stdout
-	execCmd.Stderr = os.Stderr
 	execCmd.Dir = path
 
-	if err := execCmd.Run(); err != nil {
+	// Capture both stdout and stderr
+	output, err := execCmd.CombinedOutput()
+	if err != nil {
 		log.Printf("Failed to execute command: %v\n %s", cmd, err.Error())
+		log.Println(string(output))
+		return string(output), err
 	}
 
-	return nil
+	return string(output), nil
 }
