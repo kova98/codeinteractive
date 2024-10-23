@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"fmt"
 	"github.com/kova98/codeinteractive/docker-monitor/models"
 	"log"
 	"net/http"
@@ -10,6 +11,9 @@ import (
 )
 
 func main() {
+
+	initializeUser("codeinteractive")
+
 	http.HandleFunc("/run-code", func(w http.ResponseWriter, r *http.Request) {
 		var req models.RunCodeRequest
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
@@ -18,7 +22,7 @@ func main() {
 		}
 
 		// get folder path from request
-		folderPath := "/tmp/" + req.User + "/" + req.CourseID
+		folderPath := getPath(req.User, req.CourseID)
 
 		for _, change := range req.Changes {
 			// write content to file
@@ -37,10 +41,8 @@ func main() {
 			}
 		}
 
-		executeCmds([][]string{
-			{"cd", folderPath},
-			{"dotnet", "test"},
-		})
+		//executeCmd([]string{"ls"}, folderPath)
+		executeCmd([]string{"dotnet", "test", "."}, folderPath)
 
 		w.WriteHeader(http.StatusOK)
 	})
@@ -50,14 +52,39 @@ func main() {
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }
 
-func executeCmds(cmds [][]string) error {
-	for _, cmd := range cmds {
-		execCmd := exec.Command(cmd[0], cmd[1:]...)
-		execCmd.Stdout = os.Stdout
-		execCmd.Stderr = os.Stderr
-		if err := execCmd.Run(); err != nil {
-			log.Fatalf("Failed to execute command: %v\n", cmd)
+func getPath(username string, courseID string) string {
+	return fmt.Sprint("/tmp/", username, "/", courseID)
+}
+
+func initializeUser(username string) {
+	// create dir for course testing-in-dotnet
+	dirPath := getPath(username, "testing-in-dotnet")
+	if _, err := os.Stat(dirPath); os.IsNotExist(err) {
+		if err := os.MkdirAll(dirPath, os.ModePerm); err != nil {
+			log.Fatalf("Failed to create folder: %v\n", dirPath)
 		}
+	}
+
+	// copy contents of testing-in-dotnet to the dir
+	srcDir := "courses/testing-in-dotnet/."
+	cmd := exec.Command("cp", "-r", srcDir, dirPath)
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+
+	if err := cmd.Run(); err != nil {
+		log.Fatalf("Failed to copy directory: %v", err)
+	}
+
+}
+
+func executeCmd(cmd []string, path string) error {
+	execCmd := exec.Command(cmd[0], cmd[1:]...)
+	execCmd.Stdout = os.Stdout
+	execCmd.Stderr = os.Stderr
+	execCmd.Dir = path
+
+	if err := execCmd.Run(); err != nil {
+		log.Printf("Failed to execute command: %v\n %s", cmd, err.Error())
 	}
 
 	return nil

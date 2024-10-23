@@ -4,13 +4,13 @@ POST http://localhost:8080/run-code
 Content-Type: application/json
 
 {
-  "user": "codeint",
-  "courseId": "course123",
+  "user": "codeinteractive",
+  "courseId": "testing-in-dotnet",
   "courseStep": 1,
   "changes": [
     {
-      "fileName": "file1.txt",
-      "content": "print(\"Hello World!\")"
+      "fileName": "Test.cs",
+      "content": "using System;\n\nnamespace Test\n{\n    public class Test\n    {\n        public static void Main()\n        {\n            Console.WriteLine(\"Hello, World!\");\n        }\n    }\n}\n"
     }
   ]
 }
