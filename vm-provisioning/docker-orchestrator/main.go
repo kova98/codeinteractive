@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/kova98/codeinteractive/docker-monitor/middleware"
 	"github.com/kova98/codeinteractive/docker-monitor/models"
 	"log"
 	"net/http"
@@ -14,60 +15,61 @@ func main() {
 
 	initializeUser("codeinteractive")
 
-	http.HandleFunc("/run-code", func(w http.ResponseWriter, r *http.Request) {
-		var req models.RunCodeRequest
-		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-			http.Error(w, "Invalid request body", http.StatusBadRequest)
-			return
-		}
-
-		// get folder path from request
-		folderPath := getCoursePath(req.User, req.CourseID)
-
-		for _, change := range req.Changes {
-			// write content to file
-
-			filePath := folderPath + "/" + change.FileName
-
-			file, err := os.OpenFile(filePath, os.O_WRONLY, 0644)
-			if err != nil {
-				if os.IsNotExist(err) {
-					http.Error(w, "File does not exist.", http.StatusBadRequest)
-				} else {
-					http.Error(w, "Failed to open file: "+err.Error(), http.StatusInternalServerError)
-				}
-				return
-			}
-			defer func() {
-				if err := file.Close(); err != nil {
-					log.Printf("Failed to close file: %v\n", err)
-				}
-			}()
-
-			// Write content to the file
-			_, err = file.Write([]byte(change.Content))
-			if err != nil {
-				http.Error(w, "Failed to write to file: "+err.Error(), http.StatusInternalServerError)
-				return
-			}
-
-		}
-
-		// Execute command and capture output
-		output, err := executeCmd([]string{"dotnet", "test", "."}, folderPath)
-		if err != nil {
-			http.Error(w, "Failed to execute command: "+err.Error()+"\n"+output, http.StatusInternalServerError)
-			return
-		}
-
-		// Return the output of the command in the response
-		w.WriteHeader(http.StatusOK)
-		w.Write([]byte(output))
-	})
+	mux := http.NewServeMux()
+	mux.Handle("/run-code", middleware.CORS(http.HandlerFunc(runCodeHandler)))
 
 	log.Println("Server is listening on port 8080...")
+	log.Fatal(http.ListenAndServe(":8080", mux))
+}
 
-	log.Fatal(http.ListenAndServe(":8080", nil))
+func runCodeHandler(w http.ResponseWriter, r *http.Request) {
+	var req models.RunCodeRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		http.Error(w, "Invalid request body", http.StatusBadRequest)
+		return
+	}
+
+	// get folder path from request
+	folderPath := getCoursePath(req.User, req.CourseID)
+
+	for _, change := range req.Changes {
+		// write content to file
+
+		filePath := folderPath + "/" + change.FileName
+
+		file, err := os.OpenFile(filePath, os.O_WRONLY, 0644)
+		if err != nil {
+			if os.IsNotExist(err) {
+				http.Error(w, "File does not exist.", http.StatusBadRequest)
+			} else {
+				http.Error(w, "Failed to open file: "+err.Error(), http.StatusInternalServerError)
+			}
+			return
+		}
+		defer func() {
+			if err := file.Close(); err != nil {
+				log.Printf("Failed to close file: %v\n", err)
+			}
+		}()
+
+		// Write content to the file
+		_, err = file.Write([]byte(change.Content))
+		if err != nil {
+			http.Error(w, "Failed to write to file: "+err.Error(), http.StatusInternalServerError)
+			return
+		}
+	}
+
+	// Execute command and capture output
+	output, err := executeCmd([]string{"dotnet", "test", "."}, folderPath)
+	if err != nil {
+		http.Error(w, "Failed to execute command: "+err.Error()+"\n"+output, http.StatusInternalServerError)
+		return
+	}
+
+	// Return the output of the command in the response
+	w.WriteHeader(http.StatusOK)
+	w.Write([]byte(output))
 }
 
 func getCoursePath(username string, courseID string) string {
@@ -92,7 +94,6 @@ func initializeUser(username string) {
 	if err := cmd.Run(); err != nil {
 		log.Fatalf("Failed to copy directory: %v", err)
 	}
-
 }
 
 func executeCmd(cmd []string, path string) (string, error) {
@@ -103,7 +104,6 @@ func executeCmd(cmd []string, path string) (string, error) {
 	output, err := execCmd.CombinedOutput()
 	if err != nil {
 		log.Printf("Failed to execute command: %v\n %s", cmd, err.Error())
-		log.Println(string(output))
 		return string(output), err
 	}
 
