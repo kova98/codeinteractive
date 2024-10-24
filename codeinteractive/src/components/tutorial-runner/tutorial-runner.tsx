@@ -4,7 +4,7 @@ import { ChapterSelector } from '@/components/tutorial-runner/chapter-selector';
 import { PartSelector } from '@/components/tutorial-runner/part-selector';
 import * as React from 'react';
 import { Button } from '@/components/ui/button';
-import { run } from '@/lib/api-provider';
+import { run, RunRequest } from '@/lib/api-provider';
 import { useState, useEffect, useCallback } from 'react';
 import Editor from '@/components/editor';
 import { cn } from '@/lib/utils';
@@ -44,7 +44,18 @@ const TutorialRunner: React.FC = ({ parts }: { parts: Part[] }) => {
   const runCode = async () => {
     setIsLoading(true);
     const codeText = document.querySelector('.monaco-scrollable-element')?.textContent || '';
-    const result = await run(codeText);
+    const request: RunRequest = {
+      changes: [
+        {
+          fileName: 'CarServiceTests.cs',
+          content: encodeURIComponent(codeText),
+        },
+      ],
+      courseId: 'testing-in-dotnet',
+      courseStep: part.value,
+      user: 'codeinteractive',
+    };
+    const result = await run(request);
     setOutput(result);
     setIsLoading(false);
   };
@@ -73,7 +84,10 @@ const TutorialRunner: React.FC = ({ parts }: { parts: Part[] }) => {
         <div className="flex-grow rounded-t-md overflow-hidden">
           <Editor initialCode={initialCode} height={editorHeight} />
         </div>
-        <ul id="output-container" className={cn('h-1/5 max-h-[30%] p-5 bg-[#1e1e1e] rounded-b-md overflow-y-auto')}>
+        <ul
+          id="output-container"
+          className={cn('h-1/5 max-h-[30%] p-5 bg-[#1e1e1e] rounded-b-md overflow-y-auto text-white')}
+        >
           {output.split('\n').map((line, index) => (
             <li key={index}>{line}</li>
           ))}

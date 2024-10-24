@@ -1,13 +1,21 @@
-const API_URL = 'http://localhost:5000';
+const API_URL = 'http://localhost:8080';
 
-// function that posts to the /compile endpoint
-export const run = async (code: string): Promise<string> => {
-  const response = await fetch(`${API_URL}/run`, {
+export interface RunRequest {
+  user: string;
+  courseId: string;
+  courseStep: number;
+  changes: {
+    fileName: string;
+    content: string;
+  }[];
+}
+export const run = async (req: RunRequest): Promise<string> => {
+  const response = await fetch(`${API_URL}/run-code`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ code }),
+    body: JSON.stringify(req),
   });
 
   return response.text();
