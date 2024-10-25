@@ -11,3 +11,9 @@ type Change struct {
 	FileName string `json:"fileName"`
 	Content  string `json:"content"`
 }
+
+type ChangeStepRequest struct {
+	User       string `json:"user"`
+	CourseID   string `json:"courseId"`
+	CourseStep string `json:"courseStep"`
+}

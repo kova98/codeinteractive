@@ -4,7 +4,7 @@ import { ChapterSelector } from '@/components/tutorial-runner/chapter-selector';
 import { PartSelector } from '@/components/tutorial-runner/part-selector';
 import * as React from 'react';
 import { Button } from '@/components/ui/button';
-import { run, RunRequest } from '@/lib/api-provider';
+import { changeStep, ChangeStepRequest, run, RunRequest } from '@/lib/api-provider';
 import { useState, useEffect, useCallback } from 'react';
 import Editor from '@/components/editor';
 import { cn } from '@/lib/utils';
@@ -48,7 +48,7 @@ const TutorialRunner: React.FC = ({ parts }: { parts: Part[] }) => {
       changes: [
         {
           fileName: 'CarServiceTests.cs',
-          content: encodeURIComponent(codeText),
+          content: codeText,
         },
       ],
       courseId: 'testing-in-dotnet',
@@ -63,7 +63,16 @@ const TutorialRunner: React.FC = ({ parts }: { parts: Part[] }) => {
   const goToNextPart = () => {
     const nextPartIndex = parts.findIndex((p) => p.value === part.value) + 1;
     if (nextPartIndex < parts.length) {
-      setPart(parts[nextPartIndex]);
+      const part = parts[nextPartIndex];
+      const req: ChangeStepRequest = {
+        courseId: 'testing-in-dotnet',
+        courseStep: `${part.chapter}.${part.value}`,
+        user: 'codeinteractive',
+      };
+
+      changeStep(req).then(() => {
+        setPart(part);
+      });
     }
   };
 
@@ -81,17 +90,12 @@ const TutorialRunner: React.FC = ({ parts }: { parts: Part[] }) => {
         <div className="flex-grow overflow-y-auto pr-5">{renderPart()}</div>
       </div>
       <div id="editor-container" className="col-span-1 flex flex-col h-full overflow-hidden">
-        <div className="flex-grow rounded-t-md overflow-hidden">
-          <Editor initialCode={initialCode} height={editorHeight} />
-        </div>
-        <ul
-          id="output-container"
-          className={cn('h-1/5 max-h-[30%] p-5 bg-[#1e1e1e] rounded-b-md overflow-y-auto text-white')}
-        >
-          {output.split('\n').map((line, index) => (
-            <li key={index}>{line}</li>
-          ))}
-        </ul>
+        <iframe
+          src="http://127.0.0.1:8080/"
+          width="100%"
+          height="100%"
+          sandbox="allow-same-origin allow-scripts"
+        ></iframe>
         <div className="flex justify-between py-2">
           <Button variant="outline" onClick={runCode} disabled={!canRun}>
             {!isLoading ? (

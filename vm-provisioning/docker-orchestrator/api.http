@@ -1,6 +1,6 @@
 ﻿
 ### Run code
-POST http://localhost:8080/run-code
+POST http://localhost:8081/run-code
 Content-Type: application/json
 
 {
@@ -13,4 +13,13 @@ Content-Type: application/json
       "content": "using System;\n\nnamespace Test\n{\n    public class Test\n    {\n        public static void Main()\n        {\n            Console.WriteLine(\"Hello, World!\");\n        }\n    }\n}\n"
     }
   ]
+}
+
+### Change step
+POST http://localhost:8081/change-step
+
+{
+  "user": "codeinteractive",
+  "courseId": "testing-in-dotnet",
+  "courseStep": "1.2"
 }

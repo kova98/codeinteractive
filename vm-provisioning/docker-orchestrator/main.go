@@ -18,9 +18,33 @@ func main() {
 
 	mux := http.NewServeMux()
 	mux.Handle("/run-code", middleware.CORS(http.HandlerFunc(runCodeHandler)))
+	mux.Handle("/change-step", middleware.CORS(http.HandlerFunc(changeStepHandler)))
 
-	log.Println("Server is listening on port 8080...")
-	log.Fatal(http.ListenAndServe(":8080", mux))
+	log.Println("Server is listening on port 8081...")
+	log.Fatal(http.ListenAndServe(":8081", mux))
+}
+
+func changeStepHandler(w http.ResponseWriter, r *http.Request) {
+	var req models.ChangeStepRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		http.Error(w, "Invalid request body", http.StatusBadRequest)
+		return
+	}
+
+	dirPath := getCoursePath(req.User, req.CourseID)
+
+	output, err := executeCmds([][]string{
+		{"git", "checkout", "-f", req.CourseStep},
+		{"git", "reset", "--hard", "origin/" + req.CourseStep},
+	}, dirPath)
+	if err != nil {
+		http.Error(w, "Failed to execute command: "+err.Error()+"\n"+output, http.StatusInternalServerError)
+		return
+	}
+
+	// Return the output of the command in the response
+	w.WriteHeader(http.StatusOK)
+	w.Write([]byte(output))
 }
 
 func runCodeHandler(w http.ResponseWriter, r *http.Request) {
@@ -35,19 +59,19 @@ func runCodeHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// get folder path from request
-	folderPath := getCoursePath(req.User, req.CourseID)
+	// get dir path from request
+	dirPath := getCoursePath(req.User, req.CourseID)
 
 	for _, change := range req.Changes {
 		// write content to file
 
-		filePath := folderPath + "/" + change.FileName
+		filePath := dirPath + "/" + change.FileName
 
 		file, err := os.OpenFile(filePath, os.O_WRONLY|os.O_TRUNC, 0644)
 		if err != nil {
 			if os.IsNotExist(err) {
 				http.Error(w, "File does not exist.", http.StatusBadRequest)
-				output, _ := executeCmd([]string{"ls"}, folderPath)
+				output, _ := executeCmd([]string{"ls"}, dirPath)
 				log.Printf("File %s does not exist. Files in folder: %v\n", filePath, output)
 			} else {
 				http.Error(w, "Failed to open file: "+err.Error(), http.StatusInternalServerError)
@@ -76,7 +100,7 @@ func runCodeHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Execute command and capture output
-	output, err := executeCmd([]string{"dotnet", "test", "Cars.Test.csproj"}, folderPath)
+	output, err := executeCmd([]string{"dotnet", "test", "Cars.Test.csproj"}, dirPath)
 	if err != nil {
 		http.Error(w, "Failed to execute command: "+err.Error()+"\n"+output, http.StatusInternalServerError)
 		return
@@ -107,29 +131,43 @@ func getCoursePath(username string, courseID string) string {
 	return fmt.Sprint("/tmp/", username, "/", courseID)
 }
 
+func getUserPath(username string) string {
+	return fmt.Sprint("/tmp/", username)
+}
+
 func initializeUser(username string) {
-	// create dir for course testing-in-dotnet
 	dirPath := getCoursePath(username, "testing-in-dotnet")
-	if _, err := os.Stat(dirPath); os.IsNotExist(err) {
-		if err := os.MkdirAll(dirPath, os.ModePerm); err != nil {
-			log.Fatalf("Failed to create folder: %v\n", dirPath)
-		}
-	}
 
-	// delete everything in the dest dir
-	cmd := exec.Command("rm", "-rf", dirPath+"/*")
-	cmd.Stdout = os.Stdout
-	cmd.Stderr = os.Stderr
-
-	// copy contents of testing-in-dotnet to the dir
-	srcDir := "courses/testing-in-dotnet/."
-	cmd = exec.Command("cp", "-r", srcDir, dirPath)
+	// delete the dirPath
+	cmd := exec.Command("rm", "-rf", dirPath)
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 
 	if err := cmd.Run(); err != nil {
-		log.Fatalf("Failed to copy directory: %v", err)
+		log.Printf("Failed to delete directory: %v", err)
 	}
+
+	// clone the repo
+	cmd = exec.Command("git", "clone", "https://github.com/kova98/course-testing-in-dotnet.git", dirPath)
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+
+	if err := cmd.Run(); err != nil {
+		log.Fatalf("Failed to clone repo: %v", err)
+	}
+}
+
+func executeCmds(cmds [][]string, path string) (string, error) {
+	var allOutput string
+	for _, cmd := range cmds {
+		output, err := executeCmd(cmd, path)
+		if err != nil {
+			return allOutput, err
+		}
+		allOutput += output + "\n"
+	}
+
+	return allOutput, nil
 }
 
 func executeCmd(cmd []string, path string) (string, error) {
