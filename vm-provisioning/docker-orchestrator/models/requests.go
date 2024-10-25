@@ -1,19 +1,14 @@
 package models
 
-type RunCodeRequest struct {
-	User       string   `json:"user"`
-	CourseID   string   `json:"courseId"`
-	CourseStep int      `json:"courseStep"`
-	Changes    []Change `json:"changes"`
-}
-
-type Change struct {
-	FileName string `json:"fileName"`
-	Content  string `json:"content"`
+type RunCommandRequest struct {
+	User     string   `json:"user"`
+	CourseID string   `json:"courseId"`
+	Command  []string `json:"command"`
 }
 
 type ChangeStepRequest struct {
 	User       string `json:"user"`
 	CourseID   string `json:"courseId"`
 	CourseStep string `json:"courseStep"`
+	OpenFile   string `json:"openFile"`
 }

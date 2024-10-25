@@ -1,17 +1,13 @@
 const API_URL = 'http://localhost:8081';
 
-export interface RunRequest {
+export interface RunCommandRequest {
   user: string;
   courseId: string;
-  courseStep: number;
-  changes: {
-    fileName: string;
-    content: string;
-  }[];
+  command: string[];
 }
 
-export const run = async (req: RunRequest): Promise<string> => {
-  const response = await fetch(`${API_URL}/run-code`, {
+export const run = async (req: RunCommandRequest): Promise<string> => {
+  const response = await fetch(`${API_URL}/run-cmd`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -26,6 +22,7 @@ export interface ChangeStepRequest {
   user: string;
   courseId: string;
   courseStep: string;
+  openFile: string;
 }
 
 export const changeStep = async (req: ChangeStepRequest): Promise<void> => {

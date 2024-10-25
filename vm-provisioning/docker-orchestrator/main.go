@@ -7,7 +7,6 @@ import (
 	"github.com/kova98/codeinteractive/docker-monitor/models"
 	"log"
 	"net/http"
-	"net/url"
 	"os"
 	"os/exec"
 )
@@ -17,11 +16,30 @@ func main() {
 	initializeUser("codeinteractive")
 
 	mux := http.NewServeMux()
-	mux.Handle("/run-code", middleware.CORS(http.HandlerFunc(runCodeHandler)))
+	mux.Handle("/run-cmd", middleware.CORS(http.HandlerFunc(runCmdHandler)))
 	mux.Handle("/change-step", middleware.CORS(http.HandlerFunc(changeStepHandler)))
 
 	log.Println("Server is listening on port 8081...")
 	log.Fatal(http.ListenAndServe(":8081", mux))
+}
+
+func runCmdHandler(w http.ResponseWriter, r *http.Request) {
+	var req models.RunCommandRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		http.Error(w, "Invalid request body", http.StatusBadRequest)
+		return
+	}
+
+	dirPath := getCoursePath(req.User, req.CourseID)
+	output, err := executeCmd(req.Command, dirPath)
+	if err != nil {
+		http.Error(w, "Failed to execute command: "+err.Error()+"\n"+output, http.StatusInternalServerError)
+		return
+	}
+
+	// Return the output of the command in the response
+	w.WriteHeader(http.StatusOK)
+	w.Write([]byte(output))
 }
 
 func changeStepHandler(w http.ResponseWriter, r *http.Request) {
@@ -32,10 +50,11 @@ func changeStepHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	dirPath := getCoursePath(req.User, req.CourseID)
-
+	//file := dirPath + "/" + req.OpenFile
 	output, err := executeCmds([][]string{
 		{"git", "checkout", "-f", req.CourseStep},
 		{"git", "reset", "--hard", "origin/" + req.CourseStep},
+		//{"code-server", file},
 	}, dirPath)
 	if err != nil {
 		http.Error(w, "Failed to execute command: "+err.Error()+"\n"+output, http.StatusInternalServerError)
@@ -45,86 +64,6 @@ func changeStepHandler(w http.ResponseWriter, r *http.Request) {
 	// Return the output of the command in the response
 	w.WriteHeader(http.StatusOK)
 	w.Write([]byte(output))
-}
-
-func runCodeHandler(w http.ResponseWriter, r *http.Request) {
-	var req models.RunCodeRequest
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		http.Error(w, "Invalid request body", http.StatusBadRequest)
-		return
-	}
-
-	if err := validateRunCodeRequest(req); err != nil {
-		http.Error(w, err.Error(), http.StatusBadRequest)
-		return
-	}
-
-	// get dir path from request
-	dirPath := getCoursePath(req.User, req.CourseID)
-
-	for _, change := range req.Changes {
-		// write content to file
-
-		filePath := dirPath + "/" + change.FileName
-
-		file, err := os.OpenFile(filePath, os.O_WRONLY|os.O_TRUNC, 0644)
-		if err != nil {
-			if os.IsNotExist(err) {
-				http.Error(w, "File does not exist.", http.StatusBadRequest)
-				output, _ := executeCmd([]string{"ls"}, dirPath)
-				log.Printf("File %s does not exist. Files in folder: %v\n", filePath, output)
-			} else {
-				http.Error(w, "Failed to open file: "+err.Error(), http.StatusInternalServerError)
-			}
-			return
-		}
-		defer func() {
-			if err := file.Close(); err != nil {
-				log.Printf("Failed to close file: %v\n", err)
-			}
-		}()
-
-		content, err := url.QueryUnescape(change.Content)
-		log.Printf("Received content: %s", content)
-		if err != nil {
-			http.Error(w, "Failed to decode content: "+err.Error(), http.StatusInternalServerError)
-			return
-		}
-
-		// Write content to the file
-		_, err = file.Write([]byte(content))
-		if err != nil {
-			http.Error(w, "Failed to write to file: "+err.Error(), http.StatusInternalServerError)
-			return
-		}
-	}
-
-	// Execute command and capture output
-	output, err := executeCmd([]string{"dotnet", "test", "Cars.Test.csproj"}, dirPath)
-	if err != nil {
-		http.Error(w, "Failed to execute command: "+err.Error()+"\n"+output, http.StatusInternalServerError)
-		return
-	}
-
-	// Return the output of the command in the response
-	w.WriteHeader(http.StatusOK)
-	w.Write([]byte(output))
-}
-
-func validateRunCodeRequest(req models.RunCodeRequest) error {
-	if req.User == "" {
-		return fmt.Errorf("User is required")
-	}
-
-	if req.CourseID == "" {
-		return fmt.Errorf("CourseID is required")
-	}
-
-	if len(req.Changes) == 0 {
-		return fmt.Errorf("Changes are required")
-	}
-
-	return nil
 }
 
 func getCoursePath(username string, courseID string) string {

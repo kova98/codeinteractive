@@ -4,7 +4,7 @@ import { ChapterSelector } from '@/components/tutorial-runner/chapter-selector';
 import { PartSelector } from '@/components/tutorial-runner/part-selector';
 import * as React from 'react';
 import { Button } from '@/components/ui/button';
-import { changeStep, ChangeStepRequest, run, RunRequest } from '@/lib/api-provider';
+import { changeStep, ChangeStepRequest, run, RunCommandRequest } from '@/lib/api-provider';
 import { useState, useEffect, useCallback } from 'react';
 import Editor from '@/components/editor';
 import { cn } from '@/lib/utils';
@@ -39,21 +39,24 @@ const TutorialRunner: React.FC = ({ parts }: { parts: Part[] }) => {
 
     setOutput('');
     setCanRun(part.canRun);
+
+    const req: ChangeStepRequest = {
+      courseId: 'testing-in-dotnet',
+      courseStep: `${part.chapter}.${part.value}`,
+      user: 'codeinteractive',
+      openFile: 'CarServiceTests.cs',
+    };
+
+    changeStep(req);
   }, [part]);
 
   const runCode = async () => {
     setIsLoading(true);
     const codeText = document.querySelector('.monaco-scrollable-element')?.textContent || '';
-    const request: RunRequest = {
-      changes: [
-        {
-          fileName: 'CarServiceTests.cs',
-          content: codeText,
-        },
-      ],
+    const request: RunCommandRequest = {
       courseId: 'testing-in-dotnet',
-      courseStep: part.value,
       user: 'codeinteractive',
+      command: ['dotnet', 'test'],
     };
     const result = await run(request);
     setOutput(result);
@@ -63,16 +66,7 @@ const TutorialRunner: React.FC = ({ parts }: { parts: Part[] }) => {
   const goToNextPart = () => {
     const nextPartIndex = parts.findIndex((p) => p.value === part.value) + 1;
     if (nextPartIndex < parts.length) {
-      const part = parts[nextPartIndex];
-      const req: ChangeStepRequest = {
-        courseId: 'testing-in-dotnet',
-        courseStep: `${part.chapter}.${part.value}`,
-        user: 'codeinteractive',
-      };
-
-      changeStep(req).then(() => {
-        setPart(part);
-      });
+      setPart(parts[nextPartIndex]);
     }
   };
 
@@ -96,6 +90,14 @@ const TutorialRunner: React.FC = ({ parts }: { parts: Part[] }) => {
           height="100%"
           sandbox="allow-same-origin allow-scripts"
         ></iframe>
+        <ul
+          id="output-container"
+          className={cn('h-1/5 max-h-[30%] p-5 bg-[#1e1e1e] rounded-b-md overflow-y-auto text-white')}
+        >
+          {output.split('\n').map((line, index) => (
+            <li key={index}>{line}</li>
+          ))}
+        </ul>
         <div className="flex justify-between py-2">
           <Button variant="outline" onClick={runCode} disabled={!canRun}>
             {!isLoading ? (
