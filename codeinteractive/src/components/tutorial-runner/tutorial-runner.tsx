@@ -15,6 +15,7 @@ const TutorialRunner: React.FC = ({ parts }: { parts: Part[] }) => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [canRun, setCanRun] = useState<boolean>(false);
   const [canGoNext, setCanGoNext] = useState<boolean>(true);
+  const CODE_SERVER_URL = 'http://playground.rokokovac.com:8080';
 
   useEffect(() => {
     setOutput('');
@@ -73,12 +74,7 @@ const TutorialRunner: React.FC = ({ parts }: { parts: Part[] }) => {
         <div className="flex-grow overflow-y-auto pr-5">{renderPart()}</div>
       </div>
       <div id="editor-container" className="col-span-1 flex flex-col h-full overflow-hidden">
-        <iframe
-          src="http://127.0.0.1:8080/"
-          width="100%"
-          height="100%"
-          sandbox="allow-same-origin allow-scripts"
-        ></iframe>
+        <iframe src={CODE_SERVER_URL} width="100%" height="100%" sandbox="allow-same-origin allow-scripts"></iframe>
         <ul
           id="output-container"
           className={cn('h-1/5 max-h-[30%] p-5 bg-[#1e1e1e] rounded-b-md overflow-y-auto text-white')}

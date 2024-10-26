@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:8081';
+const API_URL = 'http://playground.rokokovac.com:8081';
 
 export interface RunCommandRequest {
   user: string;
