@@ -86,8 +86,11 @@ func initializeUser(username string) {
 		log.Printf("Failed to delete directory: %v", err)
 	}
 
+	token := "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"
+	url := fmt.Sprintf("https://%s@github.com/kova98/course-testing-in-dotnet.git", token)
+
 	// clone the repo
-	cmd = exec.Command("git", "clone", "https://github.com/kova98/course-testing-in-dotnet.git", dirPath)
+	cmd = exec.Command("git", "clone", "-v", url, dirPath)
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 
