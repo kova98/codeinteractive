@@ -5,29 +5,26 @@ COPY . .
 RUN go mod download
 RUN go build -o codeint
 
+# Stage 2: Set up environment and code-server
 FROM mcr.microsoft.com/dotnet/sdk:8.0-noble-amd64
 
 WORKDIR /app
 
-COPY --from=build /app/codeint .
-
 USER root
-
 RUN chmod -R 777 /tmp
 
-# Copy Visual Studio Code settings 
-COPY vscode-config.json /root/.local/share/code-server/user-data-dir/settings.json
+# Install code-server
+COPY code-server-install.sh /tmp/
+RUN chmod +x /tmp/code-server-install.sh && sh -x /tmp/code-server-install.sh
 
-# Copy the code-server configuration file
+# Copy vscode and code-server config
+COPY vscode-config.json /root/.local/share/code-server/User/settings.json
 COPY code-server-config.yaml /root/.config/code-server/config.yaml
 
-# Install code-server
-COPY code-server-install.sh .  
-RUN chmod +x code-server-install.sh  
-RUN sh -x ./code-server-install.sh
+COPY --from=build /app/codeint .
 
 EXPOSE 8080
 EXPOSE 8081
 
-CMD /bin/sh -c "~/.local/bin/code-server --bind-addr 0.0.0.0:8080 & CODE_SERVER_PID=$! && ./codeint && wait $CODE_SERVER_PID"
-
+# Start code-server and application
+CMD /bin/sh -c "code-server --bind-addr 0.0.0.0:8080 & CODE_SERVER_PID=$! && ./codeint && wait $CODE_SERVER_PID"
