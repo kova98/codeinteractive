@@ -1,18 +1,11 @@
 ﻿
-### Run code
-POST http://localhost:8081/run-code
-Content-Type: application/json
+### Run command
+POST http://localhost:8081/run-cmd
 
 {
   "user": "codeinteractive",
   "courseId": "testing-in-dotnet",
-  "courseStep": 1,
-  "changes": [
-    {
-      "fileName": "Test.cs",
-      "content": "using System;\n\nnamespace Test\n{\n    public class Test\n    {\n        public static void Main()\n        {\n            Console.WriteLine(\"Hello, World!\");\n        }\n    }\n}\n"
-    }
-  ]
+  "command": ["code-server", "."]
 }
 
 ### Change step

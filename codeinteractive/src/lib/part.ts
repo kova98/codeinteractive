@@ -4,5 +4,5 @@ export interface Part {
   chapter: number;
   label: string;
   comp: React.ReactElement;
-  initialCode: string;
+  openFile?: string;
 }

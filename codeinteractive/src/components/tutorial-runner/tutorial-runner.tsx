@@ -6,37 +6,17 @@ import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { changeStep, ChangeStepRequest, run, RunCommandRequest } from '@/lib/api-provider';
 import { useState, useEffect, useCallback } from 'react';
-import Editor from '@/components/editor';
 import { cn } from '@/lib/utils';
 import { Part } from '@/lib/part';
 
 const TutorialRunner: React.FC = ({ parts }: { parts: Part[] }) => {
   const [part, setPart] = useState<Part>(parts[0]); // Start with the first part
   const [output, setOutput] = useState<string>('');
-  const [initialCode, setInitialCode] = useState<string>(parts[0].initialCode);
-  const [editorHeight, setEditorHeight] = useState<string>('calc(100% - 100px)');
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [canRun, setCanRun] = useState<boolean>(false);
   const [canGoNext, setCanGoNext] = useState<boolean>(true);
 
-  const calculateEditorHeight = useCallback(() => {
-    const outputHeight = document.getElementById('output-container')?.offsetHeight || 0;
-    const containerHeight = document.getElementById('editor-container')?.offsetHeight || 0;
-    const newEditorHeight = containerHeight - outputHeight;
-    setEditorHeight(`${newEditorHeight}px`);
-  }, []);
-
   useEffect(() => {
-    calculateEditorHeight();
-    window.addEventListener('resize', calculateEditorHeight);
-    return () => {
-      window.removeEventListener('resize', calculateEditorHeight);
-    };
-  }, [calculateEditorHeight]);
-
-  useEffect(() => {
-    setInitialCode(parts.find((p) => p.value === part.value)?.initialCode || '');
-
     setOutput('');
     setCanRun(part.canRun);
 
@@ -44,15 +24,24 @@ const TutorialRunner: React.FC = ({ parts }: { parts: Part[] }) => {
       courseId: 'testing-in-dotnet',
       courseStep: `${part.chapter}.${part.value}`,
       user: 'codeinteractive',
-      openFile: 'CarServiceTests.cs',
+      openFile: part.openFile ?? lastOpenFile(parts.indexOf(part)),
     };
 
     changeStep(req);
   }, [part]);
 
+  function lastOpenFile(startIndex: number): string {
+    const previousParts = parts.slice(0, startIndex).reverse();
+    for (const part of previousParts) {
+      if (part.openFile) {
+        return part.openFile;
+      }
+    }
+    return '';
+  }
+
   const runCode = async () => {
     setIsLoading(true);
-    const codeText = document.querySelector('.monaco-scrollable-element')?.textContent || '';
     const request: RunCommandRequest = {
       courseId: 'testing-in-dotnet',
       user: 'codeinteractive',

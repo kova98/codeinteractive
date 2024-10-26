@@ -50,11 +50,11 @@ func changeStepHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	dirPath := getCoursePath(req.User, req.CourseID)
-	//file := dirPath + "/" + req.OpenFile
+	file := dirPath + "/" + req.OpenFile
 	output, err := executeCmds([][]string{
 		{"git", "checkout", "-f", req.CourseStep},
 		{"git", "reset", "--hard", "origin/" + req.CourseStep},
-		//{"code-server", file},
+		{"code-server", file},
 	}, dirPath)
 	if err != nil {
 		http.Error(w, "Failed to execute command: "+err.Error()+"\n"+output, http.StatusInternalServerError)

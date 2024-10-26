@@ -25,7 +25,8 @@ public string[] GetModels(string make) => make switch
       </TypographyP>
       <CodeSnippet code={codeSnippet} />
       <TypographyP>
-        Try running the tests again. You should see that the test fails, and a nice descriptive message telling you why.
+        Modify the GetModels method to include the typo and try running the tests again. You should see that the test
+        fails, and a nice descriptive message telling you why.
       </TypographyP>
     </div>
   );

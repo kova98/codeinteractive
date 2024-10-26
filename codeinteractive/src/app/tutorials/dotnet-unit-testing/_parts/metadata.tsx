@@ -13,7 +13,7 @@ export const parts: Part[] = [
     label: '1.1. Benefits Of Unit Testing',
     comp: <Part1 />,
     canRun: false,
-    initialCode: ``,
+    openFile: 'README.md',
   },
   {
     value: 2,
@@ -21,17 +21,7 @@ export const parts: Part[] = [
     label: '1.2. Example Project',
     comp: <Part2 />,
     canRun: false,
-    initialCode: `
-public class CarService
-{
-    public string[] GetModels(string make) => make switch
-    {
-        "Honda" => new[] { "Civic", "Accord", "CR-V" },
-        "Tesla" => new[] { "Model S", "Model Y" },
-        "Ford" => new[] { "Mustang" },
-        _ => throw new ArgumentException("Invalid car make", nameof(make))
-    };
-}`.trim(),
+    openFile: 'Cars/CarService.cs',
   },
   {
     value: 3,
@@ -39,31 +29,15 @@ public class CarService
     label: '1.3. The Testing Framework — xUnit',
     comp: <Part3 />,
     canRun: false,
-    initialCode: `
-public class UnitTest1
-{
-  [Fact]
-  public void Test1()
-  { 
-  
-  }
-} 
-  `.trim(),
+    openFile: 'Cars.Test/UnitTest1.cs',
   },
   {
     value: 4,
     chapter: 1,
-    label: '1.4. Creating the Test Project',
+    label: '1.4. Facts',
     comp: <Part4 />,
     canRun: false,
-    initialCode: `
-// Given
-
-// When
-
-// Then
-    
-    `.trim(),
+    openFile: 'Cars.Test/UnitTest1.cs',
   },
   {
     value: 5,
@@ -71,12 +45,7 @@ public class UnitTest1
     label: '1.5. Your First Test',
     comp: <Part5 />,
     canRun: true,
-    initialCode: `
-// Given a CarService
-
-// When GetModels is called with the parameter "Ford"
-
-// Then we should get a list containing one item - "Mustang"`.trim(),
+    openFile: 'Cars.Test/CarServiceTests.cs',
   },
   {
     value: 6,
@@ -84,18 +53,6 @@ public class UnitTest1
     label: '1.6. Detecting Regressions',
     comp: <Part6 />,
     canRun: true,
-    initialCode: `
-public class CarService
-{
-    public string[] GetModels(string make) => make switch
-    {
-        "Honda" => new[] { "Civic", "Accord", "CR-V" },
-        "Tesla" => new[] { "Model S", "Model Y" },
-        "Ford" => new[] { "Mustnag" }, // Typo introduced
-        "Skoda" => new[] { "Fabia", "Octavia" },
-        _ => throw new ArgumentException("Invalid car make", nameof(make))
-    };
-}`.trim(),
+    openFile: 'Cars/CarService.cs',
   },
-  // Additional parts can be added as needed
 ];
