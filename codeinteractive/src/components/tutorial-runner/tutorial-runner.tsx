@@ -15,7 +15,7 @@ const TutorialRunner: React.FC = ({ parts }: { parts: Part[] }) => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [canRun, setCanRun] = useState<boolean>(false);
   const [canGoNext, setCanGoNext] = useState<boolean>(true);
-  const CODE_SERVER_URL = 'http://playground.rokokovac.com:8080';
+  const CODE_SERVER_URL = 'https://playground.rokokovac.com/cs';
 
   useEffect(() => {
     setOutput('');

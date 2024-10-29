@@ -1,4 +1,4 @@
-const API_URL = 'http://playground.rokokovac.com:8081';
+const API_URL = 'https://playground.rokokovac.com/codeint';
 
 export interface RunCommandRequest {
   user: string;
