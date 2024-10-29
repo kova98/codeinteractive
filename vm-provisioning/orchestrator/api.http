@@ -1,0 +1,7 @@
+﻿### Start
+POST http://localhost:8080/start
+
+{
+  "userId": "codeinteractive",
+  "courseId": "testing-in-dotnet"
+}
