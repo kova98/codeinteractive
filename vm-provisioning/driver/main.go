@@ -3,8 +3,6 @@ package main
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/kova98/codeinteractive/docker-monitor/middleware"
-	"github.com/kova98/codeinteractive/docker-monitor/models"
 	"log"
 	"net/http"
 	"os"
@@ -16,15 +14,15 @@ func main() {
 	initializeUser("codeinteractive")
 
 	mux := http.NewServeMux()
-	mux.Handle("/run-cmd", middleware.CORS(http.HandlerFunc(runCmdHandler)))
-	mux.Handle("/change-step", middleware.CORS(http.HandlerFunc(changeStepHandler)))
+	mux.Handle("/run-cmd", CORS(http.HandlerFunc(runCmdHandler)))
+	mux.Handle("/change-step", CORS(http.HandlerFunc(changeStepHandler)))
 
 	log.Println("Server is listening on port 8081...")
 	log.Fatal(http.ListenAndServe(":8081", mux))
 }
 
 func runCmdHandler(w http.ResponseWriter, r *http.Request) {
-	var req models.RunCommandRequest
+	var req RunCommandRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "Invalid request body", http.StatusBadRequest)
 		return
@@ -43,7 +41,7 @@ func runCmdHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func changeStepHandler(w http.ResponseWriter, r *http.Request) {
-	var req models.ChangeStepRequest
+	var req ChangeStepRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "Invalid request body", http.StatusBadRequest)
 		return
