@@ -5,3 +5,7 @@ POST http://localhost:8080/start
   "userId": "codeinteractive",
   "courseId": "testing-in-dotnet"
 }
+
+### Container
+
+WEBSOCKET ws://localhost:8080/container?user=codeinteractive

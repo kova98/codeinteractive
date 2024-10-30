@@ -27,10 +27,10 @@ type StartRequest struct {
 	UserId   string
 }
 
-func (h *StartHandler) Handle(rw http.ResponseWriter, r *http.Request) {
+func (h *StartHandler) Handle(w http.ResponseWriter, r *http.Request) {
 	req := StartRequest{}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		http.Error(rw, "Invalid request body: "+err.Error(), http.StatusBadRequest)
+		http.Error(w, "Invalid request body: "+err.Error(), http.StatusBadRequest)
 		return
 	}
 
@@ -45,7 +45,7 @@ func (h *StartHandler) Handle(rw http.ResponseWriter, r *http.Request) {
 		output, err := util.ExecuteCmd([]string{
 			"docker", "run", "-d", "-p", csBinding, "-p", driverBinding, "-m", "400m", "--memory-swap", "1g", img})
 		if err != nil {
-			http.Error(rw, "Failed to execute command: "+err.Error(), http.StatusInternalServerError)
+			http.Error(w, "Failed to execute command: "+err.Error(), http.StatusInternalServerError)
 			return
 		}
 
@@ -59,7 +59,7 @@ func (h *StartHandler) Handle(rw http.ResponseWriter, r *http.Request) {
 			DriverPort:     driverPort,
 		}
 
-		rw.Write([]byte("Container started"))
+		w.Write([]byte("Container started"))
 	}
 }
 
