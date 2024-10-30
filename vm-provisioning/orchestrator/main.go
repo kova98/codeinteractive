@@ -81,7 +81,7 @@ func startHandler(rw http.ResponseWriter, r *http.Request) {
 	// Start docker container if it doesn't exist
 	if _, ok := activeContainers[user]; !ok {
 		output, err := executeCmds([][]string{
-			{"docker", "run", "-d", "-p", csBinding, "-p", driverBinding, img},
+			{"docker", "run", "-d", "-p", csBinding, "-p", driverBinding, "-m", "400m", "--memory-swap", "1g", img},
 		})
 		if err != nil {
 			http.Error(rw, "Failed to execute command: "+err.Error(), http.StatusInternalServerError)
