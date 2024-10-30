@@ -5,7 +5,11 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"os"
 	"os/exec"
+	"os/signal"
+	"strings"
+	"syscall"
 )
 
 type Container struct {
@@ -23,13 +27,37 @@ func main() {
 	// - keeping track of all active containers and their ports
 	// - routing user requests to the appropriate container
 
-	// The orchestrator service should have the following endpoints:
-	//
+	sigCh := make(chan os.Signal, 1)
+	signal.Notify(sigCh, syscall.SIGINT, syscall.SIGTERM)
+	go func() {
+		<-sigCh
+		log.Println("Shutting down, cleaning up containers...")
+		cleanup()
+		os.Exit(0)
+	}()
 
 	http.HandleFunc("/start", startHandler)
 
 	log.Println("Server is listening on port 8080...")
 	log.Fatal(http.ListenAndServe(":8080", nil))
+}
+
+func cleanup() {
+	for _, container := range activeContainers {
+		out, err := executeCmd([]string{"docker", "stop", container.Id})
+		if err != nil {
+			log.Printf("Failed to stop container: %s\n%s", container.Id, out)
+			continue
+		}
+		log.Printf("Stopped container: %s", container.Id)
+
+		out, err = executeCmd([]string{"docker", "rm", container.Id})
+		if err != nil {
+			log.Printf("Failed to remove container: %s\n%s", container.Id, out)
+			continue
+		}
+		log.Printf("Removed container: %s", container.Id)
+	}
 }
 
 type StartRequest struct {
@@ -60,17 +88,17 @@ func startHandler(rw http.ResponseWriter, r *http.Request) {
 			return
 		}
 
+		log.Printf("Started container: %s", output)
+
 		// Store container info
 		activeContainers[user] = Container{
-			Id:             output,
+			Id:             strings.TrimSpace(output),
 			CodeServerPort: csPort,
 			DriverPort:     driverPort,
 		}
 
 		rw.Write([]byte("Container started"))
 	}
-
-	rw.WriteHeader(http.StatusOK)
 }
 
 var counter int = 0
