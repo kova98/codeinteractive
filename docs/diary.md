@@ -236,5 +236,30 @@ I've refactored and organized the code, and added the container endpoint. It can
 
 ### Info
 
-**logged:** 1h 40min @ 23:50
+**logged:** 1h 40min @ 23:50  
 **feeling:** happy with progress, tired
+
+## 2024/31/10
+
+### Notes
+
+Today, I'll further test the container endpoint and try and get it to work in production. I will be very surprised if it works in the state I left it yesterday, but who knows.
+
+My approach has proven to be wrong. The websocket router is irrelevant. The only thing I need to serve is the http endpoint, and the served files will do the rest. However, the served files are now trying to reach other files thinking they're server from the root. However, I'm serving them from /container. So that won't work. I'm exploring other options, namely subdomains with nginx and docker swarm.
+
+Some guy solved this and wrote about it extensively on https://github.com/coder/code-server/pull/1115. There's mentions of detecting idleness as well, which I'm going to need later on. Some useful info here as well: https://github.com/coder/code-server/issues/1636
+
+Here's what I decided to do:
+
+- the orchestrator will be dockerized along with an nginx server
+- the orchestrator will modify and reload nginx config whenever needed
+- subdomains will be used to route to users' containers, eg. user123.be.codeinteractive.dev/
+
+I've made a lot of progress, but a lot still has to be done. I've set up the nginx and the proxying seems to work.
+
+Tommorrow, I will get it ready for deployment. I need to make the server_name configurable, and set up orchestrator to host communication, so I can run docker commands from the orchestrator container
+
+### Info
+
+**logged:** 2h 45min @ 23:50
+**feeling:** excited
