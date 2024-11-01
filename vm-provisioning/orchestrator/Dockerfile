@@ -4,21 +4,20 @@ WORKDIR /app
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-RUN CGO_ENABLED=0 GOOS=linux go build -o myapp .
+RUN CGO_ENABLED=0 GOOS=linux go build -o orchestrator .
 
 # Stage 2: Nginx and Docker CLI
 FROM nginx:alpine
 
-# tini ensures that the go process receives signals
 RUN apk add --no-cache docker-cli tini
 
-RUN apk add --no-cache docker-cli
-COPY nginx.conf /etc/nginx/nginx.conf
-COPY --from=builder /app/myapp /usr/local/bin/myapp
+COPY --from=builder /app/orchestrator /usr/local/bin/orchestrator
+COPY nginx.conf /etc/nginx/nginx.conf.template
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
 
 EXPOSE 80
 EXPOSE 443
 
-ENTRYPOINT ["/sbin/tini", "--"]
-CMD ["sh", "-c", "nginx -g 'daemon off;' & /usr/local/bin/myapp"]
-
+# tini ensures that the Go process receives signals
+ENTRYPOINT ["/sbin/tini", "--", "/usr/local/bin/entrypoint.sh"]
