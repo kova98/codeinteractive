@@ -1,5 +1,5 @@
 ﻿### Start
-POST http://codeinteractive.localhost/orc-api/start
+POST http://localhost/start
 
 {
   "userId": "codeinteractive",
