@@ -39,17 +39,18 @@ func (h *StartHandler) Handle(w http.ResponseWriter, r *http.Request) {
 	csBinding := fmt.Sprintf("%d:8080", csPort)
 	driverBinding := fmt.Sprintf("%d:8081", driverPort)
 	img := "kova98k/codeinteractive:dotnet" // TODO: resolve image from course ID
+	network := "codeinteractive"
 
 	// Start docker container if it doesn't exist
 	if _, ok := (*h.containers)[user]; !ok {
 		output, err := util.ExecuteCmd([]string{
-			"docker", "run", "-d", "-p", csBinding, "-p", driverBinding, "-m", "400m", "--memory-swap", "1g", img})
+			"docker", "run", "-d", "--name", user, "--network", network, "-p", csBinding, "-p", driverBinding, "-m", "400m", "--memory-swap", "1g", img})
 		if err != nil {
 			http.Error(w, "Failed to execute command: "+err.Error(), http.StatusInternalServerError)
 			return
 		}
 
-		log.Printf("Started container: %s", output)
+		log.Printf("Started container | user %s | id %s | code-server port %s | driver port %s", user, strings.TrimSpace(output), csBinding, driverBinding)
 
 		// Store container info
 		(*h.containers)[user] = &domain.Container{

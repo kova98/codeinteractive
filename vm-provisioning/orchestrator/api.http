@@ -1,11 +1,7 @@
 ﻿### Start
-POST http://localhost:8080/start
+POST http://codeinteractive.localhost/orc-api/start
 
 {
   "userId": "codeinteractive",
   "courseId": "testing-in-dotnet"
 }
-
-### Container
-
-WEBSOCKET ws://localhost:8080/container?user=codeinteractive

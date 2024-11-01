@@ -30,10 +30,8 @@ func main() {
 	}()
 
 	sh := handlers.NewStartHandler(&activeContainers)
-	ch := handlers.NewContainerHandler(&activeContainers)
 
 	http.HandleFunc("/start", sh.Handle)
-	http.HandleFunc("/container", ch.Handle)
 
 	log.Println("Server is listening on port 8080...")
 	log.Fatal(http.ListenAndServe(":8080", nil))
