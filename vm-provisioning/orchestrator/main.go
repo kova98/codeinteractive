@@ -18,13 +18,13 @@ func main() {
 	// The orchestrator service is responsible for:
 	// - starting and stopping docker containers and assigning free ports
 	// - keeping track of all active containers and their ports
-	// - routing user requests to the appropriate container
 
 	sigCh := make(chan os.Signal, 1)
-	signal.Notify(sigCh, syscall.SIGINT, syscall.SIGTERM)
+	signal.Notify(sigCh, syscall.SIGINT, syscall.SIGTERM, syscall.SIGQUIT)
 	go func() {
 		<-sigCh
 		log.Println("Shutting down, cleaning up containers...")
+		// TODO: don't clean up. Instead, save container info to a file and reload it on startup
 		cleanup()
 		os.Exit(0)
 	}()
@@ -39,14 +39,14 @@ func main() {
 
 func cleanup() {
 	for _, container := range activeContainers {
-		out, err := util.ExecuteCmd([]string{"docker", "stop", container.Id})
+		out, err := util.ExecuteCmd([]string{"docker", "stop", "--time", "1", container.Id})
 		if err != nil {
 			log.Printf("Failed to stop container: %s\n%s", container.Id, out)
 			continue
 		}
 		log.Printf("Stopped container: %s", container.Id)
 
-		out, err = util.ExecuteCmd([]string{"docker", "rm", container.Id})
+		out, err = util.ExecuteCmd([]string{"docker", "rm", "-f", container.Id})
 		if err != nil {
 			log.Printf("Failed to remove container: %s\n%s", container.Id, out)
 			continue
