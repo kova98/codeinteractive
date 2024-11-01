@@ -1,4 +1,14 @@
-const API_URL = 'https://playground.rokokovac.com/codeint';
+export const getApiUrl = (username: string) => {
+  const url = process.env.NEXT_PUBLIC_API_URL;
+  const proto = process.env.NODE_ENV === 'production' ? 'https' : 'http';
+  return `${proto}://${username}.${url}`;
+  // eg. https://username.be.codeinteractive.com
+};
+
+export const getDriverUrl = (username: string) => {
+  const api = getApiUrl(username);
+  return `${api}/driver`;
+};
 
 export interface RunCommandRequest {
   user: string;
@@ -7,7 +17,8 @@ export interface RunCommandRequest {
 }
 
 export const run = async (req: RunCommandRequest): Promise<string> => {
-  const response = await fetch(`${API_URL}/run-cmd`, {
+  const url = getDriverUrl(req.user);
+  const response = await fetch(`${url}/run-cmd`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -26,7 +37,8 @@ export interface ChangeStepRequest {
 }
 
 export const changeStep = async (req: ChangeStepRequest): Promise<void> => {
-  await fetch(`${API_URL}/change-step`, {
+  const url = getDriverUrl(req.user);
+  await fetch(`${url}/change-step`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
