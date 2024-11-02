@@ -308,3 +308,16 @@ I ended up researching all the different auth options again and considered Next 
 
 **logged:** 7h @ 23:55  
 **feeling:** happy with progress
+
+## 2024/01/11
+
+### Notes
+
+Today will be an extremely short session (30 min). I'll try to do as much as I can, but probably won't make any significant progress.
+
+I went through a bit of this guide https://supabase.com/docs/guides/auth/server-side/nextjs but haven't completed it. Seems simple enough, I hope to finish it tommorrow.
+
+### Info
+
+**logged:** 30min @ 20:45
+**feeling:** excited about adding users, sad about lack of time
