@@ -321,3 +321,16 @@ I went through a bit of this guide https://supabase.com/docs/guides/auth/server-
 
 **logged:** 30min @ 20:45
 **feeling:** excited about adding users, sad about lack of time
+
+## 2024/02/11
+
+### Notes
+
+Another short session today as it's Sunday and I'm not feeling well. I'm continuing with the authorization.
+
+I set up everything from the guide, but it's still unclear to me how this is supposed to work. I should take a look at the example github repo instead https://github.com/vercel/next.js/tree/canary/examples/with-supabase and try and copy what's working from there. Not today though, as I've run out of time
+
+### Info
+
+**logged:** 30min @ 23:00
+**feeling:** confused, not very productive
