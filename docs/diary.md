@@ -334,3 +334,20 @@ I set up everything from the guide, but it's still unclear to me how this is sup
 
 **logged:** 30min @ 23:00
 **feeling:** confused, not very productive
+
+## 2024/03/11
+
+### Notes
+
+No time or energy today either, so I'll do the bare minimum.
+
+I'm looking through the example github repo but I have no idea what I'm looking at. The example doesn't even work. Signing up doesn't do anything, neither does logging in. Supabase is proving to be harder to use than I anticipated.
+
+Seems like the problem was the email wasn't being sent because I need to add the custom SMTP server settings. I've disabled the email confirmation and now the registration works (on the example repo)
+
+The next step is copying everything over to my project and getting it to work. Not today though, as I've run out of time.
+
+### Info
+
+**logged:** 30min @ 23:30
+**feeling:** tired, sad about not having more time
