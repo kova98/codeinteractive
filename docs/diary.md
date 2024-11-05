@@ -351,3 +351,16 @@ The next step is copying everything over to my project and getting it to work. N
 
 **logged:** 30min @ 23:30
 **feeling:** tired, sad about not having more time
+
+## 2024/03/11
+
+### Notes
+
+Short on time, another 30 min session today.
+
+I copied everything over and it seems to work! I can sign up, sign in, and retrieve the current user.
+
+Next, I need to clean up the styling, and set up protected routes. I won't finish today, but I'm happy with the progress nonetheless.
+
+**logged:** 30min @ 23:50
+**feeling:** happy with progress even though I don't have much time
