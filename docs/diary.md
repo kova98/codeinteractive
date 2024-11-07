@@ -309,7 +309,7 @@ I ended up researching all the different auth options again and considered Next 
 **logged:** 7h @ 23:55  
 **feeling:** happy with progress
 
-## 2024/01/11
+## 2024/02/11
 
 ### Notes
 
@@ -319,10 +319,10 @@ I went through a bit of this guide https://supabase.com/docs/guides/auth/server-
 
 ### Info
 
-**logged:** 30min @ 20:45
+**logged:** 30min @ 20:45  
 **feeling:** excited about adding users, sad about lack of time
 
-## 2024/02/11
+## 2024/03/11
 
 ### Notes
 
@@ -332,10 +332,10 @@ I set up everything from the guide, but it's still unclear to me how this is sup
 
 ### Info
 
-**logged:** 30min @ 23:00
+**logged:** 30min @ 23:00  
 **feeling:** confused, not very productive
 
-## 2024/03/11
+## 2024/04/11
 
 ### Notes
 
@@ -349,10 +349,10 @@ The next step is copying everything over to my project and getting it to work. N
 
 ### Info
 
-**logged:** 30min @ 23:30
+**logged:** 30min @ 23:30  
 **feeling:** tired, sad about not having more time
 
-## 2024/03/11
+## 2024/05/11
 
 ### Notes
 
@@ -362,10 +362,12 @@ I copied everything over and it seems to work! I can sign up, sign in, and retri
 
 Next, I need to clean up the styling, and set up protected routes. I won't finish today, but I'm happy with the progress nonetheless.
 
-**logged:** 30min @ 23:50
+### Info
+
+**logged:** 30min @ 23:50  
 **feeling:** happy with progress even though I don't have much time
 
-## 2024/03/11
+## 2024/06/11
 
 ### Notes
 
@@ -381,5 +383,20 @@ Unfortunately that's it for today. Next up, I'll start cleaning up the styling a
 
 After that, I'll have to add a courses page that lists all the courses. Can't wait for the weekend.
 
-**logged:** 30min @ 23:05
+### Info
+
+**logged:** 30min @ 23:05  
 **feeling:** excited
+
+## 2024/07/11
+
+### Notes
+
+I'll start by making the navbar display on the tutorials page.
+
+There's an issue with the supabase component I'm using. It seems to be common, but I didn't manage to resolve it. https://github.com/vercel/next.js/issues/49757
+
+### Info
+
+**logged:** 30min @ 23:55  
+**feeling:**
