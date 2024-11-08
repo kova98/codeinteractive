@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import { createClient } from '@/utils/supabase/server';
-import AuthButton from '@/components/header-auth';
+import { Navbar } from '@/components/Navbar';
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
@@ -11,7 +11,8 @@ export default async function Layout({ children }: { children: React.ReactNode }
 
   return (
     <div>
-      <AuthButton />
+      <Navbar />
+
       {children}
     </div>
   );

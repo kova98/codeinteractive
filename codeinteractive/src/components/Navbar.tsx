@@ -8,6 +8,7 @@ import { buttonVariants } from './ui/button';
 import { Menu } from 'lucide-react';
 import { ModeToggle } from './mode-toggle';
 import Image from 'next/image';
+import { AuthButton } from '@/components/header-auth';
 
 interface RouteProps {
   href: string;
@@ -69,20 +70,38 @@ export const Navbar = () => {
           </span>
 
           {/* desktop */}
-          <nav className="hidden md:flex gap-2">
-            {routeList.map((route: RouteProps, i) => (
-              <a
-                rel="noreferrer noopener"
-                href={route.href}
-                key={i}
-                className={`text-[17px] ${buttonVariants({
-                  variant: 'ghost',
-                })}`}
-              >
-                {route.label}
-              </a>
-            ))}
-          </nav>
+          <header className="sticky border-b-[1px] top-0 z-40 w-full bg-white dark:border-b-slate-700 dark:bg-background">
+            <NavigationMenu className="mx-auto">
+              <NavigationMenuList className="container h-14 px-4 w-screen flex items-center justify-between">
+                {/* Logo on the left */}
+                <NavigationMenuItem className="font-bold">
+                  <a rel="noreferrer noopener" href="/" className="ml-2 font-bold text-xl flex items-center">
+                    <Image src={`/logo.png`} alt={'logo'} width="32" height="32" className={'mr-3'} />
+                    Code Interactive
+                  </a>
+                </NavigationMenuItem>
+
+                {/* Center menu buttons */}
+                <nav className="hidden md:flex gap-2 mx-auto">
+                  {routeList.map((route: RouteProps, i) => (
+                    <a
+                      rel="noreferrer noopener"
+                      href={route.href}
+                      key={i}
+                      className={`text-[17px] ${buttonVariants({
+                        variant: 'ghost',
+                      })}`}
+                    >
+                      {route.label}
+                    </a>
+                  ))}
+                </nav>
+
+                {/* Auth button on the right */}
+                <AuthButton />
+              </NavigationMenuList>
+            </NavigationMenu>
+          </header>
         </NavigationMenuList>
       </NavigationMenu>
     </header>
