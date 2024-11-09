@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Navbar } from '@/components/Navbar';
+import { Navbar } from '@/app/Navbar';
 
 export default function ComingSoon() {
   const [email, setEmail] = useState<string>('');

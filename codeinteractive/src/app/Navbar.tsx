@@ -4,9 +4,9 @@ import { useState } from 'react';
 import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from '@/components/ui/navigation-menu';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 
-import { buttonVariants } from './ui/button';
+import { buttonVariants } from '../components/ui/button';
 import { Menu } from 'lucide-react';
-import { ModeToggle } from './mode-toggle';
+import { ModeToggle } from '../components/mode-toggle';
 import Image from 'next/image';
 import { AuthButton } from '@/components/header-auth';
 
@@ -17,11 +17,11 @@ interface RouteProps {
 
 const routeList: RouteProps[] = [
   {
-    href: 'coming-soon',
+    href: '/coming-soon',
     label: 'Features',
   },
   {
-    href: 'coming-soon',
+    href: '/coming-soon',
     label: 'Pricing',
   },
 ];
