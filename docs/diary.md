@@ -417,3 +417,16 @@ Next up, I need to make the login and signup page pretty, as the style is messed
 
 **logged:** 30min @ 23:55  
 **feeling:** excited for putting in more hours tomorrow
+
+## 2024/09/11
+
+### Notes
+
+As excited as I was to put in more hours today, life obligations prevailed and I'm once again putting in the bare minimum.
+
+I made the login and signup forms pretty.
+
+### Info
+
+**logged:** 30min @ 21:30  
+**feeling:** tired
