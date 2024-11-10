@@ -52,8 +52,7 @@ export interface StartRequest {
 }
 
 export const start = async (req: StartRequest): Promise<void> => {
-  const url = getApiUrl(req.userId);
-  await fetch(`${url}/start`, {
+  await fetch(`${process.env.NEXT_PUBLIC_API_URL}/start`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
