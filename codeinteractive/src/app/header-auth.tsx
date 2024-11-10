@@ -1,6 +1,6 @@
 import { signOutAction } from '@/app/actions';
 import Link from 'next/link';
-import { Button } from './ui/button';
+import { Button } from '@/components/ui/button';
 import { createClient } from '@/utils/supabase/server';
 
 export async function AuthButton() {
@@ -10,9 +10,11 @@ export async function AuthButton() {
     data: { user },
   } = await supabase.auth.getUser();
 
+  const username = user?.email?.split('@')[0];
+
   return user ? (
     <div className="flex items-center gap-4">
-      <strong>{user.email}</strong>
+      {username}
       <form action={signOutAction}>
         <Button type="submit" variant={'outline'}>
           Sign out

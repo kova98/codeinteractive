@@ -8,7 +8,7 @@ import { buttonVariants } from '../components/ui/button';
 import { Menu } from 'lucide-react';
 import { ModeToggle } from '../components/mode-toggle';
 import Image from 'next/image';
-import { AuthButton } from '@/components/header-auth';
+import { AuthButton } from '@/app/header-auth';
 
 interface RouteProps {
   href: string;
@@ -23,6 +23,10 @@ const routeList: RouteProps[] = [
   {
     href: '/coming-soon',
     label: 'Pricing',
+  },
+  {
+    href: '/tutorials',
+    label: 'Tutorials',
   },
 ];
 

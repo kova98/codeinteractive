@@ -430,3 +430,14 @@ I made the login and signup forms pretty.
 
 **logged:** 30min @ 21:30  
 **feeling:** tired
+
+## 2024/10/11
+
+### Notes
+
+Today, I will try to put in more hours, but I'm not sure if chores will allow it.
+
+### Info
+
+**logged:**  
+**feeling:**
