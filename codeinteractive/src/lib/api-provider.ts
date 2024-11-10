@@ -1,7 +1,6 @@
 export const getApiUrl = (username: string) => {
   const url = process.env.NEXT_PUBLIC_API_URL;
-  const proto = process.env.NODE_ENV === 'production' ? 'https' : 'http';
-  return `${proto}://${username}.${url}`;
+  return process.env.NODE_ENV === 'production' ? `https://${username}.${url}` : `http://${username}.${url}`;
   // eg. https://username.be.codeinteractive.com
 };
 
@@ -39,6 +38,22 @@ export interface ChangeStepRequest {
 export const changeStep = async (req: ChangeStepRequest): Promise<void> => {
   const url = getDriverUrl(req.user);
   await fetch(`${url}/change-step`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(req),
+  });
+};
+
+export interface StartRequest {
+  userId: string;
+  courseId: string;
+}
+
+export const start = async (req: StartRequest): Promise<void> => {
+  const url = getApiUrl(req.userId);
+  await fetch(`${url}/start`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
