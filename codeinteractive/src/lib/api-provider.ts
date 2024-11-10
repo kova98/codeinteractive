@@ -9,6 +9,12 @@ export const getDriverUrl = (username: string) => {
   return `${api}/driver`;
 };
 
+export const getOrchUrl = () => {
+  return process.env.NODE_ENV === 'production'
+    ? `https://${process.env.NEXT_PUBLIC_ORCHESTRATOR_URL}`
+    : `http://${process.env.NEXT_PUBLIC_ORCHESTRATOR_URL}`;
+};
+
 export interface RunCommandRequest {
   user: string;
   courseId: string;
@@ -52,7 +58,8 @@ export interface StartRequest {
 }
 
 export const start = async (req: StartRequest): Promise<void> => {
-  await fetch(`${process.env.NEXT_PUBLIC_API_URL}/start`, {
+  const url = getOrchUrl();
+  await fetch(`${url}/start`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
