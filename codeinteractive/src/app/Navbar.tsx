@@ -6,7 +6,6 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/co
 
 import { buttonVariants } from '../components/ui/button';
 import { Menu } from 'lucide-react';
-import { ModeToggle } from '../components/mode-toggle';
 import Image from 'next/image';
 import { AuthButton } from '@/app/header-auth';
 

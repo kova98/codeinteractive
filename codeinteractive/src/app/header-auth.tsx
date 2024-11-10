@@ -1,14 +1,26 @@
-import { signOutAction } from '@/app/actions';
+'use client';
+
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { createClient } from '@/utils/supabase/server';
+import { signOutAction } from '@/app/actions';
+import { createClient } from '@/utils/supabase/client';
+import { User } from '@supabase/auth-js';
 
-export async function AuthButton() {
-  const supabase = await createClient();
+export function AuthButton() {
+  const [user, setUser] = useState<User | null>(null);
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  useEffect(() => {
+    const fetchUser = async () => {
+      const supabase = await createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      setUser(user);
+    };
+
+    fetchUser();
+  }, []);
 
   const username = user?.email?.split('@')[0];
 
@@ -16,17 +28,17 @@ export async function AuthButton() {
     <div className="flex items-center gap-4">
       {username}
       <form action={signOutAction}>
-        <Button type="submit" variant={'outline'}>
+        <Button type="submit" variant="outline">
           Sign out
         </Button>
       </form>
     </div>
   ) : (
     <div className="flex gap-2">
-      <Button asChild size="sm" variant={'outline'}>
+      <Button asChild size="sm" variant="outline">
         <Link href="/auth/sign-in">Sign in</Link>
       </Button>
-      <Button asChild size="sm" variant={'default'}>
+      <Button asChild size="sm" variant="default">
         <Link href="/auth/sign-up">Sign up</Link>
       </Button>
     </div>
