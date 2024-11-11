@@ -27,4 +27,4 @@ EXPOSE 8080
 EXPOSE 8081
 
 # Start code-server and application
-CMD /bin/sh -c "code-server --verbose --bind-addr 0.0.0.0:8080 & CODE_SERVER_PID=$! && ./codeint && wait $CODE_SERVER_PID"
+CMD /bin/sh -c "code-server --bind-addr 0.0.0.0:8080 & CODE_SERVER_PID=$! && ./codeint && wait $CODE_SERVER_PID"

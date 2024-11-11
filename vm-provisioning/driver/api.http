@@ -16,3 +16,11 @@ POST http://localhost:8081/change-step
   "courseId": "testing-in-dotnet",
   "courseStep": "1.2"
 }
+
+### Initialize course dir
+POST http://localhost:8081/init
+
+{
+  "user": "codeinteractive",
+  "course": "testing-in-dotnet"
+}

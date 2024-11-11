@@ -12,3 +12,8 @@ type ChangeStepRequest struct {
 	CourseStep string `json:"courseStep"`
 	OpenFile   string `json:"openFile"`
 }
+
+type InitUserRequest struct {
+	User   string `json:"user"`
+	Course string `json:"course"`
+}

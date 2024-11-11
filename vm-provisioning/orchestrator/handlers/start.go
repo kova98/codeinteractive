@@ -54,7 +54,7 @@ func (h *StartHandler) Handle(w http.ResponseWriter, r *http.Request) {
 	csPort, driverPort := h.getFreePorts()
 	csBinding := fmt.Sprintf("%d:8080", csPort)
 	driverBinding := fmt.Sprintf("%d:8081", driverPort)
-	img := "kova98k/codeinteractive:dotnet" // TODO: resolve image from course ID
+	img := "kova98k/codeinteractive:driver" // TODO: resolve image from course ID
 	network := "codeinteractive"
 
 	log.Println("Creating and starting container for", user)

@@ -67,3 +67,19 @@ export const start = async (req: StartRequest): Promise<void> => {
     body: JSON.stringify(req),
   });
 };
+
+class InitCourseRequest {
+  course: string;
+  user: string;
+}
+
+export const initCourse = async (req: InitCourseRequest): Promise<void> => {
+  const url = getDriverUrl(req.user);
+  await fetch(`${url}/init-course`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(req),
+  });
+};

@@ -10,15 +10,23 @@ import (
 )
 
 func main() {
-
-	initializeUser("codeinteractive")
-
 	mux := http.NewServeMux()
 	mux.Handle("/run-cmd", CORS(http.HandlerFunc(runCmdHandler)))
 	mux.Handle("/change-step", CORS(http.HandlerFunc(changeStepHandler)))
+	mux.Handle("/init-course", CORS(http.HandlerFunc(initUserHandler)))
 
 	log.Println("Server is listening on port 8081...")
 	log.Fatal(http.ListenAndServe(":8081", mux))
+}
+
+func initUserHandler(w http.ResponseWriter, r *http.Request) {
+	var req InitUserRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		http.Error(w, "Invalid request body", http.StatusBadRequest)
+		return
+	}
+
+	initializeCourseDir(req.User, req.Course)
 }
 
 func runCmdHandler(w http.ResponseWriter, r *http.Request) {
@@ -72,8 +80,8 @@ func getUserPath(username string) string {
 	return fmt.Sprint("/tmp/", username)
 }
 
-func initializeUser(username string) {
-	dirPath := getCoursePath(username, "testing-in-dotnet")
+func initializeCourseDir(user, course string) {
+	dirPath := getCoursePath(user, course)
 
 	// delete the dirPath
 	cmd := exec.Command("rm", "-rf", dirPath)
