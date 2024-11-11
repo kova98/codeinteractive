@@ -7,5 +7,6 @@
   "window.menuBarVisibility": "hidden",       
   "workbench.commandPalette.history": 0,      
   "explorer.decorations.colors": false,       
-  "explorer.decorations.badges": false
+  "explorer.decorations.badges": false,
+  "security.workspace.trust.enabled": false
 }
