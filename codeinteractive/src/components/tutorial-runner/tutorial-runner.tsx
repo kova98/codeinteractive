@@ -8,6 +8,7 @@ import { changeStep, ChangeStepRequest, run, RunCommandRequest } from '@/lib/api
 import { useState, useEffect, useCallback } from 'react';
 import { cn } from '@/lib/utils';
 import { Part } from '@/lib/part';
+import { LoadingSpinner } from '@/components/loading-spinner';
 
 const TutorialRunner: React.FC = ({
   parts,
@@ -23,6 +24,7 @@ const TutorialRunner: React.FC = ({
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [canRun, setCanRun] = useState<boolean>(false);
   const [canGoNext, setCanGoNext] = useState<boolean>(true);
+  const [editorReady, setEditorReady] = useState<boolean>(false);
   useEffect(() => {
     setOutput('');
     setCanRun(part.canRun);
@@ -40,6 +42,28 @@ const TutorialRunner: React.FC = ({
 
     changeStep(req);
   }, [part, user]);
+
+  useEffect(() => {
+    const interval = setInterval(async () => {
+      try {
+        const response = await fetch('/api/check-cs?username=' + user);
+        const data = await response.json();
+
+        if (data.available) {
+          setEditorReady(true);
+          clearInterval(interval); // Stop polling once it's ready
+        } else {
+          setEditorReady(false);
+        }
+      } catch (error) {
+        console.error('Error checking code server:', error);
+        setEditorReady(false);
+      }
+    }, 1000); // Poll every second
+
+    // Cleanup the interval when the component is unmounted
+    return () => clearInterval(interval);
+  }, []);
 
   function lastOpenFile(startIndex: number): string {
     const previousParts = parts.slice(0, startIndex).reverse();
@@ -123,8 +147,12 @@ const TutorialRunner: React.FC = ({
         </div>
         <div className="flex-grow overflow-y-auto pr-5">{renderPart()}</div>
       </div>
-      {codeServerUrl && editor}
-      {!codeServerUrl && <div>Loading...</div>}
+      {editorReady && editor}
+      {!editorReady && (
+        <div className={'m-auto scale-150'}>
+          <LoadingSpinner className={'m-auto '} />
+        </div>
+      )}
     </div>
   );
 };
