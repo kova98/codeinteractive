@@ -39,14 +39,14 @@ func main() {
 
 func cleanup() {
 	for _, container := range activeContainers {
-		out, err := util.ExecuteCmd([]string{"docker", "stop", "--time", "1", container.Id})
+		out, err := util.ExecuteCmd("docker", "stop", "--time", "1", container.Id)
 		if err != nil {
 			log.Printf("Failed to stop container: %s\n%s", container.Id, out)
 			continue
 		}
 		log.Printf("Stopped container: %s", container.Id)
 
-		out, err = util.ExecuteCmd([]string{"docker", "rm", "-f", container.Id})
+		out, err = util.ExecuteCmd("docker", "rm", "-f", container.Id)
 		if err != nil {
 			log.Printf("Failed to remove container: %s\n%s", container.Id, out)
 			continue
