@@ -11,8 +11,8 @@ export const getDriverUrl = (username: string) => {
 
 export const getOrchUrl = () => {
   return process.env.NODE_ENV === 'production'
-    ? `https://localhost.${process.env.NEXT_PUBLIC_ORCHESTRATOR_URL}`
-    : `http://localhost.${process.env.NEXT_PUBLIC_ORCHESTRATOR_URL}`;
+    ? `https://localhost.${process.env.NEXT_PUBLIC_API_URL}`
+    : `http://localhost.${process.env.NEXT_PUBLIC_API_URL}`;
 };
 
 export interface RunCommandRequest {
