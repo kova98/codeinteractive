@@ -8,7 +8,7 @@ export default async function DotnetUnitTesting() {
   const client = await createClient();
   const { data } = await client.auth.getUser();
   const username = data.user?.email!.split('@')[0];
-  const codeServerUrl = getApiUrl(username) + '/?folder=/tmp/codeinteractive/testing-in-dotnet';
+  const codeServerUrl = `${getApiUrl(username)}/?folder=/tmp/${username}/testing-in-dotnet`;
 
   await start({ courseId: 'testing-in-dotnet', userId: username });
   await initCourse({ user: username, course: 'testing-in-dotnet' });
