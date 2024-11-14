@@ -555,3 +555,16 @@ I managed to get the tests to parse. Tomorrow, I'll figure out how to display th
 
 **logged:** 45 min @ 21:45  
 **feeling:** happy with progress, daydreaming about release
+
+## 2024/14/11
+
+### Notes
+
+Extremely tired today, so I'll do the bare minimum.
+
+I've finished the test display. Looks good enough for now, but I might revisit the design later.
+
+I've noticed the container keeps getting reset. Not sure why. I must be calling `/init-course` somewhere in the frontend too many times. I'll have to investigate tomorrow.
+
+**logged:** 45 min @ 11:25  
+**feeling:** worried about how much more work there is left, tired
