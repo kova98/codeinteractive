@@ -9,6 +9,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { cn } from '@/lib/utils';
 import { Part } from '@/lib/part';
 import { LoadingSpinner } from '@/components/loading-spinner';
+import { parseDotNetTestOutput, StatusDisplay, TestResult } from '@/components/tutorial-runner/status-display';
 
 const TutorialRunner: React.FC = ({
   parts,
@@ -25,6 +26,7 @@ const TutorialRunner: React.FC = ({
   const [canRun, setCanRun] = useState<boolean>(false);
   const [canGoNext, setCanGoNext] = useState<boolean>(true);
   const [editorReady, setEditorReady] = useState<boolean>(false);
+  const [testResult, setTestResult] = useState<TestResult | null>();
   useEffect(() => {
     setOutput('');
     setCanRun(part.canRun);
@@ -77,13 +79,15 @@ const TutorialRunner: React.FC = ({
 
   const runCode = async () => {
     setIsLoading(true);
+    setTestResult(null);
     const request: RunCommandRequest = {
       courseId: 'testing-in-dotnet',
       user: user!,
       command: ['dotnet', 'test'],
     };
     const result = await run(request);
-    setOutput(result);
+    const parsed = parseDotNetTestOutput(result);
+    setTestResult(parsed);
     setIsLoading(false);
   };
 
@@ -99,16 +103,8 @@ const TutorialRunner: React.FC = ({
   };
 
   let editor = (
-    <div id="editor-container" className="col-span-1 flex flex-col h-full overflow-hidden">
+    <div id="editor-container" className="col-span-1 flex flex-col h-[calc(100%-56px)] overflow-hidden">
       <iframe src={codeServerUrl} width="100%" height="100%" sandbox="allow-same-origin allow-scripts"></iframe>
-      <ul
-        id="output-container"
-        className={cn('h-1/5 max-h-[30%] p-5 bg-[#1e1e1e] rounded-b-md overflow-y-auto text-white')}
-      >
-        {output.split('\n').map((line, index) => (
-          <li key={index}>{line}</li>
-        ))}
-      </ul>
       <div className="flex justify-between py-2">
         <Button variant="outline" onClick={runCode} disabled={!canRun}>
           {!isLoading ? (
@@ -131,6 +127,7 @@ const TutorialRunner: React.FC = ({
             </svg>
           )}
         </Button>
+        {testResult && <StatusDisplay testResult={testResult!} />}
         <Button onClick={goToNextPart} disabled={!canGoNext}>
           Next
         </Button>
