@@ -1,12 +1,27 @@
 ﻿{
   "workbench.colorTheme": "Default Dark Modern",
-  "workbench.activityBar.location": "hidden", 
-  "workbench.statusBar.visible": false,       
-  "workbench.editor.showTabs": "none",        
-  "breadcrumbs.enabled": false,               
-  "window.menuBarVisibility": "hidden",       
-  "workbench.commandPalette.history": 0,      
-  "explorer.decorations.colors": false,       
+  "workbench.statusBar.visible": false,
+  "workbench.editor.showTabs": "none",
+  "breadcrumbs.enabled": false,
+  "outline.showView": false,
+  "window.menuBarVisibility": "hidden",
+  "workbench.commandPalette.history": 0,
+  "explorer.decorations.colors": false,
   "explorer.decorations.badges": false,
-  "security.workspace.trust.enabled": false
+  "security.workspace.trust.enabled": false,
+  "explorer.openEditors.visible": 0,
+  "workbench.sideBar.location": "left",
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true,
+    "**/*.sln": true,
+    ".gitignore": true,
+    "preload.csproj": true
+  },
+  "workbench.activityBar.location": "hidden",
+  "workbench.editor.editorActionsLocation": "hidden",
+  "workbench.layoutControl.enabled": false,
+  "window.commandCenter": false,
+  "workbench.startupEditor": "none",
+  "timeline.excludeSources": ["*"]
 }
