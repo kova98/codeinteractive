@@ -83,13 +83,13 @@ func getUserPath(username string) string {
 func initializeCourseDir(user, course string) {
 	dirPath := getCoursePath(user, course)
 
-	// delete the dirPath
-	cmd := exec.Command("rm", "-rf", dirPath)
+	// Remove all files, including hidden ones, from dirPath
+	cmd := exec.Command("bash", "-c", "rm -rf "+dirPath+"/* "+dirPath+"/.[!.]* "+dirPath+"/..?*")
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 
 	if err := cmd.Run(); err != nil {
-		log.Printf("Failed to delete directory: %v", err)
+		fmt.Printf("Failed to remove contents of directory %s: %v\n", dirPath, err)
 	}
 
 	token := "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"
