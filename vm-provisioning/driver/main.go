@@ -30,6 +30,7 @@ func initUserHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func runCmdHandler(w http.ResponseWriter, r *http.Request) {
+	log.Println("runCmdHandler")
 	var req RunCommandRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "Invalid request body", http.StatusBadRequest)
@@ -100,9 +101,25 @@ func initializeCourseDir(user, course string) {
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 
+	// TODO: make all commands write to stdout and stderr, add logging for EVERYTHING
+
+	log.Println("Cloning repo: ", url)
 	if err := cmd.Run(); err != nil {
 		log.Fatalf("Failed to clone repo: %v", err)
 	}
+
+	// download dependencies right away to make running tests faster
+	go func() {
+		log.Println("Downloading dependencies...")
+		rCmd := exec.Command("dotnet", "restore", "preload.csproj")
+		rCmd.Dir = dirPath
+		rCmd.Stdout = os.Stdout
+		rCmd.Stderr = os.Stderr
+
+		if err := rCmd.Run(); err != nil {
+			log.Printf("Failed to run dotnet restore: %v\n", err)
+		}
+	}()
 }
 
 func executeCmds(cmds [][]string, path string) (string, error) {

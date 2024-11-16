@@ -34,11 +34,16 @@ func (h *StartHandler) Handle(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if strings.Trim(req.UserId, " ") == "" {
+		http.Error(w, "Invalid user ID", http.StatusBadRequest)
+		return
+	}
+
 	user := req.UserId // TODO: resolve user from auth token
 
 	if containerExists(user) {
 		if containerIsRunning(user) {
-			log.Println("Container is already running")
+			log.Println("Container " + user + " is already running")
 			return
 		}
 
@@ -95,11 +100,4 @@ func containerIsRunning(name string) bool {
 func containerExists(name string) bool {
 	out, err := exec.Command("docker", "ps", "-a", "--filter", fmt.Sprintf("name=%s", name), "--format", "{{.ID}}").Output()
 	return err == nil && strings.TrimSpace(string(out)) != ""
-}
-func getContainerId(name string) (string, error) {
-	out, err := exec.Command("docker", "inspect", "-f", "{{.Id}}", name).Output()
-	if err != nil {
-		return "", fmt.Errorf("container %s does not exist", name)
-	}
-	return strings.TrimSpace(string(out)), nil
 }
