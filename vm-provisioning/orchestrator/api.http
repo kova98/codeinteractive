@@ -2,6 +2,6 @@
 POST http://localhost/start
 
 {
-  "userId": "codeinteractive",
+  "userId": "rokokovac98",
   "courseId": "testing-in-dotnet"
 }

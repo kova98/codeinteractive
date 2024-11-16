@@ -1,6 +1,6 @@
 ﻿
 ### Run command
-POST http://localhost:8081/run-cmd
+POST http://rokokovac98.localhost:8081/run-cmd
 
 {
   "user": "codeinteractive",
@@ -9,7 +9,7 @@ POST http://localhost:8081/run-cmd
 }
 
 ### Change step
-POST http://localhost:8081/change-step
+POST http://rokokovac98.localhost:8081/change-step
 
 {
   "user": "codeinteractive",
@@ -18,7 +18,7 @@ POST http://localhost:8081/change-step
 }
 
 ### Initialize course dir
-POST http://localhost:8081/init
+POST http://rokokovac98.localhost/init-course
 
 {
   "user": "codeinteractive",
