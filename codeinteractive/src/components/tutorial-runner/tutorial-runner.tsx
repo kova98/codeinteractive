@@ -35,6 +35,10 @@ const TutorialRunner: React.FC = ({
       return;
     }
 
+    if (!editorReady) {
+      return;
+    }
+    
     const req: ChangeStepRequest = {
       courseId: 'testing-in-dotnet',
       courseStep: `${part.chapter}.${part.value}`,
@@ -43,29 +47,16 @@ const TutorialRunner: React.FC = ({
     };
 
     changeStep(req);
-  }, [part, user]);
+  }, [part, user, editorReady]);
 
   useEffect(() => {
-    const interval = setInterval(async () => {
-      try {
-        const response = await fetch('/api/check-cs?username=' + user);
-        const data = await response.json();
-
-        if (data.available) {
-          setEditorReady(true);
-          clearInterval(interval); // Stop polling once it's ready
-        } else {
-          setEditorReady(false);
-        }
-      } catch (error) {
-        console.error('Error checking code server:', error);
-        setEditorReady(false);
-      }
-    }, 1000); // Poll every second
-
-    // Cleanup the interval when the component is unmounted
-    return () => clearInterval(interval);
+    setupEditor();
   }, []);
+
+  async function setupEditor() {
+    const response = await fetch('/api/check-cs?username=' + user);
+    setEditorReady(true);
+  }
 
   function lastOpenFile(startIndex: number): string {
     const previousParts = parts.slice(0, startIndex).reverse();
