@@ -7,33 +7,15 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Chapter, Step } from '@/lib/models';
 
-const chapters = [
-  {
-    value: 1,
-    label: 'Chapter 1: Introduction',
-  },
-  {
-    value: 2,
-    label: 'Chapter 2: Getting Started',
-  },
-  {
-    value: 3,
-    label: 'Chapter 3: Basic Concepts',
-  },
-  {
-    value: 4,
-    label: 'Chapter 4: Advanced Topics',
-  },
-  {
-    value: 5,
-    label: 'Chapter 5: Conclusion',
-  },
-];
+export interface ChapterSelectorProps {
+  chapters: Chapter[];
+  setChapter: (part: Chapter) => void;
+}
 
-export function ChapterSelector() {
+export function ChapterSelector({ chapters, setChapter }: ChapterSelectorProps) {
   const [open, setOpen] = React.useState(false);
-  const [value, setChapter] = React.useState(1);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>

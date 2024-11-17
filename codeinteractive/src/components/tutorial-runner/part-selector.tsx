@@ -3,16 +3,15 @@
 import * as React from 'react';
 import { Check, ChevronsUpDown } from 'lucide-react';
 
-import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Part } from '@/lib/part';
+import { Step } from '@/lib/models';
 
 export interface PartSelectorProps {
-  parts: Part[];
-  selectedPart: Part;
-  setPart: (part: Part) => void;
+  parts: Step[];
+  selectedPart: Step;
+  setPart: (part: Step) => void;
 }
 
 export function PartSelector({ parts, selectedPart, setPart }: PartSelectorProps) {
@@ -22,19 +21,18 @@ export function PartSelector({ parts, selectedPart, setPart }: PartSelectorProps
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button variant="outline" role="combobox" aria-expanded={open} className=" justify-between">
-          {selectedPart ? parts.find((p) => p.value === selectedPart.value)?.label : ''}
+          {selectedPart ? parts.find((p) => p.id === selectedPart.id)?.label : ''}
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent className=" p-0">
         <Command>
           <CommandList>
-            <CommandEmpty>No framework found.</CommandEmpty>
             <CommandGroup>
               {parts.map((part) => (
                 <CommandItem
-                  key={part.value}
-                  value={part.value.toString()}
+                  key={part.id}
+                  value={part.id.toString()}
                   onSelect={(currentValue) => {
                     setPart(part);
                     setOpen(false);

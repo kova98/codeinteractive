@@ -7,20 +7,22 @@ import { Button } from '@/components/ui/button';
 import { changeStep, ChangeStepRequest, run, RunCommandRequest } from '@/lib/api-provider';
 import { useState, useEffect, useCallback } from 'react';
 import { cn } from '@/lib/utils';
-import { Part } from '@/lib/part';
 import { LoadingSpinner } from '@/components/loading-spinner';
 import { parseDotNetTestOutput, StatusDisplay, TestResult } from '@/components/tutorial-runner/status-display';
+import { Chapter, Step } from '@/lib/models';
 
 const TutorialRunner: React.FC = ({
   parts,
+  chapters,
   user,
   codeServerUrl,
 }: {
-  parts: Part[];
+  chapters: Chapter[];
   user: string;
   codeServerUrl: string;
 }) => {
-  const [part, setPart] = useState<Part>(parts[0]); // Start with the first part
+  const [chapter, setChapter] = useState<Chapter>(chapters[0]); // Start with the first chapter
+  const [partId, setPartId] = useState<Step>(parts[0]); // Start with the first part
   const [output, setOutput] = useState<string>('');
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [canRun, setCanRun] = useState<boolean>(false);
@@ -29,7 +31,7 @@ const TutorialRunner: React.FC = ({
   const [testResult, setTestResult] = useState<TestResult | null>();
   useEffect(() => {
     setOutput('');
-    setCanRun(part.canRun);
+    setCanRun(partId.canRun);
 
     if (!user) {
       return;
@@ -38,16 +40,16 @@ const TutorialRunner: React.FC = ({
     if (!editorReady) {
       return;
     }
-    
+
     const req: ChangeStepRequest = {
       courseId: 'testing-in-dotnet',
-      courseStep: `${part.chapter}.${part.value}`,
+      courseStep: `${partId.chapter}.${partId.id}`,
       user: user!,
-      openFile: part.openFile ?? lastOpenFile(parts.indexOf(part)),
+      openFile: partId.openFile ?? lastOpenFile(parts.indexOf(partId)),
     };
 
     changeStep(req);
-  }, [part, user, editorReady]);
+  }, [partId, user, editorReady, chapter]);
 
   useEffect(() => {
     setupEditor();
@@ -83,14 +85,14 @@ const TutorialRunner: React.FC = ({
   };
 
   const goToNextPart = () => {
-    const nextPartIndex = parts.findIndex((p) => p.value === part.value) + 1;
+    const nextPartIndex = parts.findIndex((p) => p.id === partId.id) + 1;
     if (nextPartIndex < parts.length) {
-      setPart(parts[nextPartIndex]);
+      setPartId(parts[nextPartIndex]);
     }
   };
 
   const renderPart = () => {
-    return parts.find((p) => p.value === part.value)?.comp;
+    return parts.find((p) => p.id === partId.id)?.comp;
   };
 
   let editor = (
@@ -130,8 +132,8 @@ const TutorialRunner: React.FC = ({
     <div className="grid grid-cols-2 h-screen p-5 gap-4">
       <div className="col-span-1 flex flex-col overflow-hidden">
         <div className="flex flex-wrap gap-3 mb-5">
-          <ChapterSelector />
-          <PartSelector selectedPart={part} setPart={setPart} parts={parts} />
+          <ChapterSelector chapters={chapters} setChapter={setChapter} selectedChapter={} />
+          <PartSelector selectedPart={partId} setPart={setPartId} parts={parts} />
         </div>
         <div className="flex-grow overflow-y-auto pr-5">{renderPart()}</div>
       </div>
