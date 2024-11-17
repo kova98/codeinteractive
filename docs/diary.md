@@ -621,5 +621,45 @@ However, while making many of these changes, I've messed something up. Now I'm t
 
 Time to go to sleep (should've gone 2 hours ago).
 
+### Info
+
 **logged:** 5h @ 02:00  
 **feeling:** dead tired, happy that it's starting to look polished
+
+## 2024/16/11
+
+### Notes
+
+Not sure how much time I'll have today. Hopefully plenty.
+
+Looking at what I did yesterday, I think I'll just revert it all back. I shouldn't be calling init methods from the client. I need to figure out a way to make smooth and fast loading work while calling these server-side.
+
+I reverted a bunch of things and fixed the dotnet restore. It seems good enough for now. I shouldn't be wasting so much time polishing when the rest of the website isn't nearly ready, so I'll move to actual content now.
+
+I'm thinking about what would be enough content for an MVP.
+
+Not sure yet, but I'll definitely finish the unit testing course.
+
+Don't feel like working anymore so I'll call it a day
+
+### Info
+
+**logged:** 4h @ 14:00
+**feeling:** worried about which courses I need for MVP
+
+## 2024/17/11
+
+### Notes
+
+Don't feel like working today either so I'm gonna do the bare minimum.
+
+Before I continue writing more tutorials, I should write a parser that converts regular markdown into react. That way, I can more easily manage these, but it also makes it easier to delegate writing these to someone else, perhaps even some kind of AI tool.
+
+Doing this requires me to refactor the whole tutorial runner as it's currently a client component.
+
+Haven't managed to finish today, I'm calling it a day.
+
+### Info
+
+**logged:** 30min @ 11:30 PM  
+**feeling:** tired, a bit burnt out
