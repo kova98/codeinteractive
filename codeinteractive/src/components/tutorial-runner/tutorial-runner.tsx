@@ -11,16 +11,14 @@ import { LoadingSpinner } from '@/components/loading-spinner';
 import { parseDotNetTestOutput, StatusDisplay, TestResult } from '@/components/tutorial-runner/status-display';
 import { Chapter, Step } from '@/lib/models';
 
-const TutorialRunner: React.FC = ({
-  parts,
-  chapters,
-  user,
-  codeServerUrl,
-}: {
+interface TutorialRunnerProps {
+  parts: Step[];
   chapters: Chapter[];
   user: string;
   codeServerUrl: string;
-}) => {
+}
+
+const TutorialRunner = ({ parts, chapters, user, codeServerUrl }: TutorialRunnerProps) => {
   const [chapter, setChapter] = useState<Chapter>(chapters[0]); // Start with the first chapter
   const [partId, setPartId] = useState<Step>(parts[0]); // Start with the first part
   const [output, setOutput] = useState<string>('');
@@ -29,6 +27,7 @@ const TutorialRunner: React.FC = ({
   const [canGoNext, setCanGoNext] = useState<boolean>(true);
   const [editorReady, setEditorReady] = useState<boolean>(false);
   const [testResult, setTestResult] = useState<TestResult | null>();
+
   useEffect(() => {
     setOutput('');
     setCanRun(partId.canRun);
@@ -132,7 +131,7 @@ const TutorialRunner: React.FC = ({
     <div className="grid grid-cols-2 h-screen p-5 gap-4">
       <div className="col-span-1 flex flex-col overflow-hidden">
         <div className="flex flex-wrap gap-3 mb-5">
-          <ChapterSelector chapters={chapters} setChapter={setChapter} selectedChapter={} />
+          <ChapterSelector chapters={chapters} setChapter={setChapter} selectedChapter={chapter} />
           <PartSelector selectedPart={partId} setPart={setPartId} parts={parts} />
         </div>
         <div className="flex-grow overflow-y-auto pr-5">{renderPart()}</div>
