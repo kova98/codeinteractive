@@ -128,7 +128,7 @@ I'll probably need an orchestrator layer that will take care of starting and sto
 
 ### Info
 
-**logged:** 11h @ 11:31  
+**logged:** 11h @ 23:31  
 **feeling:** extremely tired, happy with progress, eager to finish
 
 ## 2024/27/10
@@ -661,5 +661,18 @@ Haven't managed to finish today, I'm calling it a day.
 
 ### Info
 
-**logged:** 30min @ 11:30 PM  
+**logged:** 30min @ 23:30
 **feeling:** tired, a bit burnt out
+
+## 2024/17/11
+
+### Notes
+
+Not feeling like working, another bare minimum session today.
+
+I lost most of my time dealing with a bullshit error. This is because webstorm seems to be oblivious to obvious errors that vscode has no issue picking up. I'll have to fix that, as I still prefer webstorm by every other metric.
+
+Anyways, I fixed the build errors, but that left me no time to finish the markdown parser. Maybe tomorrow.
+
+**logged:** 30min @ 23:50
+**feeling:** tired
