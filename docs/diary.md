@@ -676,3 +676,18 @@ Anyways, I fixed the build errors, but that left me no time to finish the markdo
 
 **logged:** 30min @ 23:50
 **feeling:** tired
+
+## 2024/18/11
+
+### Notes
+
+I'll try to finish the markdown parser today.
+
+In the middle of refactoring to make the parser work, I realized I'll need to rewrite the way I switch chapters and parts and move it it to url parameters, so that's what I'm researching now.
+
+Looks like I'll be needing dynamic routes, but it seems like too much work so I'll set up the parser first.
+
+I can't get the file to load, it says it's missing, but it's clearly not. Very infuriating. I'll continue tomorrow.
+
+**logged:** 30min @ 23:30
+**feeling:** irritated
