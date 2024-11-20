@@ -664,7 +664,7 @@ Haven't managed to finish today, I'm calling it a day.
 **logged:** 30min @ 23:30
 **feeling:** tired, a bit burnt out
 
-## 2024/17/11
+## 2024/18/11
 
 ### Notes
 
@@ -674,10 +674,12 @@ I lost most of my time dealing with a bullshit error. This is because webstorm s
 
 Anyways, I fixed the build errors, but that left me no time to finish the markdown parser. Maybe tomorrow.
 
+### Info
+
 **logged:** 30min @ 23:50
 **feeling:** tired
 
-## 2024/18/11
+## 2024/19/11
 
 ### Notes
 
@@ -689,5 +691,24 @@ Looks like I'll be needing dynamic routes, but it seems like too much work so I'
 
 I can't get the file to load, it says it's missing, but it's clearly not. Very infuriating. I'll continue tomorrow.
 
+### Info
+
 **logged:** 30min @ 23:30
 **feeling:** irritated
+
+## 2024/20/11
+
+### Notes
+
+Let's try and get this file to load.
+
+Figured it out after trying multiple solutions to a problem I didn't have and getting mad at two different ai chatbots. My path was missing /src/.
+
+Moving on, I can now load the file and render it on a page. Now I need to actually parse the markdown to html.
+
+Ran out of time though, so I'll leave that for tomorrow
+
+### Info
+
+**logged:** 30min @ 23:00
+**feeling:** content
