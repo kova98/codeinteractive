@@ -1,6 +1,6 @@
 import * as React from 'react';
 import TutorialRunner from '@/components/tutorial-runner/tutorial-runner';
-import { chapters, parts } from '@/app/tutorials/dotnet-unit-testing/_parts/metadata';
+import { chapters, parts } from '@/app/tutorials/testing-in-dotnet/_steps/metadata';
 import { createClient } from '@/utils/supabase/server';
 import { getApiUrl, initCourse, start } from '@/lib/api-provider';
 
@@ -13,5 +13,13 @@ export default async function DotnetUnitTesting() {
   await start({ courseId: 'testing-in-dotnet', userId: username });
   await initCourse({ user: username, course: 'testing-in-dotnet' });
 
-  return <TutorialRunner parts={parts} chapters={chapters} user={username} codeServerUrl={codeServerUrl} />;
+  return (
+    <TutorialRunner
+      tutorial={'testing-in-dotnet'}
+      parts={parts}
+      chapters={chapters}
+      user={username}
+      codeServerUrl={codeServerUrl}
+    />
+  );
 }

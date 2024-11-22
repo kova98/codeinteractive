@@ -729,5 +729,5 @@ I'll do that tomorrow, as I've run out of time.
 
 ### Info
 
-**logged:** 30min @ 23:50
+**logged:** 30min @ 23:50  
 **feeling:** happy with progress

@@ -10,29 +10,37 @@ import { cn } from '@/lib/utils';
 import { LoadingSpinner } from '@/components/loading-spinner';
 import { parseDotNetTestOutput, StatusDisplay, TestResult } from '@/components/tutorial-runner/status-display';
 import { Chapter, Step } from '@/lib/models';
+import { MarkdownRenderer } from '@/components/markdown-renderer';
 
 interface TutorialRunnerProps {
+  tutorial: string;
   parts: Step[];
   chapters: Chapter[];
+  selectedStepId?: number;
+  selectedChapterId?: number;
   user: string;
   codeServerUrl: string;
 }
 
-const TutorialRunner = ({ parts, chapters, user, codeServerUrl }: TutorialRunnerProps) => {
-  const [chapter, setChapter] = useState<Chapter>(chapters[0]); // Start with the first chapter
-  const [partId, setPartId] = useState<Step>(parts[0]); // Start with the first part
+const TutorialRunner = (props: TutorialRunnerProps) => {
+  const selectedStep = props.parts.find((p) => p.id === props.selectedStepId) ?? props.parts[0];
+  const selectedChapter = props.chapters.find((c) => c.value === props.selectedChapterId) ?? props.chapters[0];
+
+  const [chapter, setChapter] = useState<Chapter>(selectedChapter);
+  const [step, setStep] = useState<Step>(selectedStep);
   const [output, setOutput] = useState<string>('');
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [canRun, setCanRun] = useState<boolean>(false);
   const [canGoNext, setCanGoNext] = useState<boolean>(true);
   const [editorReady, setEditorReady] = useState<boolean>(false);
   const [testResult, setTestResult] = useState<TestResult | null>();
+  const [content, setContent] = useState<string>('');
 
   useEffect(() => {
     setOutput('');
-    setCanRun(partId.canRun);
+    setCanRun(step.canRun);
 
-    if (!user) {
+    if (!props.user) {
       return;
     }
 
@@ -42,25 +50,26 @@ const TutorialRunner = ({ parts, chapters, user, codeServerUrl }: TutorialRunner
 
     const req: ChangeStepRequest = {
       courseId: 'testing-in-dotnet',
-      courseStep: `${partId.chapter}.${partId.id}`,
-      user: user!,
-      openFile: partId.openFile ?? lastOpenFile(parts.indexOf(partId)),
+      courseStep: `${step.chapter}.${step.id}`,
+      user: props.user!,
+      openFile: step.openFile ?? lastOpenFile(props.parts.indexOf(step)),
     };
 
     changeStep(req);
-  }, [partId, user, editorReady, chapter]);
+    renderStep();
+  }, [step, props.user, editorReady, chapter]);
 
   useEffect(() => {
     setupEditor();
   }, []);
 
   async function setupEditor() {
-    const response = await fetch('/api/check-cs?username=' + user);
+    const response = await fetch('/api/check-cs?username=' + props.user);
     setEditorReady(true);
   }
 
   function lastOpenFile(startIndex: number): string {
-    const previousParts = parts.slice(0, startIndex).reverse();
+    const previousParts = props.parts.slice(0, startIndex).reverse();
     for (const part of previousParts) {
       if (part.openFile) {
         return part.openFile;
@@ -74,7 +83,7 @@ const TutorialRunner = ({ parts, chapters, user, codeServerUrl }: TutorialRunner
     setTestResult(null);
     const request: RunCommandRequest = {
       courseId: 'testing-in-dotnet',
-      user: user!,
+      user: props.user!,
       command: ['dotnet', 'test'],
     };
     const result = await run(request);
@@ -84,19 +93,21 @@ const TutorialRunner = ({ parts, chapters, user, codeServerUrl }: TutorialRunner
   };
 
   const goToNextPart = () => {
-    const nextPartIndex = parts.findIndex((p) => p.id === partId.id) + 1;
-    if (nextPartIndex < parts.length) {
-      setPartId(parts[nextPartIndex]);
+    const nextPartIndex = props.parts.findIndex((p) => p.id === step.id) + 1;
+    if (nextPartIndex < props.parts.length) {
+      setStep(props.parts[nextPartIndex]);
     }
   };
 
-  const renderPart = () => {
-    return parts.find((p) => p.id === partId.id)?.comp;
+  const renderStep = async () => {
+    const res = await fetch(`/api/content?tutorial=${props.tutorial}&chapter=${chapter.value}&part=${step.id}`);
+    const markdown = await res.text();
+    setContent(markdown);
   };
 
   let editor = (
     <div id="editor-container" className="col-span-1 flex flex-col h-[calc(100%-56px)] overflow-hidden">
-      <iframe src={codeServerUrl} width="100%" height="100%" sandbox="allow-same-origin allow-scripts"></iframe>
+      <iframe src={props.codeServerUrl} width="100%" height="100%" sandbox="allow-same-origin allow-scripts"></iframe>
       <div className="flex justify-between py-2">
         <Button variant="outline" onClick={runCode} disabled={!canRun}>
           {!isLoading ? (
@@ -131,10 +142,12 @@ const TutorialRunner = ({ parts, chapters, user, codeServerUrl }: TutorialRunner
     <div className="grid grid-cols-2 h-screen p-5 gap-4">
       <div className="col-span-1 flex flex-col overflow-hidden">
         <div className="flex flex-wrap gap-3 mb-5">
-          <ChapterSelector chapters={chapters} setChapter={setChapter} selectedChapter={chapter} />
-          <PartSelector selectedPart={partId} setPart={setPartId} parts={parts} />
+          <ChapterSelector chapters={props.chapters} setChapter={setChapter} selectedChapter={chapter} />
+          <PartSelector selectedPart={step} setPart={setStep} parts={props.parts} />
         </div>
-        <div className="flex-grow overflow-y-auto pr-5">{renderPart()}</div>
+        <div className="flex-grow overflow-y-auto pr-5">
+          <MarkdownRenderer markdown={content} />
+        </div>
       </div>
       {editorReady && editor}
       {!editorReady && (

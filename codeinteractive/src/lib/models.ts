@@ -4,7 +4,6 @@ export interface Step {
   part: number;
   chapter: number;
   label: string;
-  comp: React.ReactElement;
   openFile?: string;
 }
 
