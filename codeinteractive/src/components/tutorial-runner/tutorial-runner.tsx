@@ -16,15 +16,17 @@ interface TutorialRunnerProps {
   tutorial: string;
   parts: Step[];
   chapters: Chapter[];
-  selectedStepId?: number;
-  selectedChapterId?: number;
   user: string;
   codeServerUrl: string;
 }
 
 const TutorialRunner = (props: TutorialRunnerProps) => {
-  const selectedStep = props.parts.find((p) => p.id === props.selectedStepId) ?? props.parts[0];
-  const selectedChapter = props.chapters.find((c) => c.value === props.selectedChapterId) ?? props.chapters[0];
+  const urlParams = new URLSearchParams(window.location.search);
+  const chapterId = urlParams.get('chapter');
+  const partId = urlParams.get('part');
+
+  const selectedStep = props.parts.find((p) => p.id == partId) ?? props.parts[0];
+  const selectedChapter = props.chapters.find((c) => c.value == chapterId) ?? props.chapters[0];
 
   const [chapter, setChapter] = useState<Chapter>(selectedChapter);
   const [step, setStep] = useState<Step>(selectedStep);
@@ -57,6 +59,9 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
 
     changeStep(req);
     renderStep();
+
+    // change the current uri to include the chapter and part
+    window.history.pushState({}, '', `?chapter=${step.chapter}&part=${step.id}`);
   }, [step, props.user, editorReady, chapter]);
 
   useEffect(() => {
