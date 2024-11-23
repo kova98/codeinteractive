@@ -4,7 +4,7 @@ export const tutorials = [
     subtitle: 'A quickstart guide to writing and running unit tests in .NET',
     imageSrc: '/tutorials/testing-in-dotnet.png',
     description: 'A quickstart guide to writing and running unit tests in .NET',
-    href: '/tutorials/dotnet-unit-testing',
+    href: '/tutorials/testing-in-dotnet',
   },
   {
     title: 'Real-Time Apps in .NET with SignalR',
