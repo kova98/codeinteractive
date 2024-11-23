@@ -754,5 +754,23 @@ Tomorrow is Saturday and I I'll hopefully be able to put at least 4 hours in. Lo
 
 ### Info
 
-**logged:** 3.5h @ 01:10  
+**logged:** 3.5h @ 01:10
+
 **feeling:** extremely excited to start working on content
+
+## 2024/23/11
+
+### Notes
+
+I started the day by fixing some low hanging fruit bugs that I discovered when refreshing the page.
+
+I'll now focus on the content. I need to turn my testing in .net ebook into chapters and parts. Maybe there's a PDF to markdown converter to start off.
+
+I seem to be wasting time with ChatGPT here. I think I can do this much faster manually, so I'll switch to that approach instead.
+
+I've converted the second chapter and added a few "exercises" for each step. This is not including the code setup. It's pretty tedious and taking longer than I anticipated, but I'm making progress and remain positive.
+
+### Info
+
+**logged:** 3h @ 20:00
+**feeling:** positive
