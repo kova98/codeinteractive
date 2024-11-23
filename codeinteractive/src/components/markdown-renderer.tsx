@@ -9,6 +9,7 @@ import {
   TypographyH4,
   TypographyH1,
 } from '@/components/typography-components';
+import { CodeSnippet } from '@/components/tutorial-runner/code-snippet';
 
 const markdownComponents = {
   h1: TypographyH1,
@@ -17,6 +18,16 @@ const markdownComponents = {
   h4: TypographyH4,
   p: TypographyP,
   ul: ({ children }) => <TypographyList>{children}</TypographyList>,
+  code({ node, inline, className, children, ...props }: any) {
+    const match = /language-(\w+)/.exec(className || '');
+
+    return !inline && match ? (
+      <CodeSnippet code={children} language={match[1]} {...props}></CodeSnippet>
+    ) : (
+      // inline code style
+      <code className="bg-gray-100 text-gray-800 font-mono text-sm px-1.5 py-0.5 rounded">{children}</code>
+    );
+  },
 };
 
 interface MarkdownRendererProps {
