@@ -5,12 +5,13 @@ import { PartSelector } from '@/components/tutorial-runner/part-selector';
 import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { changeStep, ChangeStepRequest, run, RunCommandRequest } from '@/lib/api-provider';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { LoadingSpinner } from '@/components/loading-spinner';
 import { parseDotNetTestOutput, StatusDisplay, TestResult } from '@/components/tutorial-runner/status-display';
 import { Chapter, Step } from '@/lib/models';
 import { MarkdownRenderer } from '@/components/markdown-renderer';
+import { useSearchParams } from 'next/navigation';
 
 interface TutorialRunnerProps {
   tutorial: string;
@@ -21,16 +22,15 @@ interface TutorialRunnerProps {
 }
 
 const TutorialRunner = (props: TutorialRunnerProps) => {
-  const urlParams = new URLSearchParams(window.location.search);
-  const chapterId = urlParams.get('chapter');
-  const partId = urlParams.get('part');
+  const urlParams = useSearchParams();
+  const chapterId = parseInt(urlParams.get('chapter') ?? '1');
+  const partId = parseInt(urlParams.get('part') ?? '1');
 
   const selectedStep = props.parts.find((p) => p.id == partId) ?? props.parts[0];
   const selectedChapter = props.chapters.find((c) => c.value == chapterId) ?? props.chapters[0];
 
   const [chapter, setChapter] = useState<Chapter>(selectedChapter);
   const [step, setStep] = useState<Step>(selectedStep);
-  const [output, setOutput] = useState<string>('');
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [canRun, setCanRun] = useState<boolean>(false);
   const [canGoNext, setCanGoNext] = useState<boolean>(true);
@@ -39,7 +39,6 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
   const [content, setContent] = useState<string>('');
 
   useEffect(() => {
-    setOutput('');
     setCanRun(step.canRun);
 
     if (!props.user) {
@@ -61,7 +60,9 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
     renderStep();
 
     // change the current uri to include the chapter and part
-    window.history.pushState({}, '', `?chapter=${step.chapter}&part=${step.id}`);
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', `?chapter=${step.chapter}&part=${step.id}`);
+    }
   }, [step, props.user, editorReady, chapter]);
 
   useEffect(() => {
