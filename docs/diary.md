@@ -768,9 +768,26 @@ I'll now focus on the content. I need to turn my testing in .net ebook into chap
 
 I seem to be wasting time with ChatGPT here. I think I can do this much faster manually, so I'll switch to that approach instead.
 
-I've converted the second chapter and added a few "exercises" for each step. This is not including the code setup. It's pretty tedious and taking longer than I anticipated, but I'm making progress and remain positive.
+I started rewriting these and adding "exercises" on each step. I think I'm halfway there,
 
 ### Info
 
-**logged:** 3h @ 20:00
-**feeling:** positive
+**logged:** 2h @ 1:50  
+**feeling:**
+
+## 2024/24/11
+
+### Notes
+
+Short session today. I really shoulnd't be doing this now, but I'm looking at inspiration on how to make the site prettier.
+
+I'm thinking of commissioning the logo, as the temporary one is really a pain to look at.
+
+I've commissioned the logo with the guy on fiverr who made the wcenzije logo. I hope it will turn out alright.
+
+No coding work done today, but that's fine.
+
+### Info
+
+**logged:** 1h @ 12:40
+**feeling:** excited for the logo
