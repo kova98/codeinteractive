@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import { PHProvider } from './providers';
 import dynamic from 'next/dynamic';
+import { ThemeProvider } from '@/components/theme-provider';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -32,8 +33,10 @@ export default function RootLayout({
       </head>
       <PHProvider>
         <body className={inter.className}>
-          <PostHogPageView />
-          {children}
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+            <PostHogPageView />
+            {children}
+          </ThemeProvider>
         </body>
       </PHProvider>
     </html>

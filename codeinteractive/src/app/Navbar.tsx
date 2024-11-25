@@ -7,6 +7,8 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/co
 import { buttonVariants } from '../components/ui/button';
 import { Menu } from 'lucide-react';
 import { AuthButton } from '@/app/header-auth';
+import { ModeToggle } from '@/components/mode-toggle';
+import { useTheme } from 'next-themes';
 
 interface RouteProps {
   href: string;
@@ -29,6 +31,8 @@ const routeList: RouteProps[] = [
 ];
 
 export const Navbar = () => {
+  const theme = useTheme();
+
   const [isOpen, setIsOpen] = useState<boolean>(false);
   return (
     <header className="sticky border-b-[1px] top-0 z-40 w-full bg-white dark:border-b-slate-700 dark:bg-background">
@@ -71,7 +75,11 @@ export const Navbar = () => {
                 {/* Logo on the left */}
                 <NavigationMenuItem className="font-bold">
                   <a rel="noreferrer noopener" href="/" className="ml-2 flex items-center h-full">
-                    <img src="logo.svg" alt="logo" className="h-full object-contain w-3/4" />
+                    {theme.resolvedTheme === 'dark' ? (
+                      <img src="/logo-dark.svg" alt="logo" className="h-full object-contain w-3/4" />
+                    ) : (
+                      <img src="/logo-light.svg" alt="logo" className="h-full object-contain w-3/4" />
+                    )}
                   </a>
                 </NavigationMenuItem>
 
@@ -92,7 +100,10 @@ export const Navbar = () => {
                 </nav>
 
                 {/* Auth button on the right */}
-                <AuthButton />
+                <div className="flex items-center gap-x-4">
+                  <AuthButton />
+                  <ModeToggle className="p-10" />
+                </div>
               </NavigationMenuList>
             </NavigationMenu>
           </header>
