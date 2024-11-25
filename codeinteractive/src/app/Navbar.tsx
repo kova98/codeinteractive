@@ -6,7 +6,6 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/co
 
 import { buttonVariants } from '../components/ui/button';
 import { Menu } from 'lucide-react';
-import Image from 'next/image';
 import { AuthButton } from '@/app/header-auth';
 
 interface RouteProps {
@@ -35,13 +34,6 @@ export const Navbar = () => {
     <header className="sticky border-b-[1px] top-0 z-40 w-full bg-white dark:border-b-slate-700 dark:bg-background">
       <NavigationMenu className="mx-auto">
         <NavigationMenuList className="container h-14 px-4 w-screen flex justify-end md:justify-center">
-          <NavigationMenuItem className="font-bold flex absolute left-2">
-            <a rel="noreferrer noopener" href="/" className="ml-2 font-bold text-xl flex">
-              <Image src={`/logo.png`} alt={'logo'} width="32" height="32" className={'mr-3'} />
-              Code Interactive
-            </a>
-          </NavigationMenuItem>
-
           {/* mobile */}
           <span className="flex md:hidden">
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -78,9 +70,8 @@ export const Navbar = () => {
               <NavigationMenuList className="container h-14 px-4 w-screen flex items-center justify-between">
                 {/* Logo on the left */}
                 <NavigationMenuItem className="font-bold">
-                  <a rel="noreferrer noopener" href="/" className="ml-2 font-bold text-xl flex items-center">
-                    <Image src={`/logo.png`} alt={'logo'} width="32" height="32" className={'mr-3'} />
-                    Code Interactive
+                  <a rel="noreferrer noopener" href="/" className="ml-2 flex items-center h-full">
+                    <img src="logo.svg" alt="logo" className="h-full object-contain w-3/4" />
                   </a>
                 </NavigationMenuItem>
 
