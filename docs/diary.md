@@ -791,3 +791,16 @@ No coding work done today, but that's fine.
 
 **logged:** 1h @ 12:40
 **feeling:** excited for the logo
+
+## 2024/26/11
+
+### Notes
+
+The logo is finished and I'm very excited to set it up. It's blue and I love the design, but I've asked the guy to make an orange and green version just in case.
+
+I've added the new logo and favicon. Looks really nice.
+
+### Info
+
+**logged:** 1h 45minm @ 23:40
+**feeling:** happy with the new logo
