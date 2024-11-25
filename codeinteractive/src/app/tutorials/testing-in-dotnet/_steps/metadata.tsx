@@ -7,19 +7,23 @@ export const chapters: Chapter[] = [
   },
   {
     value: 2,
-    label: 'Chapter 2: Getting Started',
+    label: 'Chapter 2: Mocking Dependencies',
   },
   {
     value: 3,
-    label: 'Chapter 3: Basic Concepts',
+    label: 'Chapter 3: Parameterizing Tests',
   },
   {
     value: 4,
-    label: 'Chapter 4: Advanced Topics',
+    label: 'Chapter 4: Testing for exceptions',
   },
   {
     value: 5,
-    label: 'Chapter 5: Conclusion',
+    label: 'Chapter 5: Working with Untestable Code',
+  },
+  {
+    value: 6,
+    label: 'Chapter 6: Writing Elegant Assertions',
   },
 ];
 
