@@ -792,7 +792,7 @@ No coding work done today, but that's fine.
 **logged:** 1h @ 12:40
 **feeling:** excited for the logo
 
-## 2024/26/11
+## 2024/25/11
 
 ### Notes
 
@@ -800,7 +800,28 @@ The logo is finished and I'm very excited to set it up. It's blue and I love the
 
 I've added the new logo and favicon. Looks really nice.
 
+I also added the night theme, but the logo sometimes resolves correctly, and sometimes not. I'll have to look into it.
+
 ### Info
 
-**logged:** 1h 45minm @ 23:40
+**logged:** 2h 15min @ 00:30
 **feeling:** happy with the new logo
+
+## 2024/26/11
+
+### Notes
+
+Did some more work yesterday, couldn't resist, so I updated the notes. I'll be doing more design related stuff, as it's really fun.
+
+I don't like the tutorials page, as I've filled it with crap. I'll redo it to include only the currently available tutorial, and a nice, simple ui.
+
+I played around with it and now it looks pretty good, I think. I fixed the navbar too, as it was broken on mobile.
+
+I'll try and fix some other style things that have been bothering me.
+
+Done. I've fixed all the little style bugs that have been bothering me for a long time. Shouldn't really be spending so much time on style so early on, but I had a lot of fun.
+
+### Info
+
+**logged:** 3.5h @ 22:00  
+**feeling:** happy with how the site looks and feels
