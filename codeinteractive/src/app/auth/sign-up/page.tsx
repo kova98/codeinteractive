@@ -4,7 +4,7 @@ import { SubmitButton } from '@/components/submit-button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import Link from 'next/link';
-import { Navbar } from '@/app/Navbar';
+import { LandingPageNavbar } from '@/app/LandingPageNavbar';
 
 export default async function Signup(props: { searchParams: Promise<Message> }) {
   const searchParams = await props.searchParams;
@@ -18,7 +18,7 @@ export default async function Signup(props: { searchParams: Promise<Message> }) 
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar />
+      <LandingPageNavbar />
       <div className="flex items-center justify-center grow">
         <form className="flex flex-col min-w-64 max-w-64 mx-auto">
           <h1 className="text-2xl font-medium">Sign up</h1>

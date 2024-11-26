@@ -1,10 +1,10 @@
-import { Navbar } from '@/app/Navbar';
+import { LandingPageNavbar } from '@/app/LandingPageNavbar';
 import { Hero } from '@/components/Hero';
 
 export default function Home() {
   return (
     <>
-      <Navbar />
+      <LandingPageNavbar />
       <Hero />
     </>
   );

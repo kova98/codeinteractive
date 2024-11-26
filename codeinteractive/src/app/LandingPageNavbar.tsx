@@ -26,7 +26,7 @@ const routeList: RouteProps[] = [
   },
 ];
 
-export const Navbar = () => {
+export const LandingPageNavbar = () => {
   const theme = useTheme();
   const [isOpen, setIsOpen] = useState<boolean>(false);
 

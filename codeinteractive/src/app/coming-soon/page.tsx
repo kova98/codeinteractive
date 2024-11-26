@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Navbar } from '@/app/Navbar';
+import { LandingPageNavbar } from '@/app/LandingPageNavbar';
 
 export default function ComingSoon() {
   const [email, setEmail] = useState<string>('');
@@ -34,7 +34,7 @@ export default function ComingSoon() {
 
   return (
     <>
-      <Navbar />
+      <LandingPageNavbar />
       <div className="flex flex-col items-center justify-center h-[calc(100vh-74px)] bg-background text-foreground">
         <div className="max-w-md w-full space-y-6 px-4 sm:px-0">
           <div className="text-center">

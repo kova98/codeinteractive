@@ -112,7 +112,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
   };
 
   let editor = (
-    <div id="editor-container" className="col-span-1 flex flex-col h-[calc(100%-56px)] overflow-hidden">
+    <div id="editor-container" className="col-span-1 flex flex-col h-auto overflow-hidden">
       <iframe src={props.codeServerUrl} width="100%" height="100%" sandbox="allow-same-origin allow-scripts"></iframe>
       <div className="flex justify-between py-2">
         <Button variant="outline" onClick={runCode} disabled={!canRun}>
@@ -145,7 +145,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
   );
 
   return (
-    <div className="grid grid-cols-2 h-screen p-5 gap-4">
+    <div className="grid grid-cols-2 h-[calc(100vh-3.5rem)] p-5 gap-4">
       <div className="col-span-1 flex flex-col overflow-hidden">
         <div className="flex flex-wrap gap-3 mb-5">
           <ChapterSelector chapters={props.chapters} setChapter={setChapter} selectedChapter={chapter} />

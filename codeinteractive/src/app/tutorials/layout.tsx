@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import { createClient } from '@/utils/supabase/server';
-import { Navbar } from '@/app/Navbar';
+import { EditorNavbar } from '@/app/tutorials/editor-navbar';
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
@@ -11,7 +11,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
 
   return (
     <div>
-      <Navbar />
+      <EditorNavbar />
 
       {children}
     </div>
