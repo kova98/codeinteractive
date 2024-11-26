@@ -24,32 +24,34 @@ const routeList: RouteProps[] = [
     href: '/coming-soon',
     label: 'Pricing',
   },
-  {
-    href: '/tutorials',
-    label: 'Tutorials',
-  },
 ];
 
 export const Navbar = () => {
   const theme = useTheme();
-
   const [isOpen, setIsOpen] = useState<boolean>(false);
+
   return (
-    <header className="sticky border-b-[1px] top-0 z-40 w-full bg-white dark:border-b-slate-700 dark:bg-background">
+    <header className="sticky top-0 z-40 w-full bg-white dark:border-b-slate-700 dark:bg-background">
       <NavigationMenu className="mx-auto">
-        <NavigationMenuList className="container h-14 px-4 w-screen flex justify-end md:justify-center">
+        <NavigationMenuList className="container h-14 px-4 w-screen flex justify-center items-center">
           {/* mobile */}
-          <span className="flex md:hidden">
+          <div className="flex md:hidden absolute left-5">
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger className="px-2">
-                <Menu className="flex md:hidden h-5 w-5" onClick={() => setIsOpen(true)}>
-                  {/*<span className="sr-only">Menu Icon</span>*/}
-                </Menu>
+                <Menu className="h-6 w-6" />
               </SheetTrigger>
-
-              <SheetContent side={'left'}>
+              <SheetContent side="left">
                 <SheetHeader>
-                  <SheetTitle className="font-bold text-xl">Code Interactive</SheetTitle>
+                  <SheetTitle>
+                    <a className={'flex align-middle justify-center'} href="/">
+                      {' '}
+                      {theme.resolvedTheme === 'dark' ? (
+                        <img src="/logo-dark.svg" alt="logo" className="h-full object-contain w-3/4" />
+                      ) : (
+                        <img src="/logo-light.svg" alt="logo" className="h-full object-contain w-1/2" />
+                      )}
+                    </a>
+                  </SheetTitle>
                 </SheetHeader>
                 <nav className="flex flex-col justify-center items-center gap-2 mt-4">
                   {routeList.map(({ href, label }: RouteProps) => (
@@ -66,47 +68,38 @@ export const Navbar = () => {
                 </nav>
               </SheetContent>
             </Sheet>
-          </span>
+          </div>
 
           {/* desktop */}
-          <header className="sticky border-b-[1px] top-0 z-40 w-full bg-white dark:border-b-slate-700 dark:bg-background">
-            <NavigationMenu className="mx-auto">
-              <NavigationMenuList className="container h-14 px-4 w-screen flex items-center justify-between">
-                {/* Logo on the left */}
-                <NavigationMenuItem className="font-bold">
-                  <a rel="noreferrer noopener" href="/" className="ml-2 flex items-center h-full">
-                    {theme.resolvedTheme === 'dark' ? (
-                      <img src="/logo-dark.svg" alt="logo" className="h-full object-contain w-3/4" />
-                    ) : (
-                      <img src="/logo-light.svg" alt="logo" className="h-full object-contain w-3/4" />
-                    )}
-                  </a>
-                </NavigationMenuItem>
+          <NavigationMenuItem className="absolute left-5 hidden md:flex ">
+            <a rel="noreferrer noopener" href="/" className="ml-2 flex items-center h-full">
+              {theme.resolvedTheme === 'dark' ? (
+                <img src="/logo-dark.svg" alt="logo" className="h-full object-contain w-3/4" />
+              ) : (
+                <img src="/logo-light.svg" alt="logo" className="h-full object-contain w-3/4" />
+              )}
+            </a>
+          </NavigationMenuItem>
 
-                {/* Center menu buttons */}
-                <nav className="hidden md:flex gap-2 mx-auto">
-                  {routeList.map((route: RouteProps, i) => (
-                    <a
-                      rel="noreferrer noopener"
-                      href={route.href}
-                      key={i}
-                      className={`text-[17px] ${buttonVariants({
-                        variant: 'ghost',
-                      })}`}
-                    >
-                      {route.label}
-                    </a>
-                  ))}
-                </nav>
+          <NavigationMenuItem className="hidden md:flex gap-2">
+            {routeList.map((route: RouteProps, i) => (
+              <a
+                rel="noreferrer noopener"
+                href={route.href}
+                key={i}
+                className={`text-[17px] ${buttonVariants({
+                  variant: 'ghost',
+                })}`}
+              >
+                {route.label}
+              </a>
+            ))}
+          </NavigationMenuItem>
 
-                {/* Auth button on the right */}
-                <div className="flex items-center gap-x-4">
-                  <AuthButton />
-                  <ModeToggle className="p-10" />
-                </div>
-              </NavigationMenuList>
-            </NavigationMenu>
-          </header>
+          <div className={'absolute right-5 flex gap-2 items-center justify-center'}>
+            <AuthButton />
+            <ModeToggle className="p-10" />
+          </div>
         </NavigationMenuList>
       </NavigationMenu>
     </header>
