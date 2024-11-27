@@ -825,3 +825,16 @@ Done. I've fixed all the little style bugs that have been bothering me for a lon
 
 **logged:** 3.5h @ 22:00  
 **feeling:** happy with how the site looks and feels
+
+## 2024/27/11
+
+### Notes
+
+really tired today, doing the bare minimum. Going to continue writing the chapters.
+
+I did my best, but I'm so fried I barely did anything. Hopefully tomorrow will be better.  
+
+### Info
+
+**logged:** 30 min @ 23:45
+**feeling:** headache, fried, extremely exhausted
