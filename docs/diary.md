@@ -832,9 +832,36 @@ Done. I've fixed all the little style bugs that have been bothering me for a lon
 
 really tired today, doing the bare minimum. Going to continue writing the chapters.
 
-I did my best, but I'm so fried I barely did anything. Hopefully tomorrow will be better.  
+I did my best, but I'm so fried I barely did anything. Hopefully tomorrow will be better.
 
 ### Info
 
 **logged:** 30 min @ 23:45
 **feeling:** headache, fried, extremely exhausted
+
+## 2024/28/11
+
+### Notes
+
+Today, I was thinking about how I'm going to monetize this project. It's going to be pretty hard to keep this running for free users without figuring out a less expensive way to run the code.
+
+I was thinking, maybe I could create simpler tutorials that can be run inside the browser?
+
+Today, I showed this to my coworker. He tried signing up and was redirected to a 404. He tried running tests in the dark theme, but the loading spinner was invisible. He also commented the test runner was pretty slow.
+
+This is what worries me the most, apart from the lack of content, that the ux isn't going to be good enough to keep people interested.
+
+I got a little bit carried away daydreaming about the launch and created the LinkedIn page. Lol.
+
+I find myself daydreaming about bigger picture stuff while I havent't finished a single tutorial and haven't had a single user yet. I should really focus on getting this thing into a state where someone can use it and provide feedback.
+
+The steps on the UI aren't updating when chapter changes. Time to fix that.
+
+Done.
+
+I need to finish this one god damn tutorial. It needs to be done this week. Not today though, time for bed.
+
+### Info
+
+**logged:** 45 min @ 23:20  
+**feeling:** excited for the future, but worried about how I'm going to make the ux good
