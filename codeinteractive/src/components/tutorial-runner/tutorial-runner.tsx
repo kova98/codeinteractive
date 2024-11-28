@@ -37,6 +37,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
   const [editorReady, setEditorReady] = useState<boolean>(false);
   const [testResult, setTestResult] = useState<TestResult | null>();
   const [content, setContent] = useState<string>('');
+  const [parts, setParts] = useState<Step[]>(props.parts);
 
   useEffect(() => {
     setCanRun(step.canRun);
@@ -48,6 +49,8 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
     if (!editorReady) {
       return;
     }
+
+    setParts(props.parts.filter((p) => p.chapter === chapter.value));
 
     const req: ChangeStepRequest = {
       courseId: 'testing-in-dotnet',
@@ -149,7 +152,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
       <div className="col-span-1 flex flex-col overflow-hidden">
         <div className="flex flex-wrap gap-3 mb-5">
           <ChapterSelector chapters={props.chapters} setChapter={setChapter} selectedChapter={chapter} />
-          <PartSelector selectedPart={step} setPart={setStep} parts={props.parts} />
+          <PartSelector selectedPart={step} setPart={setStep} parts={parts} />
         </div>
         <div className="flex-grow overflow-y-auto pr-5">
           <MarkdownRenderer markdown={content} />
