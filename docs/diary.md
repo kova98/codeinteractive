@@ -865,3 +865,24 @@ I need to finish this one god damn tutorial. It needs to be done this week. Not 
 
 **logged:** 45 min @ 23:20  
 **feeling:** excited for the future, but worried about how I'm going to make the ux good
+
+## 2024/29/11
+
+### Notes
+
+8:45
+
+Time to put some work into finishing the unit testing tutorial.
+
+While doing this, I thought of an idea of how I'm going to create more valuable courses. I'm going to have the students build a rest api, and I'm going to run api tests agains them to verify they've done that. We're going to cover validation, proper rest responses, GET/PUT/POST/PATCH, setting up openapi, and so on.
+
+This is taking much longer than I anticipated, and I'm just copying and formatting code from the PDF. I'm going to have to figure out how to do this faster.
+
+I finished writing parts of chapter 2, but without all exercises and without the branches. I think writing it this way is the most productive, and later I can do a second pass and set up branches and exercises as I'm verifying the overall flow.
+
+Enough for today, though. A decent session.
+
+### Info
+
+**logged:** 1h 45min @ 22:30  
+**feeling:** excited, worried
