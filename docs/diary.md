@@ -870,8 +870,6 @@ I need to finish this one god damn tutorial. It needs to be done this week. Not 
 
 ### Notes
 
-8:45
-
 Time to put some work into finishing the unit testing tutorial.
 
 While doing this, I thought of an idea of how I'm going to create more valuable courses. I'm going to have the students build a rest api, and I'm going to run api tests agains them to verify they've done that. We're going to cover validation, proper rest responses, GET/PUT/POST/PATCH, setting up openapi, and so on.
@@ -886,3 +884,16 @@ Enough for today, though. A decent session.
 
 **logged:** 1h 45min @ 22:30  
 **feeling:** excited, worried
+
+## 2024/29/11
+
+### Notes
+
+Short session today, I'll work on writing out the chapters.
+
+Finished a few parts of chapter 3. This process is very boring and going extremely slow.
+
+### Info
+
+**logged:** 45min @ 23:50
+**feeling:** tired
