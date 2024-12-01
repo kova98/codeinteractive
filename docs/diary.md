@@ -885,7 +885,7 @@ Enough for today, though. A decent session.
 **logged:** 1h 45min @ 22:30  
 **feeling:** excited, worried
 
-## 2024/29/11
+## 2024/30/11
 
 ### Notes
 
@@ -897,3 +897,16 @@ Finished a few parts of chapter 3. This process is very boring and going extreme
 
 **logged:** 45min @ 23:50
 **feeling:** tired
+
+## 2024/01/12
+
+### Notes
+
+Really don't feel like working today, doing the bare minimum.
+
+I finished writing the chapter 3 and 4. Some exercises are missing, but I'll fill that out once I start writing code for branches.
+
+### Info
+
+**logged:** 30min @ 20:45
+**feeling:** burnt out
