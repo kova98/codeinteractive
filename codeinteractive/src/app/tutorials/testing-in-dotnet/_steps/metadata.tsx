@@ -155,5 +155,38 @@ export const parts: Step[] = [
     label: '3.4. Class Data',
     canRun: true,
     openFile: 'Cars/CarService.cs',
-  }
+  },
+  {
+    id: 17,
+    chapter: 4,
+    part: 1,
+    label: '4.1. Introduction',
+    canRun: true,
+    openFile: 'Cars/CarService.cs',
+  },
+  {
+    id: 18,
+    chapter: 4,
+    part: 2,
+    label: '4.2. Testing Synchronous Methods',
+    canRun: true,
+    openFile: 'Cars/CarService.cs',
+  },
+  {
+    id: 19,
+    chapter: 4,
+    part: 3,
+    label: '4.3. Testing Asynchronous Methods',
+    canRun: true,
+    openFile: 'Cars/CarService.cs',
+  },
+  {
+    id: 20,
+    chapter: 4,
+    part: 4,
+    label: '4.4. Testing Code Inside try/catch',
+    canRun: true,
+    openFile: 'Cars/CarService.cs',
+  },
+
 ];
