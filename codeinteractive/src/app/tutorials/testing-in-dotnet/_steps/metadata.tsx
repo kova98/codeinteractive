@@ -123,5 +123,37 @@ export const parts: Step[] = [
     label: '2.6. Testing Method Call Parameters',
     canRun: true,
     openFile: 'Shop/ProductService.cs',
+  },
+  {
+    id: 13,
+    chapter: 3,
+    part: 1,
+    label: '3.1. Introduction',
+    canRun: true,
+    openFile: 'Cars/CarService.cs',
+  },
+  {
+    id: 14,
+    chapter: 3,
+    part: 2,
+    label: '3.2. Theories - Inline Data',
+    canRun: true,
+    openFile: 'Cars/CarService.cs',
+  },
+  {
+    id: 15,
+    chapter: 3,
+    part: 3,
+    label: '3.3. Member Data',
+    canRun: true,
+    openFile: 'Cars/CarService.cs',
+  },
+  {
+    id: 16,
+    chapter: 3,
+    part: 4,
+    label: '3.4. Class Data',
+    canRun: true,
+    openFile: 'Cars/CarService.cs',
   }
 ];
