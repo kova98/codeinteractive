@@ -910,3 +910,16 @@ I finished writing the chapter 3 and 4. Some exercises are missing, but I'll fil
 
 **logged:** 30min @ 20:45
 **feeling:** burnt out
+
+## 2024/02/12
+
+### Notes
+
+Another bare minimum session today. I feel better than yesterday, but still don't feel like working.
+
+I finished chapter 5, but I'm too tired to think about the exercises.
+
+### Info
+
+**logged:** 30min @ 23:35
+**feeling:** tired, burnt out
