@@ -923,3 +923,18 @@ I finished chapter 5, but I'm too tired to think about the exercises.
 
 **logged:** 30min @ 23:35
 **feeling:** tired, burnt out
+
+## 2024/03/12
+
+### Notes
+
+Still burnt out, don't feel like working at all.
+
+I started clicking through the created chapters to see if it feels right.
+
+Doesn't work at all currently, so I'm fixing the bugs. Didn't manage to finish today.
+
+### Info
+
+**logged:** 30min @ 21:30  
+**feeling:** still burnt out
