@@ -188,5 +188,28 @@ export const parts: Step[] = [
     canRun: true,
     openFile: 'Cars/CarService.cs',
   },
-
+  {
+    id: 21,
+    chapter: 5,
+    part: 1,
+    label: '5.1. Inversion Of Control',
+    canRun: true,
+    openFile: 'Cars/CarService.cs',
+  },
+  {
+    id: 22,
+    chapter: 5,
+    part: 2,
+    label: '5.2. Refactoring For Testability',
+    canRun: true,
+    openFile: 'Cars/CarService.cs',
+  },
+  {
+    id: 23,
+    chapter: 5,
+    part: 3,
+    label: '5.3. Mocking The Dependency',
+    canRun: true,
+    openFile: 'Cars/CarService.cs',
+  },
 ];
