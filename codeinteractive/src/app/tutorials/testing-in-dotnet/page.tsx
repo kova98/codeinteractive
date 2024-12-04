@@ -16,7 +16,7 @@ export default async function DotnetUnitTesting() {
   return (
     <TutorialRunner
       tutorial={'testing-in-dotnet'}
-      parts={parts}
+      steps={parts}
       chapters={chapters}
       user={username}
       codeServerUrl={codeServerUrl}

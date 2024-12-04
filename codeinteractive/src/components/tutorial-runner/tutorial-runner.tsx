@@ -1,7 +1,6 @@
 'use client';
 
-import { ChapterSelector } from '@/components/tutorial-runner/chapter-selector';
-import { PartSelector } from '@/components/tutorial-runner/part-selector';
+import { ChapterPartSelector } from '@/components/tutorial-runner/chapter-part-selector';
 import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { changeStep, ChangeStepRequest, run, RunCommandRequest } from '@/lib/api-provider';
@@ -15,7 +14,7 @@ import { useSearchParams } from 'next/navigation';
 
 interface TutorialRunnerProps {
   tutorial: string;
-  parts: Step[];
+  steps: Step[];
   chapters: Chapter[];
   user: string;
   codeServerUrl: string;
@@ -23,11 +22,13 @@ interface TutorialRunnerProps {
 
 const TutorialRunner = (props: TutorialRunnerProps) => {
   const urlParams = useSearchParams();
-  const chapterId = parseInt(urlParams.get('chapter') ?? '1');
-  const partId = parseInt(urlParams.get('part') ?? '1');
+  const chapterNum = parseInt(urlParams.get('chapter') ?? '1');
+  const partNum = parseInt(urlParams.get('part') ?? '1');
 
-  const selectedStep = props.parts.find((p) => p.id == partId) ?? props.parts[0];
-  const selectedChapter = props.chapters.find((c) => c.value == chapterId) ?? props.chapters[0];
+  const firstPart = (chapter: Chapter) => props.steps.find((x) => x.chapter === chapter.value && x.part === 1);
+
+  const selectedChapter = props.chapters.find((c) => c.value == chapterNum) ?? props.chapters[0];
+  const selectedStep = props.steps.find((p) => p.part == partNum) ?? firstPart(selectedChapter) ?? props.steps[0];
 
   const [chapter, setChapter] = useState<Chapter>(selectedChapter);
   const [step, setStep] = useState<Step>(selectedStep);
@@ -37,7 +38,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
   const [editorReady, setEditorReady] = useState<boolean>(false);
   const [testResult, setTestResult] = useState<TestResult | null>();
   const [content, setContent] = useState<string>('');
-  const [parts, setParts] = useState<Step[]>(props.parts);
+  const [steps, setSteps] = useState<Step[]>(props.steps);
 
   useEffect(() => {
     setCanRun(step.canRun);
@@ -50,13 +51,12 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
       return;
     }
 
-    setParts(props.parts.filter((p) => p.chapter === chapter.value));
-
+    setSteps(props.steps.filter((p) => p.chapter === chapter.value));
     const req: ChangeStepRequest = {
       courseId: 'testing-in-dotnet',
-      courseStep: `${step.chapter}.${step.id}`,
+      courseStep: `${chapter.value}.${step.part}`,
       user: props.user!,
-      openFile: step.openFile ?? lastOpenFile(props.parts.indexOf(step)),
+      openFile: step.openFile ?? lastOpenFile(props.steps.indexOf(step)),
     };
 
     changeStep(req);
@@ -64,7 +64,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
 
     // change the current uri to include the chapter and part
     if (typeof window !== 'undefined') {
-      window.history.pushState({}, '', `?chapter=${step.chapter}&part=${step.id}`);
+      window.history.pushState({}, '', `?chapter=${step.chapter}&part=${step.part}`);
     }
   }, [step, props.user, editorReady, chapter]);
 
@@ -78,7 +78,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
   }
 
   function lastOpenFile(startIndex: number): string {
-    const previousParts = props.parts.slice(0, startIndex).reverse();
+    const previousParts = props.steps.slice(0, startIndex).reverse();
     for (const part of previousParts) {
       if (part.openFile) {
         return part.openFile;
@@ -101,15 +101,26 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
     setIsLoading(false);
   };
 
-  const goToNextPart = () => {
-    const nextPartIndex = props.parts.findIndex((p) => p.id === step.id) + 1;
-    if (nextPartIndex < props.parts.length) {
-      setStep(props.parts[nextPartIndex]);
+  const goToNextStep = () => {
+    const nextStep = props.steps.find((x) => x.chapter === step.chapter && x.part === step.part + 1);
+    if (!nextStep) {
+      const nextChapter = props.chapters.find((x) => x.value === chapter.value + 1);
+      if (!nextChapter) {
+        return;
+      }
+
+      setChapter(nextChapter);
+      const nextStep = props.steps.find((x) => x.chapter === nextChapter.value && x.part === 1);
+      setStep(nextStep ?? step);
+
+      return;
     }
+
+    setStep(nextStep);
   };
 
   const renderStep = async () => {
-    const res = await fetch(`/api/content?tutorial=${props.tutorial}&chapter=${chapter.value}&part=${step.id}`);
+    const res = await fetch(`/api/content?tutorial=${props.tutorial}&chapter=${chapter.value}&part=${step.part}`);
     const markdown = await res.text();
     setContent(markdown);
   };
@@ -140,7 +151,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
           )}
         </Button>
         {testResult && <StatusDisplay testResult={testResult!} />}
-        <Button onClick={goToNextPart} disabled={!canGoNext}>
+        <Button onClick={goToNextStep} disabled={!canGoNext}>
           Next
         </Button>
       </div>
@@ -150,10 +161,14 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
   return (
     <div className="grid grid-cols-2 h-[calc(100vh-3.5rem)] p-5 gap-4">
       <div className="col-span-1 flex flex-col overflow-hidden">
-        <div className="flex flex-wrap gap-3 mb-5">
-          <ChapterSelector chapters={props.chapters} setChapter={setChapter} selectedChapter={chapter} />
-          <PartSelector selectedPart={step} setPart={setStep} parts={parts} />
-        </div>
+        <ChapterPartSelector
+          chapters={props.chapters}
+          setChapter={setChapter}
+          selectedChapter={chapter}
+          allSteps={props.steps}
+          setStep={setStep}
+          selectedPart={step}
+        />
         <div className="flex-grow overflow-y-auto pr-5">
           <MarkdownRenderer markdown={content} />
         </div>
