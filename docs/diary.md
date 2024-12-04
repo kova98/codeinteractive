@@ -938,3 +938,22 @@ Doesn't work at all currently, so I'm fixing the bugs. Didn't manage to finish t
 
 **logged:** 30min @ 21:30  
 **feeling:** still burnt out
+
+## 2024/04/12
+
+### Notes
+
+I'm going to try and finish what I started yesterday.
+
+I'm stuck on some nextjs or react bullshit. The button doesn't work, and there are no errors to check why.
+
+Turns out I was using the same open state for both selectors after refactoring.
+
+I fixed that, as well as some other bugs, and now I can change chapters and steps and they display as expected.
+
+I can see that some parts don't render code properly, but I'll leave that for tomorrow.
+
+### Info
+
+**logged:** 40min @ 22:10
+**feeling:** better than yesterday, happy to see progress
