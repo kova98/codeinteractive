@@ -957,3 +957,20 @@ I can see that some parts don't render code properly, but I'll leave that for to
 
 **logged:** 40min @ 22:10
 **feeling:** better than yesterday, happy to see progress
+
+## 2024/09/12
+
+### Notes
+
+Well, it was bound to happen. I overworked myself and burnt out completely, so I was forced to take a break. I guess a year of two jobs and almost no vacation will do that to you.
+
+Doesn't matter, I'm picking myself up and starting again one day at a time.
+
+I'm feeling really bad about how the app is performing, but I'll have to gather strength not to redo it and focus on content instead so I can get some users.
+
+I'm setting up the code for the steps. Today, I got to 2.6.
+
+### Info
+
+**logged:** 1h 45min @ 00:36  
+**feeling:** hopeful, happy to be working again
