@@ -90,7 +90,7 @@ export const parts: Step[] = [
     part: 2,
     label: '2.2. Setting up Mocks',
     canRun: true,
-    openFile: 'Shop/ProductService.cs',
+    openFile: 'Shop.Tests/ProductServiceTests.cs',
   },
   {
     id: 9,
@@ -98,7 +98,7 @@ export const parts: Step[] = [
     part: 3,
     label: '2.3. Initializing Mocks Inside Constructor',
     canRun: true,
-    openFile: 'Shop/ProductService.cs',
+    openFile: 'Shop.Tests/ProductServiceTests.cs',
   },
   {
     id: 10,
@@ -106,7 +106,7 @@ export const parts: Step[] = [
     part: 4,
     label: '2.4. Testing Behavior Inside Try/Catch',
     canRun: true,
-    openFile: 'Shop/ProductService.cs',
+    openFile: 'Shop.Tests/ProductServiceTests.cs',
   },
   {
     id: 11,
@@ -114,7 +114,7 @@ export const parts: Step[] = [
     part: 5,
     label: '2.5. Testing Method Calls',
     canRun: true,
-    openFile: 'Shop/ProductService.cs',
+    openFile: 'Shop.Tests/ProductServiceTests.cs',
   },
   {
     id: 12,
@@ -122,7 +122,7 @@ export const parts: Step[] = [
     part: 6,
     label: '2.6. Testing Method Call Parameters',
     canRun: true,
-    openFile: 'Shop/ProductService.cs',
+    openFile: 'Shop.Tests/ProductServiceTests.cs',
   },
   {
     id: 13,
