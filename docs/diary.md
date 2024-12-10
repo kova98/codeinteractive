@@ -974,3 +974,18 @@ I'm setting up the code for the steps. Today, I got to 2.6.
 
 **logged:** 1h 45min @ 00:36  
 **feeling:** hopeful, happy to be working again
+
+## 2024/10/12
+
+### Notes
+
+Short session today, I'm extremely exhausted.
+
+I was daydreaming today about launching this thing. I listened to an Indie Hackers podcast episode about boot.dev that inspired me years ago.
+
+Finished chapter 2 today. Started working on chapter 3, finished step 1 and 2.
+
+### Info
+
+**logged:** 30 min @ 23:55
+**feeling:** tired, dreaming about release
