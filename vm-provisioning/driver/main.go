@@ -148,7 +148,7 @@ func executeCmd(cmd []string, path string) (string, error) {
 	// Capture both stdout and stderr
 	output, err := execCmd.CombinedOutput()
 	if err != nil {
-		log.Printf("Failed to execute command: %v\n %s", cmd, err.Error())
+		log.Printf("Failed to execute command: %v\nError: %s\nOutput: %s", cmd, err.Error(), string(output))
 		return string(output), err
 	}
 
