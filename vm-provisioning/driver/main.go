@@ -108,6 +108,12 @@ func initializeCourseDir(user, course string) {
 		log.Fatalf("Failed to clone repo: %v", err)
 	}
 
+	// fetch
+	out, err := executeCmd([]string{"git", "fetch", "--all"}, dirPath)
+	if err != nil {
+		log.Printf("Failed to fetch: %s\n%s", err, out)
+	}
+
 	// download dependencies right away to make running tests faster
 	go func() {
 		log.Println("Downloading dependencies...")
