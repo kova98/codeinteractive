@@ -990,7 +990,7 @@ Finished chapter 2 today. Started working on chapter 3, finished step 1 and 2.
 **logged:** 30 min @ 23:55
 **feeling:** tired, dreaming about release
 
-## 2024/10/12
+## 2024/11/12
 
 ### Notes
 
@@ -1015,3 +1015,14 @@ That's it for today though, unfortunately no new content added.
 
 **logged:** 30 min @ 23:45
 **feeling:** happy with slow but steady progress
+
+## 2024/12/12
+
+### Notes
+
+Today I finished a couple more chapters. Right now I'm at 4.2, which is pretty close to finishing. I'm excited. Hopefully this weekend I get to start polishing the whole thing.
+
+### Info
+
+**logged:** 45 min @ 23:55  
+**feeling:** excited
