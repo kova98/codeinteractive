@@ -1026,3 +1026,16 @@ Today I finished a couple more chapters. Right now I'm at 4.2, which is pretty c
 
 **logged:** 45 min @ 23:55  
 **feeling:** excited
+
+## 2024/14/12
+
+### Notes
+
+Unfortunately, yesterday I had no time so no work was done. Today, I will do a bare minimum session.
+
+Today I finished chapter 4. Hopefully tomorrow I can FINALLY find some time to finish this.
+
+### Info
+
+**logged:** 30 min @ 23:45  
+**feeling:** disappointed in myself
