@@ -138,7 +138,7 @@ export const parts: Step[] = [
     part: 2,
     label: '3.2. Theories - Inline Data',
     canRun: true,
-    openFile: 'Cars/CarService.cs',
+    openFile: 'Cars.Test/CarServiceTests.cs',
   },
   {
     id: 15,
@@ -146,7 +146,7 @@ export const parts: Step[] = [
     part: 3,
     label: '3.3. Member Data',
     canRun: true,
-    openFile: 'Cars/CarService.cs',
+    openFile: 'Cars.Test/CarServiceTests.cs',
   },
   {
     id: 16,
@@ -154,7 +154,7 @@ export const parts: Step[] = [
     part: 4,
     label: '3.4. Class Data',
     canRun: true,
-    openFile: 'Cars/CarService.cs',
+    openFile: 'Cars.Test/CarServiceTests.cs',
   },
   {
     id: 17,
