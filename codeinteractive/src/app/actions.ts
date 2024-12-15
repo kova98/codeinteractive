@@ -27,11 +27,7 @@ export const signUpAction = async (formData: FormData) => {
     console.error(error.code + ' ' + error.message);
     return encodedRedirect('error', '/auth/sign-up', error.message);
   } else {
-    return encodedRedirect(
-      'success',
-      '/sign-up',
-      'Thanks for signing up! Please check your email for a verification link.'
-    );
+    return redirect('/tutorials');
   }
 };
 
@@ -50,7 +46,7 @@ export const signInAction = async (formData: FormData) => {
     return encodedRedirect('error', '/auth/sign-in', error.message);
   }
 
-  return redirect('/');
+  return redirect('/tutorials');
 };
 
 export const forgotPasswordAction = async (formData: FormData) => {
