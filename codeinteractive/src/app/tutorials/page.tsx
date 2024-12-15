@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { tutorials } from '@/app/tutorials/_data';
 import { Button } from '@/components/ui/button';
 import { TypographyH1 } from '@/components/typography-components';
+import StartButton from '@/app/tutorials/start-button';
 
 export default function Tutorials() {
   const TutorialCard: React.FC = ({ tutorial }) => (
@@ -22,9 +23,7 @@ export default function Tutorials() {
           <CardDescription>{tutorial.subtitle}</CardDescription>
         </div>
 
-        <Button asChild size={'lg'} variant="default">
-          <Link href={tutorial.href}>Start</Link>
-        </Button>
+        <StartButton tutorialUrl={tutorial.href} />
       </CardContent>
     </Card>
   );
