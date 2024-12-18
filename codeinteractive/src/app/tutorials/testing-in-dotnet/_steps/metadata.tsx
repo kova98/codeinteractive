@@ -81,7 +81,7 @@ export const parts: Step[] = [
     chapter: 2,
     part: 1,
     label: '2.1. Mocks',
-    canRun: true,
+    canRun: false,
     openFile: 'Shop/ProductService.cs',
   },
   {

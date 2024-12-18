@@ -129,7 +129,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
     <div id="editor-container" className="col-span-1 flex flex-col h-auto overflow-hidden">
       <iframe src={props.codeServerUrl} width="100%" height="100%" sandbox="allow-same-origin allow-scripts"></iframe>
       <div className="flex justify-between py-2">
-        <Button variant="outline" onClick={runCode} disabled={isLoading}>
+        <Button variant="outline" onClick={runCode} disabled={isLoading || !canRun}>
           {!isLoading ? 'Run Tests' : <LoadingSpinner />}
         </Button>
         {testResult && <StatusDisplay testResult={testResult!} />}
