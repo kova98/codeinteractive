@@ -1081,7 +1081,7 @@ Got some work done today, but still haven't finished the full content. I will pa
 **logged:** 3h @ 00:20
 **feeling:** happy about progress
 
-## 2024/15/12
+## 2024/16/12
 
 ### Notes
 
@@ -1115,3 +1115,24 @@ The performance seems to be great though (when it works). I hope I can sustain t
 
 **logged:** 1h 30min @ 01:00
 **feeling:** tired but happy to see the performance improvements
+
+## 2024/18/12
+
+### Notes
+
+Yesterday, I had literally no free time, so I couldn't put in even the bare minimum. Today, I'll do a very short session.
+
+Checking up on the production VM, the idle code-server containers seem to be taking up 100 MB of RAM each. I'll have to make them shut down after a while, but that's not an issue yet.
+
+Seems like the chapter 2 bug was simply there not being a test project in step 2.1, so no issue there. I'll just disable running tests on that step.
+
+When compilation fails, users are not shown any feedback. Maybe I should install the C# extension on code-server?
+
+It would be great if I could stream the output of the command and display it in real time.
+
+For now, I added a simple display of the output.
+
+### Info
+
+**logged:** 1h 30min @ 01:00
+**feeling:** tired
