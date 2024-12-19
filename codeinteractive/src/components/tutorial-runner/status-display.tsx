@@ -17,9 +17,10 @@ export interface TestError {
 }
 
 export interface TestResult {
-  status: 'Passed' | 'Failed' | ''; // Can be 'Passed', 'Failed', or an empty string for unknown status
+  status: 'Passed' | 'Failed' | '';
   summary: TestSummary;
   errors: TestError[];
+  rawOutput?: string;
 }
 
 export function StatusDisplay({ testResult }: { testResult: TestResult }) {
@@ -29,43 +30,28 @@ export function StatusDisplay({ testResult }: { testResult: TestResult }) {
     <Popover>
       <PopoverTrigger asChild>
         <Button className="font-bold" variant="link">
-          ❌ Failed!
+          ❌ Failed! (click for details)
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-auto">
         {testResult.errors.length > 0 && (
           <div className="w-full">
             {testResult.errors.map((error, index) => (
-              <div>
+              <div key={index}>
                 <div className="font-bold">❌ {error.testName}</div>
                 <div className="text-sm ml-7">{error.errorMessage}</div>
               </div>
             ))}
           </div>
         )}
+        {testResult.errors.length == 0 && (
+          <div className="text-sm ml-7">
+            <pre className="whitespace-pre-wrap">{testResult.rawOutput}</pre>
+          </div>
+        )}
       </PopoverContent>
     </Popover>
   );
-
-  // <div className="flex flex-col items-center justify-center w-full h-full space-y-4">
-  //   <div className="font-bold">{testResult.status === 'Passed' ? '✔ Passed!' : '❌ Failed!'}</div>
-  //   <div className="text-lg">
-  //     {testResult.summary.passed} passed, {testResult.summary.failed} failed, {testResult.summary.skipped} skipped
-  //   </div>
-  //   <div className="text-lg">Duration: {testResult.summary.duration}</div>
-  //   {testResult.errors.length > 0 && (
-  //     <div className="w-full">
-  //       <ul>
-  //         {testResult.errors.map((error, index) => (
-  //           <li>
-  //             <div className="text-lg font-bold">{error.testName}</div>
-  //             <div className="text-sm">{error.errorMessage}</div>
-  //           </li>
-  //         ))}
-  //       </ul>
-  //     </div>
-  //   )}
-  // </div>
 }
 
 export function parseDotNetTestOutput(output) {
@@ -79,6 +65,7 @@ export function parseDotNetTestOutput(output) {
       duration: '',
     },
     errors: [],
+    rawOutput: output,
   };
 
   // Check if output contains "Failed!" or "Passed!" for status
