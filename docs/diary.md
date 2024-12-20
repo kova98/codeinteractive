@@ -1173,3 +1173,22 @@ I set it up inside supabase, but no time to set up the ui today.
 
 **logged:** 3.5h @ 3:00  
 **feeling:** tired, very excited
+
+## 2024/20/12
+
+### Notes
+
+I'm gonna try to finish the GitHub and Google logins today.
+
+I finished setting up the logins and improved the auth pages style a little.
+
+I spent some time looking at Boot.dev again. My tutorial feels boring and not really rewarding. I need to add more effects and sense of progression to it.
+
+I spent some time setting up the C# extension, but didn't finish.
+
+I'm also thinking about the next course, which one should it be? Topic for tomorrow.
+
+### Info
+
+**logged:** 4h @ 00:19
+**feeling:** excited
