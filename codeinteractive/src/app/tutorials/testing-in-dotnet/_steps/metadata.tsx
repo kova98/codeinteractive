@@ -21,10 +21,6 @@ export const chapters: Chapter[] = [
     value: 5,
     label: 'Chapter 5: Working with Untestable Code',
   },
-  {
-    value: 6,
-    label: 'Chapter 6: Writing Elegant Assertions',
-  },
 ];
 
 export const parts: Step[] = [
@@ -194,7 +190,7 @@ export const parts: Step[] = [
     part: 1,
     label: '5.1. Inversion Of Control',
     canRun: true,
-    openFile: 'Cars/CarService.cs',
+    openFile: 'Shop/ProductService.cs',
   },
   {
     id: 22,
@@ -202,7 +198,7 @@ export const parts: Step[] = [
     part: 2,
     label: '5.2. Refactoring For Testability',
     canRun: true,
-    openFile: 'Cars/CarService.cs',
+    openFile: 'Shop/ProductService.cs',
   },
   {
     id: 23,
@@ -210,6 +206,6 @@ export const parts: Step[] = [
     part: 3,
     label: '5.3. Mocking The Dependency',
     canRun: true,
-    openFile: 'Cars/CarService.cs',
+    openFile: 'Shop.Tests/ProductServiceTests.cs',
   },
 ];
