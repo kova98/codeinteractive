@@ -57,13 +57,13 @@ func changeStepHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// this needs to be set: VSCODE_IPC_HOOK_CLI=`ls -1t /run/user/$(id -u)/vscode-ipc*.sock | head -1` code-server -r a
 	dirPath := getCoursePath(req.User, req.CourseID)
 	file := dirPath + "/" + req.OpenFile
 	output, err := executeCmds([][]string{
 		{"git", "checkout", "-f", req.CourseStep},
 		{"git", "reset", "--hard", "origin/" + req.CourseStep},
 		{"code-server", file},
+		{"dotnet", "restore"},
 	}, dirPath)
 	if err != nil {
 		http.Error(w, "Failed to execute command: "+err.Error()+"\n"+output, http.StatusInternalServerError)
