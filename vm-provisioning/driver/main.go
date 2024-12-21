@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"os"
 	"os/exec"
+	"strings"
 )
 
 func main() {
@@ -56,6 +57,7 @@ func changeStepHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// this needs to be set: VSCODE_IPC_HOOK_CLI=`ls -1t /run/user/$(id -u)/vscode-ipc*.sock | head -1` code-server -r a
 	dirPath := getCoursePath(req.User, req.CourseID)
 	file := dirPath + "/" + req.OpenFile
 	output, err := executeCmds([][]string{
@@ -71,6 +73,19 @@ func changeStepHandler(w http.ResponseWriter, r *http.Request) {
 	// Return the output of the command in the response
 	w.WriteHeader(http.StatusOK)
 	w.Write([]byte(output))
+}
+
+// Workaround for issue: https://github.com/coder/code-server/issues/6977
+//
+// Gets the path of the latest vscode socket
+func getIpcHook() string {
+	vscodeIPCHook, err := exec.Command("bash", "-c", "ls -1t /tmp/vscode-ipc*.sock | head -1").Output()
+	if err != nil {
+		fmt.Println("Error fetching VSCODE_IPC_HOOK_CLI:", err)
+		return ""
+	}
+
+	return strings.TrimSpace(string(vscodeIPCHook))
 }
 
 func getCoursePath(username string, courseID string) string {
@@ -144,6 +159,7 @@ func executeCmds(cmds [][]string, path string) (string, error) {
 func executeCmd(cmd []string, path string) (string, error) {
 	execCmd := exec.Command(cmd[0], cmd[1:]...)
 	execCmd.Dir = path
+	execCmd.Env = append(os.Environ(), "VSCODE_IPC_HOOK_CLI="+getIpcHook())
 
 	// Capture both stdout and stderr
 	output, err := execCmd.CombinedOutput()
