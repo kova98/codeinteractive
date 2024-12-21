@@ -2,3 +2,8 @@
 auth: none
 cert: false
 disable-update-check: true
+disable-telemetry: true
+disable-getting-started-override: true
+force: true
+ignore-last-opened : true
+app-name: "Code Interactive"
