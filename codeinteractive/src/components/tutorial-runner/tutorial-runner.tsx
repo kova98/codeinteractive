@@ -15,6 +15,7 @@ import {
 import { Chapter, CheckType, Step } from '@/lib/models';
 import { MarkdownRenderer } from '@/components/markdown-renderer';
 import { useSearchParams } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
 
 interface TutorialRunnerProps {
   tutorial: string;
@@ -44,6 +45,8 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
   const [content, setContent] = useState<string>('');
   const [steps, setSteps] = useState<Step[]>(props.steps);
 
+  const { toast } = useToast();
+
   useEffect(() => {
     setCanRun(step.canRun);
     setCanGoNext(false);
@@ -64,6 +67,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
       openFile: step.openFile ?? lastOpenFile(props.steps.indexOf(step)),
     };
 
+    setSubmitResult(null);
     changeStep(req);
     renderStep();
 
@@ -93,10 +97,11 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
   }
 
   const submit = async () => {
-    // For steps with no checks required, simply allow the user to proceed
-    if (step.checks?.length == 0) {
+    // For steps with no checks and nothing to submit, simply allow the user to proceed
+    if (step.checks?.length == 0 && step.submitCmd?.length == 0) {
       setCanGoNext(true);
       setSubmitResult({ success: true, errors: [] });
+      celebrate();
       return;
     }
 
@@ -121,15 +126,33 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
       setSubmitResult(result);
       setIsLoading(false);
       setCanGoNext(result.success);
+
+      if (result.success) {
+        celebrate();
+      } else {
+        toast({
+          variant: 'destructive',
+          title: 'Try again!',
+          description: result.errors.join('\n'),
+        });
+      }
     } catch (err) {
       console.error('Unexpected error:', err);
     }
+  };
+
+  const celebrate = () => {
+    toast({
+      variant: 'success',
+      title: 'Well done!',
+    });
   };
 
   const validateStep = (output) => {
     const result: SubmitResult = {
       success: true,
       errors: [],
+      testResult: parseDotNetTestOutput(output),
     };
 
     for (const check of step.checks) {
@@ -142,9 +165,9 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
       }
 
       if (check.type === CheckType.TestPasses) {
-        const testResult = parseDotNetTestOutput(output);
-        result.errors.push(...testResult.errors.map((x) => x.errorMessage));
-        result.testResult = testResult;
+        if (result.testResult?.status !== 'Passed') {
+          result.errors.push('Expected tests to pass. Check the details.');
+        }
       }
     }
 
@@ -180,16 +203,16 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
 
   let editor = (
     <div id="editor-container" className="col-span-1 flex flex-col h-auto overflow-hidden">
-      <iframe src={props.codeServerUrl} width="100%" height="100%" sandbox="allow-same-origin allow-scripts"></iframe>
       <div className="flex justify-between py-2">
-        <Button variant="outline" onClick={submit} disabled={isLoading}>
+        <Button variant={canGoNext ? 'outline' : 'default'} onClick={submit} disabled={isLoading}>
           {!isLoading ? 'Submit' : <LoadingSpinner />}
         </Button>
         {submitResult && <StatusDisplay testResult={submitResult!.testResult ?? null} />}
-        <Button onClick={goToNextStep} disabled={!canGoNext}>
+        <Button onClick={goToNextStep} disabled={!canGoNext} variant={canGoNext ? 'default' : 'outline'}>
           Next
         </Button>
       </div>
+      <iframe src={props.codeServerUrl} width="100%" height="100%" sandbox="allow-same-origin allow-scripts"></iframe>
     </div>
   );
 
