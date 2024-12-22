@@ -39,11 +39,9 @@ func runCmdHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	dirPath := getCoursePath(req.User, req.CourseID)
-	output, err := executeCmd(req.Command, dirPath)
-	if err != nil {
-		http.Error(w, "Failed to execute command: "+err.Error()+"\n"+output, http.StatusInternalServerError)
-		return
-	}
+
+	// If the command fails, we still want to return the output, so the error is irrelevant
+	output, _ := executeCmd(req.Command, dirPath)
 
 	// Return the output of the command in the response
 	w.WriteHeader(http.StatusOK)
