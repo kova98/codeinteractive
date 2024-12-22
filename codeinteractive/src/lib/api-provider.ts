@@ -21,17 +21,29 @@ export interface RunCommandRequest {
   command: string[];
 }
 
-export const run = async (req: RunCommandRequest): Promise<string> => {
+export const run = async (req: RunCommandRequest): Promise<string | { error: string }> => {
   const url = getDriverUrl(req.user);
-  const response = await fetch(`${url}/run-cmd`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(req),
-  });
 
-  return response.text();
+  try {
+    const response = await fetch(`${url}/run-cmd`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(req),
+    });
+
+    if (!response.ok) {
+      const errorDetails = await response.text(); // Attempt to capture server response
+      throw new Error(`HTTP Error: ${response.status} ${response.statusText} - ${errorDetails}`);
+    }
+
+    const result = await response.text();
+    return result;
+  } catch (err) {
+    console.error('Error during run command:', err);
+    return { error: 'Could not run the command. Please try again later.' };
+  }
 };
 
 export interface ChangeStepRequest {

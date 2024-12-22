@@ -1265,3 +1265,13 @@ Once the site looks presentable and feature complete, I'll switch focus to marke
 
 **logged:** 8h @ 22:30  
 **feeling:** satisfied with progress, excited
+
+## 2024/22/12
+
+### Notes
+
+Today, I'll start on making the course more satisfying. I have some ideas from looking at how boot.dev does it and brainstorming.
+
+I'll start by changing the run tests button to "Submit". Each step will have a condition to be met when submitting
+
+Should I hide csproj files?

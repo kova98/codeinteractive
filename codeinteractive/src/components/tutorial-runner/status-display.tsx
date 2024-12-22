@@ -16,6 +16,12 @@ export interface TestError {
   stackTrace: string;
 }
 
+export interface SubmitResult {
+  success: boolean;
+  errors: string[];
+  testResult?: TestResult;
+}
+
 export interface TestResult {
   status: 'Passed' | 'Failed' | '';
   summary: TestSummary;
@@ -23,14 +29,18 @@ export interface TestResult {
   rawOutput?: string;
 }
 
-export function StatusDisplay({ testResult }: { testResult: TestResult }) {
+export function StatusDisplay({ testResult }: { testResult: TestResult | null }) {
+  if (testResult == null) {
+    return null;
+  }
+
   return testResult.status === 'Passed' ? (
-    <div className="font-bold">{'✅ Passed!'}</div>
+    <div className="font-bold">{'✅ Tests Passed!'}</div>
   ) : (
     <Popover>
       <PopoverTrigger asChild>
         <Button className="font-bold" variant="link">
-          ❌ Failed! (click for details)
+          ❌ Tests Failed! (click for details)
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-auto">
@@ -54,7 +64,7 @@ export function StatusDisplay({ testResult }: { testResult: TestResult }) {
   );
 }
 
-export function parseDotNetTestOutput(output) {
+export function parseDotNetTestOutput(output): TestResult {
   const result: TestResult = {
     status: '', // 'Passed' or 'Failed'
     summary: {
@@ -73,6 +83,17 @@ export function parseDotNetTestOutput(output) {
     result.status = 'Failed';
   } else if (output.includes('Passed!')) {
     result.status = 'Passed';
+  }
+
+  if (output.includes('No test is available')) {
+    result.status = 'Failed';
+    result.errors.push({
+      testName: 'No tests found in the project',
+      duration: '',
+      errorMessage: 'Did you forget to add them?',
+      stackTrace: '',
+    });
+    return result;
   }
 
   // Parse the test summary line

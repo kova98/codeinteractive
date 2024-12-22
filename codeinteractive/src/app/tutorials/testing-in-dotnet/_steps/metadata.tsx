@@ -1,4 +1,4 @@
-import { Chapter, Step } from '@/lib/models';
+import { Chapter, CheckType, Step } from '@/lib/models';
 
 export const chapters: Chapter[] = [
   {
@@ -31,6 +31,8 @@ export const parts: Step[] = [
     label: '1.1. Benefits Of Unit Testing',
     canRun: false,
     openFile: 'README.md',
+    submitCmd: [],
+    checks: [],
   },
   {
     id: 2,
@@ -39,6 +41,8 @@ export const parts: Step[] = [
     label: '1.2. Example Project',
     canRun: false,
     openFile: 'Cars/CarService.cs',
+    submitCmd: [],
+    checks: [],
   },
   {
     id: 3,
@@ -47,6 +51,8 @@ export const parts: Step[] = [
     label: '1.3. The Testing Framework — xUnit',
     canRun: false,
     openFile: 'Cars.Test/UnitTest1.cs',
+    submitCmd: [],
+    checks: [],
   },
   {
     id: 4,
@@ -55,6 +61,8 @@ export const parts: Step[] = [
     label: '1.4. Facts',
     canRun: false,
     openFile: 'Cars.Test/UnitTest1.cs',
+    submitCmd: [],
+    checks: [],
   },
   {
     id: 5,
@@ -63,6 +71,12 @@ export const parts: Step[] = [
     label: '1.5. Your First Test',
     canRun: true,
     openFile: 'Cars.Test/CarServiceTests.cs',
+    submitCmd: ['dotnet', 'test', 'Cars.Test'],
+    checks: [
+      {
+        type: CheckType.TestPasses,
+      },
+    ],
   },
   {
     id: 6,
@@ -71,6 +85,14 @@ export const parts: Step[] = [
     label: '1.6. Detecting Regressions',
     canRun: true,
     openFile: 'Cars/CarService.cs',
+    submitCmd: ['dotnet', 'test', 'Cars.Test'],
+    checks: [
+      {
+        type: CheckType.OutputContains,
+        value: 'Cars.Test.CarServiceTests.GetModels_Ford_ReturnsMustang [FAIL]',
+        message: 'Expected GetModels_Ford_ReturnsMustang to fail. Did you forget to modify the GetModels method?',
+      },
+    ],
   },
   {
     id: 7,
@@ -79,6 +101,12 @@ export const parts: Step[] = [
     label: '2.1. Mocks',
     canRun: false,
     openFile: 'Shop/ProductService.cs',
+    submitCmd: ['dotnet', 'test', 'Shop.Tests'],
+    checks: [
+      {
+        type: CheckType.TestPasses,
+      },
+    ],
   },
   {
     id: 8,
@@ -87,6 +115,12 @@ export const parts: Step[] = [
     label: '2.2. Setting up Mocks',
     canRun: true,
     openFile: 'Shop.Tests/ProductServiceTests.cs',
+    submitCmd: ['dotnet', 'test', 'Shop.Tests'],
+    checks: [
+      {
+        type: CheckType.TestPasses,
+      },
+    ],
   },
   {
     id: 9,
@@ -95,6 +129,12 @@ export const parts: Step[] = [
     label: '2.3. Initializing Mocks Inside Constructor',
     canRun: true,
     openFile: 'Shop.Tests/ProductServiceTests.cs',
+    submitCmd: ['dotnet', 'test', 'Shop.Tests'],
+    checks: [
+      {
+        type: CheckType.TestPasses,
+      },
+    ],
   },
   {
     id: 10,
@@ -103,6 +143,12 @@ export const parts: Step[] = [
     label: '2.4. Testing Behavior Inside Try/Catch',
     canRun: true,
     openFile: 'Shop.Tests/ProductServiceTests.cs',
+    submitCmd: ['dotnet', 'test', 'Shop.Tests'],
+    checks: [
+      {
+        type: CheckType.TestPasses,
+      },
+    ],
   },
   {
     id: 11,
@@ -111,6 +157,12 @@ export const parts: Step[] = [
     label: '2.5. Testing Method Calls',
     canRun: true,
     openFile: 'Shop.Tests/ProductServiceTests.cs',
+    submitCmd: ['dotnet', 'test', 'Shop.Tests'],
+    checks: [
+      {
+        type: CheckType.TestPasses,
+      },
+    ],
   },
   {
     id: 12,
@@ -119,14 +171,22 @@ export const parts: Step[] = [
     label: '2.6. Testing Method Call Parameters',
     canRun: true,
     openFile: 'Shop.Tests/ProductServiceTests.cs',
+    submitCmd: ['dotnet', 'test', 'Shop.Tests'],
+    checks: [
+      {
+        type: CheckType.TestPasses,
+      },
+    ],
   },
   {
     id: 13,
     chapter: 3,
     part: 1,
     label: '3.1. Introduction',
-    canRun: true,
+    canRun: false,
     openFile: 'Cars/CarService.cs',
+    submitCmd: [],
+    checks: [],
   },
   {
     id: 14,
@@ -135,6 +195,12 @@ export const parts: Step[] = [
     label: '3.2. Theories - Inline Data',
     canRun: true,
     openFile: 'Cars.Test/CarServiceTests.cs',
+    submitCmd: ['dotnet', 'test', 'Cars.Test'],
+    checks: [
+      {
+        type: CheckType.TestPasses,
+      },
+    ],
   },
   {
     id: 15,
@@ -143,6 +209,12 @@ export const parts: Step[] = [
     label: '3.3. Member Data',
     canRun: true,
     openFile: 'Cars.Test/CarServiceTests.cs',
+    submitCmd: ['dotnet', 'test', 'Cars.Test'],
+    checks: [
+      {
+        type: CheckType.TestPasses,
+      },
+    ],
   },
   {
     id: 16,
@@ -151,14 +223,22 @@ export const parts: Step[] = [
     label: '3.4. Class Data',
     canRun: true,
     openFile: 'Cars.Test/CarServiceTests.cs',
+    submitCmd: ['dotnet', 'test', 'Cars.Test'],
+    checks: [
+      {
+        type: CheckType.TestPasses,
+      },
+    ],
   },
   {
     id: 17,
     chapter: 4,
     part: 1,
     label: '4.1. Introduction',
-    canRun: true,
+    canRun: false,
     openFile: 'Cars/CarService.cs',
+    submitCmd: [],
+    checks: [],
   },
   {
     id: 18,
@@ -167,6 +247,12 @@ export const parts: Step[] = [
     label: '4.2. Testing Synchronous Methods',
     canRun: true,
     openFile: 'Cars/CarService.cs',
+    submitCmd: ['dotnet', 'test', 'Cars.Test'],
+    checks: [
+      {
+        type: CheckType.TestPasses,
+      },
+    ],
   },
   {
     id: 19,
@@ -175,6 +261,12 @@ export const parts: Step[] = [
     label: '4.3. Testing Asynchronous Methods',
     canRun: true,
     openFile: 'Cars/CarService.cs',
+    submitCmd: ['dotnet', 'test', 'Cars.Test'],
+    checks: [
+      {
+        type: CheckType.TestPasses,
+      },
+    ],
   },
   {
     id: 20,
@@ -183,14 +275,22 @@ export const parts: Step[] = [
     label: '4.4. Testing Code Inside try/catch',
     canRun: true,
     openFile: 'Cars/CarService.cs',
+    submitCmd: ['dotnet', 'test', 'Cars.Test'],
+    checks: [
+      {
+        type: CheckType.TestPasses,
+      },
+    ],
   },
   {
     id: 21,
     chapter: 5,
     part: 1,
     label: '5.1. Inversion Of Control',
-    canRun: true,
+    canRun: false,
     openFile: 'Shop/ProductService.cs',
+    submitCmd: [],
+    checks: [],
   },
   {
     id: 22,
@@ -199,6 +299,12 @@ export const parts: Step[] = [
     label: '5.2. Refactoring For Testability',
     canRun: true,
     openFile: 'Shop/ProductService.cs',
+    submitCmd: ['dotnet', 'test', 'Shop.Tests'],
+    checks: [
+      {
+        type: CheckType.TestPasses,
+      },
+    ],
   },
   {
     id: 23,
@@ -207,5 +313,11 @@ export const parts: Step[] = [
     label: '5.3. Mocking The Dependency',
     canRun: true,
     openFile: 'Shop.Tests/ProductServiceTests.cs',
+    submitCmd: ['dotnet', 'test', 'Shop.Tests'],
+    checks: [
+      {
+        type: CheckType.TestPasses,
+      },
+    ],
   },
 ];

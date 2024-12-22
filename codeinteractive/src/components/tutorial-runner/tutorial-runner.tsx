@@ -2,13 +2,17 @@
 
 import { ChapterPartSelector } from '@/components/tutorial-runner/chapter-part-selector';
 import * as React from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { changeStep, ChangeStepRequest, run, RunCommandRequest } from '@/lib/api-provider';
-import { useState, useEffect } from 'react';
-import { cn } from '@/lib/utils';
 import { LoadingSpinner } from '@/components/loading-spinner';
-import { parseDotNetTestOutput, StatusDisplay, TestResult } from '@/components/tutorial-runner/status-display';
-import { Chapter, Step } from '@/lib/models';
+import {
+  parseDotNetTestOutput,
+  StatusDisplay,
+  SubmitResult,
+  TestResult,
+} from '@/components/tutorial-runner/status-display';
+import { Chapter, CheckType, Step } from '@/lib/models';
 import { MarkdownRenderer } from '@/components/markdown-renderer';
 import { useSearchParams } from 'next/navigation';
 
@@ -34,14 +38,15 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
   const [step, setStep] = useState<Step>(selectedStep);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [canRun, setCanRun] = useState<boolean>(false);
-  const [canGoNext, setCanGoNext] = useState<boolean>(true);
+  const [canGoNext, setCanGoNext] = useState<boolean>(false);
   const [editorReady, setEditorReady] = useState<boolean>(false);
-  const [testResult, setTestResult] = useState<TestResult | null>();
+  const [submitResult, setSubmitResult] = useState<SubmitResult | null>();
   const [content, setContent] = useState<string>('');
   const [steps, setSteps] = useState<Step[]>(props.steps);
 
   useEffect(() => {
     setCanRun(step.canRun);
+    setCanGoNext(false);
 
     if (!props.user) {
       return;
@@ -87,18 +92,65 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
     return '';
   }
 
-  const runCode = async () => {
+  const submit = async () => {
+    // For steps with no checks required, simply allow the user to proceed
+    if (step.checks?.length == 0) {
+      setCanGoNext(true);
+      setSubmitResult({ success: true, errors: [] });
+      return;
+    }
+
     setIsLoading(true);
-    setTestResult(null);
+    setSubmitResult(null);
+
     const request: RunCommandRequest = {
       courseId: 'testing-in-dotnet',
       user: props.user!,
-      command: ['dotnet', 'test'],
+      command: step.submitCmd ?? [],
     };
-    const result = await run(request);
-    const parsed = parseDotNetTestOutput(result);
-    setTestResult(parsed);
-    setIsLoading(false);
+    const output = await run(request);
+
+    try {
+      const response = await run(request);
+      if (typeof response === 'object' && response.error) {
+        console.log(response.error);
+        return;
+      }
+
+      const result = validateStep(output);
+      setSubmitResult(result);
+      setIsLoading(false);
+      setCanGoNext(result.success);
+    } catch (err) {
+      console.error('Unexpected error:', err);
+    }
+  };
+
+  const validateStep = (output) => {
+    const result: SubmitResult = {
+      success: true,
+      errors: [],
+    };
+
+    for (const check of step.checks) {
+      if (check.type === CheckType.OutputContains) {
+        const passed = output.includes(check.value!);
+        if (!passed) {
+          const message = check.message ?? `Expected output to contain: ${check.value}`;
+          result.errors.push(message);
+        }
+      }
+
+      if (check.type === CheckType.TestPasses) {
+        const testResult = parseDotNetTestOutput(output);
+        result.errors.push(...testResult.errors.map((x) => x.errorMessage));
+        result.testResult = testResult;
+      }
+    }
+
+    result.success = result.errors.length === 0;
+
+    return result;
   };
 
   const goToNextStep = () => {
@@ -117,6 +169,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
     }
 
     setStep(nextStep);
+    setSubmitResult(null);
   };
 
   const renderStep = async () => {
@@ -129,10 +182,10 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
     <div id="editor-container" className="col-span-1 flex flex-col h-auto overflow-hidden">
       <iframe src={props.codeServerUrl} width="100%" height="100%" sandbox="allow-same-origin allow-scripts"></iframe>
       <div className="flex justify-between py-2">
-        <Button variant="outline" onClick={runCode} disabled={isLoading || !canRun}>
-          {!isLoading ? 'Run Tests' : <LoadingSpinner />}
+        <Button variant="outline" onClick={submit} disabled={isLoading}>
+          {!isLoading ? 'Submit' : <LoadingSpinner />}
         </Button>
-        {testResult && <StatusDisplay testResult={testResult!} />}
+        {submitResult && <StatusDisplay testResult={submitResult!.testResult ?? null} />}
         <Button onClick={goToNextStep} disabled={!canGoNext}>
           Next
         </Button>
