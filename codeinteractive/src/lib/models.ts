@@ -17,7 +17,7 @@ export interface Step {
   label: string;
   openFile?: string;
   submitCmd?: string[];
-  checks?: Check[];
+  checks: Check[];
 }
 
 export interface Chapter {

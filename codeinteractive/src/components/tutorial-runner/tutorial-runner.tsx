@@ -155,19 +155,19 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
       testResult: parseDotNetTestOutput(output),
     };
 
-    for (const check of step.checks) {
-      if (check.type === CheckType.OutputContains) {
-        const passed = output.includes(check.value!);
-        if (!passed) {
-          const message = check.message ?? `Expected output to contain: ${check.value}`;
-          result.errors.push(message);
-        }
+    for (const check of step.checks.filter((c) => c.type === CheckType.OutputContains)) {
+      const passed = output.includes(check.value!);
+      if (!passed) {
+        const message = check.message ?? `Expected output to contain: ${check.value}`;
+        result.errors.push(message);
+        result.success = result.errors.length === 0;
+        return result;
       }
+    }
 
-      if (check.type === CheckType.TestPasses) {
-        if (result.testResult?.status !== 'Passed') {
-          result.errors.push('Expected tests to pass. Check the details.');
-        }
+    for (const check of step.checks.filter((c) => c.type === CheckType.TestPasses)) {
+      if (result.testResult?.status !== 'Passed') {
+        result.errors.push('Expected tests to pass. Check the details.');
       }
     }
 
