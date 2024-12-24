@@ -45,6 +45,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
   const [editorReady, setEditorReady] = useState<boolean>(false);
   const [submitResult, setSubmitResult] = useState<SubmitResult | null>();
   const [content, setContent] = useState<string>('');
+  const [nextButtonText, setNextButtonText] = useState<string>('Next Lesson');
 
   const { toast } = useToast();
 
@@ -75,6 +76,23 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
       window.history.pushState({}, '', `?chapter=${step.chapter}&part=${step.part}`);
     }
   }, [step, props.user, editorReady, chapter]);
+
+  useEffect(() => {
+    const isLastStep = step.part === props.steps.filter((s) => s.chapter === step.chapter).length;
+    if (!isLastStep) {
+      setNextButtonText('Next Lesson');
+      return;
+    }
+
+    const isLastChapter = chapter.value === props.chapters.length;
+    if (isLastChapter) {
+      setNextButtonText('Finish');
+      return;
+    }
+
+    const nextChapterTitle = props.chapters.find((c) => c.value === chapter.value + 1)?.label;
+    setNextButtonText(nextChapterTitle ?? 'Next Chapter');
+  }, [step]);
 
   useEffect(() => {
     setupEditor();
@@ -208,7 +226,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
         </Button>
         {submitResult && <StatusDisplay testResult={submitResult!.testResult ?? null} />}
         <Button onClick={goToNextStep} disabled={!canGoNext} variant={canGoNext ? 'default' : 'outline'}>
-          Next
+          {nextButtonText}
         </Button>
       </div>
       <iframe src={props.codeServerUrl} width="100%" height="100%" sandbox="allow-same-origin allow-scripts"></iframe>
