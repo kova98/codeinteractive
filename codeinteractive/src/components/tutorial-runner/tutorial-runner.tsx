@@ -17,6 +17,7 @@ import { MarkdownRenderer } from '@/components/markdown-renderer';
 import { useSearchParams } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import Fireworks from 'react-canvas-confetti/dist/presets/fireworks';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 interface TutorialRunnerProps {
   tutorial: string;
@@ -225,9 +226,27 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
           {!isLoading ? 'Submit' : <LoadingSpinner />}
         </Button>
         {submitResult && <StatusDisplay testResult={submitResult!.testResult ?? null} />}
-        <Button onClick={goToNextStep} disabled={!canGoNext} variant={canGoNext ? 'default' : 'outline'}>
-          {nextButtonText}
-        </Button>
+        {canGoNext && (
+          <Button onClick={goToNextStep} variant="default">
+            {nextButtonText}
+          </Button>
+        )}
+        {!canGoNext && (
+          <TooltipProvider>
+            <Tooltip delayDuration={200}>
+              <TooltipTrigger asChild>
+                <span tabIndex={0}>
+                  <Button disabled variant="outline">
+                    {nextButtonText}
+                  </Button>
+                </span>
+              </TooltipTrigger>
+              <TooltipContent side={'left'}>
+                <p>Submit to continue to the next lesson</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+        )}
       </div>
       <iframe src={props.codeServerUrl} width="100%" height="100%" sandbox="allow-same-origin allow-scripts"></iframe>
     </div>
