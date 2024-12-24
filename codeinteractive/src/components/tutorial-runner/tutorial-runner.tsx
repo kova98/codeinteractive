@@ -170,7 +170,6 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
     const result: SubmitResult = {
       success: true,
       errors: [],
-      testResult: parseDotNetTestOutput(output),
     };
 
     for (const check of step.checks.filter((c) => c.type === CheckType.OutputContains)) {
@@ -179,11 +178,14 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
         const message = check.message ?? `Expected output to contain: ${check.value}`;
         result.errors.push(message);
         result.success = result.errors.length === 0;
+
+        // Return early. We don't want to show anything else if the basic check has failed
         return result;
       }
     }
 
-    for (const check of step.checks.filter((c) => c.type === CheckType.TestPasses)) {
+    if (step.checks.filter((c) => c.type === CheckType.TestPasses).length > 0) {
+      result.testResult = parseDotNetTestOutput(output);
       if (result.testResult?.status !== 'Passed') {
         result.errors.push('Expected tests to pass. Check the details.');
       }
