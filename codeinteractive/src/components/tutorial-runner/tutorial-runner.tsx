@@ -16,6 +16,7 @@ import { Chapter, CheckType, Step } from '@/lib/models';
 import { MarkdownRenderer } from '@/components/markdown-renderer';
 import { useSearchParams } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
+import Fireworks from 'react-canvas-confetti/dist/presets/fireworks';
 
 interface TutorialRunnerProps {
   tutorial: string;
@@ -231,6 +232,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
           <MarkdownRenderer markdown={content} />
         </div>
       </div>
+      {submitResult?.success && <Fireworks autorun={{ speed: 3, duration: 3 }} />}
       {editorReady && editor}
       {!editorReady && (
         <div className={'m-auto scale-150'}>
