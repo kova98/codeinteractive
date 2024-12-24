@@ -32,24 +32,23 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
   const partNum = parseInt(urlParams.get('part') ?? '1');
 
   const firstPart = (chapter: Chapter) => props.steps.find((x) => x.chapter === chapter.value && x.part === 1);
-
   const selectedChapter = props.chapters.find((c) => c.value == chapterNum) ?? props.chapters[0];
-  const selectedStep = props.steps.find((p) => p.part == partNum) ?? firstPart(selectedChapter) ?? props.steps[0];
+  const selectedStep =
+    props.steps.find((p) => p.chapter == selectedChapter.value && p.part == partNum) ??
+    firstPart(selectedChapter) ??
+    props.steps[0];
 
   const [chapter, setChapter] = useState<Chapter>(selectedChapter);
   const [step, setStep] = useState<Step>(selectedStep);
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [canRun, setCanRun] = useState<boolean>(false);
   const [canGoNext, setCanGoNext] = useState<boolean>(false);
   const [editorReady, setEditorReady] = useState<boolean>(false);
   const [submitResult, setSubmitResult] = useState<SubmitResult | null>();
   const [content, setContent] = useState<string>('');
-  const [steps, setSteps] = useState<Step[]>(props.steps);
 
   const { toast } = useToast();
 
   useEffect(() => {
-    setCanRun(step.canRun);
     setCanGoNext(false);
 
     if (!props.user) {
@@ -60,7 +59,6 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
       return;
     }
 
-    setSteps(props.steps.filter((p) => p.chapter === chapter.value));
     const req: ChangeStepRequest = {
       courseId: 'testing-in-dotnet',
       courseStep: `${chapter.value}.${step.part}`,
