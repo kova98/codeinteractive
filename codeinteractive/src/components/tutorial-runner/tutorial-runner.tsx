@@ -21,6 +21,7 @@ import { useSearchParams } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import Fireworks from 'react-canvas-confetti/dist/presets/fireworks';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
 
 interface TutorialRunnerProps {
   tutorial: string;
@@ -192,42 +193,9 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
     setContent(markdown);
   };
 
-  let editor = (
-    <div id="editor-container" className="col-span-1 flex flex-col h-auto overflow-hidden">
-      <div className="flex justify-between py-2">
-        <Button variant={canGoNext ? 'outline' : 'default'} onClick={submit} disabled={isLoading}>
-          {!isLoading ? 'Submit' : <LoadingSpinner />}
-        </Button>
-        {submitResponse?.failedTests && <TestResultDisplay errors={submitResponse.failedTests} />}
-        {canGoNext && (
-          <Button onClick={goToNextStep} variant="default">
-            {nextButtonText}
-          </Button>
-        )}
-        {!canGoNext && (
-          <TooltipProvider>
-            <Tooltip delayDuration={200}>
-              <TooltipTrigger asChild>
-                <span tabIndex={0}>
-                  <Button disabled variant="outline">
-                    {nextButtonText}
-                  </Button>
-                </span>
-              </TooltipTrigger>
-              <TooltipContent side={'left'}>
-                <p>Submit to continue to the next lesson</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-        )}
-      </div>
-      <iframe src={props.codeServerUrl} width="100%" height="100%" sandbox="allow-same-origin allow-scripts"></iframe>
-    </div>
-  );
-
   return (
-    <div className="grid grid-cols-2 h-[calc(100vh-3.5rem)] p-5 gap-4">
-      <div className="col-span-1 flex flex-col overflow-hidden">
+    <div className={`flex flex-col h-[calc(100vh-3.5rem)] pl-6 pt-3`}>
+      <div className={'flex flex-row justify-start'}>
         <ChapterPartSelector
           chapters={props.chapters}
           setChapter={setChapter}
@@ -236,17 +204,58 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
           setStep={setStep}
           selectedPart={step}
         />
-        <div className="flex-grow overflow-y-auto pr-5">
-          <MarkdownRenderer markdown={content} />
+        <div className="flex flex-row justify-between w-full h-full">
+          <Button variant={canGoNext ? 'outline' : 'default'} onClick={submit} disabled={isLoading}>
+            {!isLoading ? 'Submit' : <LoadingSpinner />}
+          </Button>
+          {submitResponse?.failedTests && <TestResultDisplay errors={submitResponse.failedTests} />}
+          {canGoNext && (
+            <Button onClick={goToNextStep} variant="default" className={'ml-20'}>
+              {nextButtonText}
+            </Button>
+          )}
+          {!canGoNext && (
+            <TooltipProvider>
+              <Tooltip delayDuration={200}>
+                <TooltipTrigger asChild>
+                  <span tabIndex={0}>
+                    <Button disabled variant="outline">
+                      {nextButtonText}
+                    </Button>
+                  </span>
+                </TooltipTrigger>
+                <TooltipContent side={'left'}>
+                  <p>Submit to continue to the next lesson</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          )}
         </div>
       </div>
-      {submitResponse?.success && <Fireworks autorun={{ speed: 3, duration: 3 }} />}
-      {editorReady && editor}
-      {!editorReady && (
-        <div className={'m-auto scale-150'}>
-          <LoadingSpinner className={'m-auto '} />
-        </div>
-      )}
+      <ResizablePanelGroup direction="horizontal">
+        <ResizablePanel className="col-span-1 flex flex-col overflow-hidden">
+          <div className="flex-grow overflow-y-auto pr-5 pb-16">
+            <MarkdownRenderer markdown={content} />
+          </div>
+        </ResizablePanel>
+        <ResizableHandle withHandle />
+        {submitResponse?.success && <Fireworks autorun={{ speed: 3, duration: 3 }} />}
+        <ResizablePanel>
+          {editorReady && (
+            <iframe
+              src={props.codeServerUrl}
+              width="100%"
+              height="100%"
+              sandbox="allow-same-origin allow-scripts"
+            ></iframe>
+          )}
+          {!editorReady && (
+            <div className={'m-auto scale-150'}>
+              <LoadingSpinner className={'m-auto '} />
+            </div>
+          )}
+        </ResizablePanel>
+      </ResizablePanelGroup>
     </div>
   );
 };

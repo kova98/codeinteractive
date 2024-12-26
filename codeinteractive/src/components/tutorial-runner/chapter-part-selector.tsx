@@ -32,7 +32,7 @@ export function ChapterPartSelector({
   const [steps, setSteps] = React.useState<Step[]>(allSteps.filter((p) => p.chapter === selectedChapter.value));
 
   return (
-    <div className="flex flex-wrap gap-3 mb-5">
+    <div className="flex flex-wrap gap-3 mb-5 w-full">
       {/* Chapter Selector */}
 
       <Popover open={chapOpen} onOpenChange={chapSetOpen}>
