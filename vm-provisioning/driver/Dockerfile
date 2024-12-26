@@ -2,7 +2,7 @@
 FROM golang:1.23-alpine AS build
 WORKDIR /app
 COPY . .   
-RUN go mod download
+#RUN go mod download     -- No dependencies yet
 RUN go build -o codeint
 
 # Stage 2: Set up environment and code-server

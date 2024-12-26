@@ -4,14 +4,17 @@ import { ChapterPartSelector } from '@/components/tutorial-runner/chapter-part-s
 import * as React from 'react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { changeStep, ChangeStepRequest, run, RunCommandRequest } from '@/lib/api-provider';
-import { LoadingSpinner } from '@/components/loading-spinner';
 import {
-  parseDotNetTestOutput,
-  StatusDisplay,
-  SubmitResult,
-  TestResult,
-} from '@/components/tutorial-runner/status-display';
+  changeStep,
+  ChangeStepRequest,
+  run,
+  RunCommandRequest,
+  submitTest,
+  SubmitTestRequest,
+  SubmitTestResponse,
+} from '@/lib/api-provider';
+import { LoadingSpinner } from '@/components/loading-spinner';
+import { TestResultDisplay } from '@/components/tutorial-runner/test-result-display';
 import { Chapter, CheckType, Step } from '@/lib/models';
 import { MarkdownRenderer } from '@/components/markdown-renderer';
 import { useSearchParams } from 'next/navigation';
@@ -44,7 +47,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [canGoNext, setCanGoNext] = useState<boolean>(false);
   const [editorReady, setEditorReady] = useState<boolean>(false);
-  const [submitResult, setSubmitResult] = useState<SubmitResult | null>();
+  const [submitResponse, setSubmitResponse] = useState<SubmitTestResponse | null>();
   const [content, setContent] = useState<string>('');
   const [nextButtonText, setNextButtonText] = useState<string>('Next Lesson');
 
@@ -68,7 +71,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
       openFile: step.openFile ?? lastOpenFile(props.steps.indexOf(step)),
     };
 
-    setSubmitResult(null);
+    setSubmitResponse(null);
     changeStep(req);
     renderStep();
 
@@ -116,32 +119,25 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
 
   const submit = async () => {
     // For steps with no checks and nothing to submit, simply allow the user to proceed
-    if (step.checks?.length == 0 && step.submitCmd?.length == 0) {
+    if (step.checks?.length == 0 && step.testProject?.length == 0) {
       setCanGoNext(true);
-      setSubmitResult({ success: true, errors: [] });
+      setSubmitResponse({ success: true });
       celebrate();
       return;
     }
 
     setIsLoading(true);
-    setSubmitResult(null);
+    setSubmitResponse(null);
 
-    const request: RunCommandRequest = {
+    const request: SubmitTestRequest = {
+      part: step.part,
+      chapter: step.chapter,
       courseId: 'testing-in-dotnet',
-      user: props.user!,
-      command: step.submitCmd ?? [],
     };
-    const output = await run(request);
 
     try {
-      const response = await run(request);
-      if (typeof response === 'object' && response.error) {
-        console.log(response.error);
-        return;
-      }
-
-      const result = validateStep(output);
-      setSubmitResult(result);
+      const result = await submitTest(request);
+      setSubmitResponse(result);
       setIsLoading(false);
       setCanGoNext(result.success);
 
@@ -151,11 +147,16 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
         toast({
           variant: 'destructive',
           title: 'Try again!',
-          description: result.errors.join('\n'),
+          description: [...new Set(result.errors ?? [])].join('\n'),
         });
       }
     } catch (err) {
       console.error('Unexpected error:', err);
+      setIsLoading(false);
+      toast({
+        variant: 'destructive',
+        title: 'An error occurred. Please refresh and try again. ',
+      });
     }
   };
 
@@ -164,36 +165,6 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
       variant: 'success',
       title: 'Well done!',
     });
-  };
-
-  const validateStep = (output) => {
-    const result: SubmitResult = {
-      success: true,
-      errors: [],
-    };
-
-    for (const check of step.checks.filter((c) => c.type === CheckType.OutputContains)) {
-      const passed = output.includes(check.value!);
-      if (!passed) {
-        const message = check.message ?? `Expected output to contain: ${check.value}`;
-        result.errors.push(message);
-        result.success = result.errors.length === 0;
-
-        // Return early. We don't want to show anything else if the basic check has failed
-        return result;
-      }
-    }
-
-    if (step.checks.filter((c) => c.type === CheckType.TestPasses).length > 0) {
-      result.testResult = parseDotNetTestOutput(output);
-      if (result.testResult?.status !== 'Passed') {
-        result.errors.push('Expected tests to pass. Check the details.');
-      }
-    }
-
-    result.success = result.errors.length === 0;
-
-    return result;
   };
 
   const goToNextStep = () => {
@@ -212,7 +183,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
     }
 
     setStep(nextStep);
-    setSubmitResult(null);
+    setSubmitResponse(null);
   };
 
   const renderStep = async () => {
@@ -227,7 +198,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
         <Button variant={canGoNext ? 'outline' : 'default'} onClick={submit} disabled={isLoading}>
           {!isLoading ? 'Submit' : <LoadingSpinner />}
         </Button>
-        {submitResult && <StatusDisplay testResult={submitResult!.testResult ?? null} />}
+        {submitResponse?.failedTests && <TestResultDisplay errors={submitResponse.failedTests} />}
         {canGoNext && (
           <Button onClick={goToNextStep} variant="default">
             {nextButtonText}
@@ -269,7 +240,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
           <MarkdownRenderer markdown={content} />
         </div>
       </div>
-      {submitResult?.success && <Fireworks autorun={{ speed: 3, duration: 3 }} />}
+      {submitResponse?.success && <Fireworks autorun={{ speed: 3, duration: 3 }} />}
       {editorReady && editor}
       {!editorReady && (
         <div className={'m-auto scale-150'}>

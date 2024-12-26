@@ -3,15 +3,19 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/kova98/codeinteractive/driver/handlers"
+	"github.com/kova98/codeinteractive/driver/util"
 	"log"
 	"net/http"
 	"os"
 	"os/exec"
-	"strings"
 )
 
 func main() {
 	mux := http.NewServeMux()
+	mux.Handle("/submit/test", http.HandlerFunc(handlers.SubmitTestHandler))
+
+	// TODO: Remove CORS. This should be called from the backend, not exposed to the browser
 	mux.Handle("/run-cmd", CORS(http.HandlerFunc(runCmdHandler)))
 	mux.Handle("/change-step", CORS(http.HandlerFunc(changeStepHandler)))
 	mux.Handle("/init-course", CORS(http.HandlerFunc(initUserHandler)))
@@ -38,10 +42,10 @@ func runCmdHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	dirPath := getCoursePath(req.User, req.CourseID)
+	dirPath := util.GetCoursePath(req.User, req.CourseID)
 
 	// If the command fails, we still want to return the output, so the error is irrelevant
-	output, _ := executeCmd(req.Command, dirPath)
+	output, _ := util.ExecuteCmd(req.Command, dirPath)
 
 	// Return the output of the command in the response
 	w.WriteHeader(http.StatusOK)
@@ -55,13 +59,14 @@ func changeStepHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	dirPath := getCoursePath(req.User, req.CourseID)
+	dirPath := util.GetCoursePath(req.User, req.CourseID)
 	file := dirPath + "/" + req.OpenFile
-	output, err := executeCmds([][]string{
+	output, err := util.ExecuteCmds([][]string{
 		{"git", "checkout", "-f", req.CourseStep},
 		{"git", "reset", "--hard", "origin/" + req.CourseStep},
 		{"code-server", file},
-		{"dotnet", "restore"},
+		// TODO: revisit this
+		//{"dotnet", "restore"},
 	}, dirPath)
 	if err != nil {
 		http.Error(w, "Failed to execute command: "+err.Error()+"\n"+output, http.StatusInternalServerError)
@@ -73,29 +78,8 @@ func changeStepHandler(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte(output))
 }
 
-// Workaround for issue: https://github.com/coder/code-server/issues/6977
-//
-// Gets the path of the latest vscode socket
-func getIpcHook() string {
-	vscodeIPCHook, err := exec.Command("bash", "-c", "ls -1t /tmp/vscode-ipc*.sock | head -1").Output()
-	if err != nil {
-		fmt.Println("Error fetching VSCODE_IPC_HOOK_CLI:", err)
-		return ""
-	}
-
-	return strings.TrimSpace(string(vscodeIPCHook))
-}
-
-func getCoursePath(username string, courseID string) string {
-	return fmt.Sprint("/tmp/", username, "/", courseID)
-}
-
-func getUserPath(username string) string {
-	return fmt.Sprint("/tmp/", username)
-}
-
 func initializeCourseDir(user, course string) {
-	dirPath := getCoursePath(user, course)
+	dirPath := util.GetCoursePath(user, course)
 
 	// Remove all files, including hidden ones, from dirPath
 	cmd := exec.Command("bash", "-c", "rm -rf "+dirPath+"/* "+dirPath+"/.[!.]* "+dirPath+"/..?*")
@@ -122,7 +106,7 @@ func initializeCourseDir(user, course string) {
 	}
 
 	// fetch
-	out, err := executeCmd([]string{"git", "fetch", "--all"}, dirPath)
+	out, err := util.ExecuteCmd([]string{"git", "fetch", "--all"}, dirPath)
 	if err != nil {
 		log.Printf("Failed to fetch: %s\n%s", err, out)
 	}
@@ -139,32 +123,4 @@ func initializeCourseDir(user, course string) {
 			log.Printf("Failed to run dotnet restore: %v\n", err)
 		}
 	}()
-}
-
-func executeCmds(cmds [][]string, path string) (string, error) {
-	var allOutput string
-	for _, cmd := range cmds {
-		output, err := executeCmd(cmd, path)
-		if err != nil {
-			return allOutput, err
-		}
-		allOutput += output + "\n"
-	}
-
-	return allOutput, nil
-}
-
-func executeCmd(cmd []string, path string) (string, error) {
-	execCmd := exec.Command(cmd[0], cmd[1:]...)
-	execCmd.Dir = path
-	execCmd.Env = append(os.Environ(), "VSCODE_IPC_HOOK_CLI="+getIpcHook())
-
-	// Capture both stdout and stderr
-	output, err := execCmd.CombinedOutput()
-	if err != nil {
-		log.Printf("Failed to execute command: %v\nError: %s\nOutput: %s", cmd, err.Error(), string(output))
-		return string(output), err
-	}
-
-	return string(output), nil
 }

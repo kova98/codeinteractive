@@ -1,3 +1,5 @@
+import { Check } from '@/lib/models';
+
 export const getApiUrl = (username: string) => {
   const url = process.env.NEXT_PUBLIC_API_URL;
   return process.env.NODE_ENV === 'production' ? `https://${username}.${url}` : `http://${username}.${url}`;
@@ -94,4 +96,35 @@ export const initCourse = async (req: InitCourseRequest): Promise<void> => {
     },
     body: JSON.stringify(req),
   });
+};
+
+export interface FailedTest {
+  name: string;
+  message: string;
+  stackTrace: string;
+}
+
+export interface SubmitTestResponse {
+  success: boolean;
+  errors?: string[];
+  failedChecks?: Check[];
+  failedTests?: FailedTest[];
+}
+
+export interface SubmitTestRequest {
+  part: number;
+  chapter: number;
+  courseId: string;
+}
+
+export const submitTest = async (req: SubmitTestRequest): Promise<SubmitTestResponse> => {
+  const response = await fetch(`/api/submit/test`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(req),
+  });
+
+  return await response.json();
 };
