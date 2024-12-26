@@ -26,6 +26,8 @@ Its docker socket (/var/run/docker.sock) is mounted to the host's docker socket,
 
 See ../orchestrator/docker-compose.yml to see how these are set up and what else is required. 
 
+The orchestrator has a hardcoded memory and swap value for containers. The swap needs to be configured on the host machine. 
+
 ## User containers
 
 User Containers are created using the `kova98k/codeinteractive:driver` image. 
