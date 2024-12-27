@@ -1465,3 +1465,18 @@ Anyways, did some more brainstorming but I'm too tired to think of anything, so 
 
 **logged:** 11h @ 01:40  
 **feeling:** tired, excited to continue tomorrow
+
+## 2024/27/12
+
+### Notes
+
+Unfortunately, didn't have much time to work today. Just started at 20:30, thinking about some recording solutions.
+
+As I was trying to record the demo, I realized the regex for chapter 3 wasn't working. Getting really tired of fixing the same things over and over again.
+
+I looked around for other recording solutions, as Canvid doesn't seem to be working. No luck. I'm too tired and have some other things to do, so I'm calling it a day.
+
+### Info
+
+**logged:** 1h @ 22:20
+**feeling:** defeated
