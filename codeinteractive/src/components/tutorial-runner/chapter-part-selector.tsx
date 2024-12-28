@@ -1,18 +1,28 @@
 'use client';
 
 import * as React from 'react';
-import { Check, ChevronsUpDown } from 'lucide-react';
+import { ChevronDown, Slash } from 'lucide-react';
 
-import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Chapter, Step } from '@/lib/models';
 
 export interface ChapterSelectorProps {
   chapters: Chapter[];
   selectedChapter: Chapter;
-  setChapter: (step: Chapter) => void;
+  setChapter: (chapter: Chapter) => void;
   allSteps: Step[];
   selectedPart: Step;
   setStep: (step: Step) => void;
@@ -26,85 +36,64 @@ export function ChapterPartSelector({
   allSteps,
   selectedPart,
 }: ChapterSelectorProps) {
-  const [chapOpen, chapSetOpen] = React.useState(false);
-  const [partOpen, partSetOpen] = React.useState(false);
-
   const [steps, setSteps] = React.useState<Step[]>(allSteps.filter((p) => p.chapter === selectedChapter.value));
 
+  React.useEffect(() => {
+    setSteps(allSteps.filter((p) => p.chapter === selectedChapter.value));
+  }, [selectedChapter, allSteps]);
+
   return (
-    <div className="flex flex-wrap gap-3 mb-5 w-full">
-      {/* Chapter Selector */}
+    <Breadcrumb className={'pb-5'}>
+      <BreadcrumbList>
+        {/* Chapter Selector */}
+        <BreadcrumbItem>
+          <DropdownMenu>
+            <DropdownMenuTrigger className="flex items-center gap-1">
+              {selectedChapter.label}
+              <ChevronDown />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              {chapters.map((chapter) => (
+                <DropdownMenuItem
+                  key={chapter.value}
+                  onClick={() => {
+                    setChapter(chapter);
+                    setStep(allSteps.find((p) => p.chapter === chapter.value && p.part === 1) ?? allSteps[0]);
+                  }}
+                >
+                  {chapter.value}. {chapter.label}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </BreadcrumbItem>
 
-      <Popover open={chapOpen} onOpenChange={chapSetOpen}>
-        <PopoverTrigger asChild>
-          <Button variant="outline" role="combobox" aria-expanded={chapOpen} className=" justify-between">
-            {selectedChapter.label}
-            <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-          </Button>
-        </PopoverTrigger>
-        <PopoverContent className="p-0">
-          <Command>
-            <CommandList>
-              <CommandEmpty>No framework found.</CommandEmpty>
-              <CommandGroup>
-                {chapters.map((chapter) => (
-                  <CommandItem
-                    key={chapter.value}
-                    value={chapter.value.toString()}
-                    onSelect={(currentValue) => {
-                      chapSetOpen(false);
-                      setChapter(chapter);
-                      setStep(allSteps.find((p) => p.chapter === chapter.value && p.part === 1) ?? allSteps[0]);
-                      setSteps(allSteps.filter((p) => p.chapter === chapter.value));
-                    }}
-                  >
-                    <Check
-                      className={cn(
-                        'mr-2 h-4 w-4',
-                        chapter.value === selectedChapter.value ? 'opacity-100' : 'opacity-0'
-                      )}
-                    />
-                    {chapter.label}
-                  </CommandItem>
-                ))}
-              </CommandGroup>
-            </CommandList>
-          </Command>
-        </PopoverContent>
-      </Popover>
+        <BreadcrumbSeparator>
+          <Slash />
+        </BreadcrumbSeparator>
 
-      {/* Part Selector */}
-
-      <Popover open={partOpen} onOpenChange={partSetOpen}>
-        <PopoverTrigger asChild>
-          <Button variant="outline" role="combobox" aria-expanded={chapOpen} className=" justify-between">
-            {selectedPart ? allSteps.find((p) => p.id === selectedPart.id)?.label : ''}
-            <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-          </Button>
-        </PopoverTrigger>
-        <PopoverContent className=" p-0">
-          <Command>
-            <CommandList>
-              <CommandGroup>
-                {steps.map((step) => (
-                  <CommandItem
-                    key={step.id}
-                    value={step.id.toString()}
-                    onSelect={(currentValue) => {
-                      partSetOpen(false);
-                      setStep(step);
-                    }}
-                  >
-                    {/* TODO: enable check based on step completed */}
-                    {/*<Check className={cn('mr-2 h-4 w-4', part.value === part.value ? 'opacity-100' : 'opacity-0')} />*/}
-                    {step.label}
-                  </CommandItem>
-                ))}
-              </CommandGroup>
-            </CommandList>
-          </Command>
-        </PopoverContent>
-      </Popover>
-    </div>
+        {/* Step Selector */}
+        <BreadcrumbItem>
+          <DropdownMenu>
+            <DropdownMenuTrigger className="flex items-center gap-1">
+              {selectedPart ? steps.find((p) => p.id === selectedPart.id)?.label : ''}
+              <ChevronDown />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              {steps.map((step) => (
+                <DropdownMenuItem
+                  key={step.id}
+                  onClick={() => {
+                    setStep(step);
+                  }}
+                >
+                  {step.chapter}.{step.part}. {step.label}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
   );
 }

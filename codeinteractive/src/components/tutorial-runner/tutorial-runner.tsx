@@ -194,53 +194,52 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
   };
 
   return (
-    <div className={`flex flex-col h-[calc(100vh-3.5rem)] px-6 pt-3`}>
-      <div className={'flex flex-row justify-start'}>
-        <ChapterPartSelector
-          chapters={props.chapters}
-          setChapter={setChapter}
-          selectedChapter={chapter}
-          allSteps={props.steps}
-          setStep={setStep}
-          selectedPart={step}
-        />
-        <div className="flex flex-row justify-between w-full h-full">
-          <Button variant={canGoNext ? 'outline' : 'default'} onClick={submit} disabled={isLoading}>
-            {!isLoading ? 'Submit' : <LoadingSpinner />}
-          </Button>
-          {submitResponse?.failedTests && <TestResultDisplay errors={submitResponse.failedTests} />}
-          {canGoNext && (
-            <Button onClick={goToNextStep} variant="default" className={'ml-auto'}>
-              {nextButtonText}
-            </Button>
-          )}
-          {!canGoNext && (
-            <TooltipProvider>
-              <Tooltip delayDuration={200}>
-                <TooltipTrigger asChild>
-                  <span tabIndex={0}>
-                    <Button disabled variant="outline">
-                      {nextButtonText}
-                    </Button>
-                  </span>
-                </TooltipTrigger>
-                <TooltipContent side={'left'}>
-                  <p>Submit to continue to the next lesson</p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
-          )}
-        </div>
-      </div>
+    <div className={`h-[calc(100vh-3.5rem)] px-6`}>
       <ResizablePanelGroup direction="horizontal" className={'pt-4'}>
-        <ResizablePanel className="col-span-1 flex flex-col overflow-hidden">
-          <div className="flex-grow overflow-y-auto pr-5 pb-16">
+        <ResizablePanel className="col-span-1 flex flex-col">
+          <ChapterPartSelector
+            chapters={props.chapters}
+            setChapter={setChapter}
+            selectedChapter={chapter}
+            allSteps={props.steps}
+            setStep={setStep}
+            selectedPart={step}
+          />
+          <div className="flex-grow overflow-y-auto pr-5 pb-16 no-scrollbar">
             <MarkdownRenderer markdown={content} />
           </div>
         </ResizablePanel>
-        <ResizableHandle withHandle />
+        <ResizableHandle className={'border-0'} withHandle />
         {submitResponse?.success && <Fireworks autorun={{ speed: 3, duration: 3 }} />}
-        <ResizablePanel>
+        <ResizablePanel className={'flex flex-col'}>
+          <div className="flex flex-row justify-between w-full pb-3">
+            <Button variant={canGoNext ? 'outline' : 'default'} onClick={submit} disabled={isLoading}>
+              {!isLoading ? 'Submit' : <LoadingSpinner />}
+            </Button>
+            {submitResponse?.failedTests && <TestResultDisplay errors={submitResponse.failedTests} />}
+            {canGoNext && (
+              <Button onClick={goToNextStep} variant="default" className={'ml-auto'}>
+                {nextButtonText}
+              </Button>
+            )}
+            {!canGoNext && (
+              <TooltipProvider>
+                <Tooltip delayDuration={200}>
+                  <TooltipTrigger asChild>
+                    <span tabIndex={0}>
+                      <Button disabled variant="outline">
+                        {nextButtonText}
+                      </Button>
+                    </span>
+                  </TooltipTrigger>
+                  <TooltipContent side={'left'}>
+                    <p>Submit to continue to the next lesson</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            )}
+          </div>
+
           {editorReady && (
             <iframe
               src={props.codeServerUrl}
