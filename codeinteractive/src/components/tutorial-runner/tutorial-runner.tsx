@@ -194,7 +194,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
   };
 
   return (
-    <div className={`flex flex-col h-[calc(100vh-3.5rem)] pl-6 pt-3`}>
+    <div className={`flex flex-col h-[calc(100vh-3.5rem)] px-6 pt-3`}>
       <div className={'flex flex-row justify-start'}>
         <ChapterPartSelector
           chapters={props.chapters}
@@ -210,7 +210,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
           </Button>
           {submitResponse?.failedTests && <TestResultDisplay errors={submitResponse.failedTests} />}
           {canGoNext && (
-            <Button onClick={goToNextStep} variant="default" className={'ml-20'}>
+            <Button onClick={goToNextStep} variant="default" className={'ml-auto'}>
               {nextButtonText}
             </Button>
           )}
@@ -232,7 +232,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
           )}
         </div>
       </div>
-      <ResizablePanelGroup direction="horizontal">
+      <ResizablePanelGroup direction="horizontal" className={'pt-4'}>
         <ResizablePanel className="col-span-1 flex flex-col overflow-hidden">
           <div className="flex-grow overflow-y-auto pr-5 pb-16">
             <MarkdownRenderer markdown={content} />
@@ -250,8 +250,8 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
             ></iframe>
           )}
           {!editorReady && (
-            <div className={'m-auto scale-150'}>
-              <LoadingSpinner className={'m-auto '} />
+            <div className={'h-full w-full flex items-center justify-center scale-150'}>
+              <LoadingSpinner />
             </div>
           )}
         </ResizablePanel>
