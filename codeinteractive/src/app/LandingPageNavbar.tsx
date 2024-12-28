@@ -22,6 +22,10 @@ const routeList: RouteProps[] = [
   },
   {
     href: '/coming-soon',
+    label: 'Courses',
+  },
+  {
+    href: '/coming-soon',
     label: 'Pricing',
   },
 ];

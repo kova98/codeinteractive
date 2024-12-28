@@ -1,8 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import Link from 'next/link';
 import Image from 'next/image';
 import { tutorials } from '@/app/tutorials/_data';
-import { Button } from '@/components/ui/button';
 import { TypographyH1 } from '@/components/typography-components';
 import StartButton from '@/app/tutorials/start-button';
 
