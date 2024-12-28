@@ -1478,5 +1478,33 @@ I looked around for other recording solutions, as Canvid doesn't seem to be work
 
 ### Info
 
-**logged:** 1h @ 22:20
+**logged:** 1h @ 22:20  
 **feeling:** defeated
+
+## 2024/28/12
+
+### Notes
+
+While laying in bed yesterday and looking around, I came across Cursorful. Looks amazing. I'll give it a try.
+
+Cursorful looks amazing! This is exactly what I need. I'm so excited. It doesn't yet support cropping, but I can easily do that with other tools.
+
+Before launching, I should
+
+- move PostHog to a separate account so I can track metrics better
+- add a feedback button like on https://v0.dev/chat/0tBpdLctFGf so i can collect feedback easier
+
+As I was trying to record the demo, I realized the editor looks like shit. I'm going to try and improve it.
+
+Made a lot of changes and things are looking much better! Time to work on the landing page demos.
+
+I created a small demo for the landing page. It looks amazing. I'm so happy. Now I need to compress it to a reasonable size (its 34 MB at the moment).
+
+I've brought it down to 2.3 MB but it still seems too much. I'll leave it for now and focus on the rest of the page.
+
+Did a lot of work today, and I'm really happy with how the landing page is coming along.
+
+### Info
+
+**logged:** 9h @ 20:00  
+**feeling:** very happy
