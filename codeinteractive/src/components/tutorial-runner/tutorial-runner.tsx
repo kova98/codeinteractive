@@ -95,8 +95,9 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
       return;
     }
 
-    const nextChapterTitle = props.chapters.find((c) => c.value === chapter.value + 1)?.label;
-    setNextButtonText(nextChapterTitle ?? 'Next Chapter');
+    const nextChapter = props.chapters.find((c) => c.value === chapter.value + 1);
+    const nextChapterTitle = `Chapter ${nextChapter?.value}: ${nextChapter?.label}`;
+    setNextButtonText(nextChapter ? nextChapterTitle : 'Next Chapter');
   }, [step]);
 
   useEffect(() => {
