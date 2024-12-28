@@ -113,14 +113,10 @@ func initializeCourseDir(user, course string) {
 
 	// download dependencies right away to make running tests faster
 	go func() {
-		log.Println("Downloading dependencies...")
-		rCmd := exec.Command("dotnet", "restore", "preload.csproj")
-		rCmd.Dir = dirPath
-		rCmd.Stdout = os.Stdout
-		rCmd.Stderr = os.Stderr
-
-		if err := rCmd.Run(); err != nil {
-			log.Printf("Failed to run dotnet restore: %v\n", err)
+		log.Println("Restoring...")
+		out, err := util.ExecuteCmd([]string{"dotnet", "restore"}, dirPath)
+		if err != nil {
+		    log.Printf("Failed to restore: %s\n%s", err, out)
 		}
 	}()
 }
