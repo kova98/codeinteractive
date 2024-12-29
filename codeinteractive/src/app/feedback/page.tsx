@@ -16,7 +16,7 @@ export default function FeedbackForm() {
           {/* Card Header */}
           <CardHeader>
             <CardTitle>Feedback</CardTitle>
-            <CardDescription>Thank you for providing your valuable feedback</CardDescription>
+            <CardDescription>What could we do better? </CardDescription>
           </CardHeader>
 
           {/* Card Content */}
@@ -63,7 +63,7 @@ export default function FeedbackForm() {
                 <span className="w-full border-t" />
               </div>
               <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-background px-2 text-muted-foreground">Or contact me via</span>
+                <span className="bg-background px-2 text-muted-foreground">Or contact us via</span>
               </div>
             </div>
             <Button variant="outline" className="w-full" type="button">

@@ -6,6 +6,7 @@ import { useTheme } from 'next-themes';
 import { OptionsMenu } from '@/components/options-menu';
 import { ModeToggle } from '@/components/mode-toggle';
 import * as React from 'react';
+import { FeedbackButton } from '@/components/feedback-button';
 
 export const EditorNavbar = () => {
   const theme = useTheme();
@@ -25,6 +26,7 @@ export const EditorNavbar = () => {
           </NavigationMenuItem>
 
           <div className={'absolute right-5 flex gap-2 items-center justify-center'}>
+            <FeedbackButton />
             <OptionsMenu className="p-10" />
             <ModeToggle />
           </div>
