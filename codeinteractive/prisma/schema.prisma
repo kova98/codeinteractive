@@ -12,3 +12,11 @@ model Subscription {
   email     String   @db.VarChar(255)
   createdAt DateTime @default(now())
 }
+
+model Feedback {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  comment   String
+  createdAt DateTime @default(now())
+}

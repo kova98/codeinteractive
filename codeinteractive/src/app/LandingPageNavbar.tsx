@@ -9,6 +9,7 @@ import { Menu } from 'lucide-react';
 import { AuthButton } from '@/app/header-auth';
 import { ModeToggle } from '@/components/mode-toggle';
 import { useTheme } from 'next-themes';
+import { Badge } from '@/components/ui/badge';
 
 interface RouteProps {
   href: string;
@@ -17,16 +18,12 @@ interface RouteProps {
 
 const routeList: RouteProps[] = [
   {
-    href: '/coming-soon',
+    href: '#features',
     label: 'Features',
   },
   {
-    href: '/coming-soon',
+    href: '/tutorials',
     label: 'Courses',
-  },
-  {
-    href: '/coming-soon',
-    label: 'Pricing',
   },
 ];
 
@@ -82,6 +79,8 @@ export const LandingPageNavbar = () => {
               ) : (
                 <img src="/logo-light.svg" alt="logo" className="h-full object-contain w-3/4" />
               )}
+              {/*<Badge variant={'destructive'}>beta</Badge>*/}
+              <Badge className="absolute right-5 top-0 bg-yellow-500 font-semibold text-black">beta</Badge>
             </a>
           </NavigationMenuItem>
 

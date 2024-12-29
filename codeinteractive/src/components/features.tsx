@@ -219,7 +219,7 @@ export default function FeaturesPage() {
       </div>
 
       {/* Real Life Projects Section */}
-      <div className="grid gap-10 md:gap-x-36 grid-cols-1 md:grid-cols-2 py-8">
+      <div className="grid gap-10 md:gap-x-36 grid-cols-1 lg:grid-cols-2 py-8">
         <div className="flex flex-col gap-6 justify-start">
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight lg:text-5xl">Build real projects</h2>
           <h3 className="text-lg md:text-xl text-muted-foreground">
