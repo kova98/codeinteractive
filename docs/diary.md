@@ -1508,3 +1508,29 @@ Did a lot of work today, and I'm really happy with how the landing page is comin
 
 **logged:** 9h @ 20:00  
 **feeling:** very happy
+
+## 2024/29/12
+
+### Notes
+
+Woke up really tired, but I'll still try to finish the landing page today.
+
+Finally finished the landing page, the copy and the videos after 8 hours of not the most focused work.
+
+Pre-launch checklist:
+
+- migrate to hetzner
+- move PostHog to a separate account so I can track metrics better
+- add a feedback button like on https://v0.dev so i can collect feedback easier
+  - added both button to both editor navbar and footer of the landing page
+- add a beta tag and pricing?
+  - added beta tag
+
+Managed to get a lot of work done today but I still need to migrate to Hetzner before publishing.
+
+I hope I will finish that tommorrow in time for the New Year.
+
+### Info
+
+**logged:** 10h @ 22:00  
+**feeling:** exhausted
