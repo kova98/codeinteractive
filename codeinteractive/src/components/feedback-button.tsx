@@ -14,7 +14,7 @@ import { Flag, Linkedin, Mail } from 'lucide-react';
 import * as React from 'react';
 import { createClient } from '@/utils/supabase/client';
 
-export function FeedbackButton() {
+export function FeedbackButton({ children }: { children?: React.ReactNode }) {
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [feedbackMessage, setFeedbackMessage] = React.useState('');
   const [comment, setComment] = React.useState('');
@@ -61,9 +61,11 @@ export function FeedbackButton() {
   return (
     <Dialog onOpenChange={openChange}>
       <DialogTrigger asChild>
-        <Button variant="ghost" size="sm">
-          <Flag />
-        </Button>
+        {children || (
+          <Button variant="ghost" size="sm">
+            <Flag />
+          </Button>
+        )}
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         {success && (
