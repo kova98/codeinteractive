@@ -1576,3 +1576,18 @@ I have some errands to run and some obligations later, so I'll leave it be for n
 
 **logged:** 5h @ 15:30
 **feeling:** relieved
+
+## 2024/31/12
+
+### Notes
+
+It's time to focus on marketing and getting this thing to people. I won't work too much, but I'll start by adding links from my blog.
+
+I've added links to my articles. Not sure if this will help much, but we'll see.
+
+With that I'll call it a day.
+
+### Info
+
+**logged:** 1h @ 12:00
+**feeling:** worried about how I'm going to market this
