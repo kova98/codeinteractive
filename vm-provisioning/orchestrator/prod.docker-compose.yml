@@ -1,0 +1,19 @@
+﻿version: "3.8"
+services:
+  orchestrator:
+    image: kova98k/codeinteractive:orchestrator
+    container_name: orchestrator
+    ports:
+      - "5000:5000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: always
+    environment:
+      DOMAIN: be.codeinteractive.dev
+    networks:
+      - "codeinteractive"
+
+networks:
+  codeinteractive:
+    name: "codeinteractive"
+    driver: bridge
