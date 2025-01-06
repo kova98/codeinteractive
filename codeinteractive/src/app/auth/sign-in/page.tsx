@@ -1,13 +1,5 @@
-import { SignInForm } from '@/app/auth/sign-in/sign-in-form';
-import { LandingPageNavbar } from '@/app/LandingPageNavbar';
+import { AuthForm } from '@/components/auth/auth-form';
 
-export default function Page() {
-  return (
-    <div className="min-h-screen flex flex-col">
-      <LandingPageNavbar />
-      <div className="flex items-center justify-center flex-1">
-        <SignInForm />
-      </div>
-    </div>
-  );
+export default function SignInPage() {
+  return <AuthForm mode="sign-in" />;
 }

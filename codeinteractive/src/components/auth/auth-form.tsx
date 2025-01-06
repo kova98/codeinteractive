@@ -8,20 +8,27 @@ import { Label } from '@/components/ui/label';
 import { Icons } from '@/components/icons';
 import { LoadingSpinner } from '@/components/loading-spinner';
 import React from 'react';
-import { createClient } from '@/utils/supabase/client';
 import { useRouter } from 'next/navigation';
+import { AuthService } from '@/lib/auth-service';
 
-export function SignInForm({ className, ...props }: React.ComponentPropsWithoutRef<'div'>) {
+interface AuthFormProps extends React.ComponentPropsWithoutRef<'div'> {
+  mode: 'sign-in' | 'sign-up';
+}
+
+export function AuthForm({ mode, className, ...props }: AuthFormProps) {
   const [isLoading, setIsLoading] = React.useState<boolean>(false);
   const [error, setError] = React.useState<string | null>(null);
   const router = useRouter();
 
-  async function signUp(provider) {
+  const title = mode === 'sign-in' ? 'Sign In' : 'Sign Up';
+  const buttonText = mode === 'sign-in' ? 'Sign In with Email' : 'Sign Up with Email';
+  const altLink = mode === 'sign-in' 
+    ? { text: "Don't have an account?", href: '/auth/sign-up', label: 'Sign up' }
+    : { text: 'Already have an account?', href: '/auth/sign-in', label: 'Sign in' };
+
+  async function handleOAuth(provider: 'google' | 'github') {
     setIsLoading(true);
-    const supabase = await createClient();
-    const { data, error } = await supabase.auth.signInWithOAuth({
-      provider: provider,
-    });
+    const error = await AuthService.signInWithOAuth(provider);
     if (error) {
       setError(error.message);
       setIsLoading(false);
@@ -36,11 +43,10 @@ export function SignInForm({ className, ...props }: React.ComponentPropsWithoutR
     const formData = new FormData(event.currentTarget);
     const email = formData.get('email') as string;
     const password = formData.get('password') as string;
-    const supabase = await createClient();
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
+
+    const error = mode === 'sign-in'
+      ? await AuthService.signInWithEmail(email, password)
+      : await AuthService.signUpWithEmail(email, password);
 
     if (error) {
       setError(error.message);
@@ -54,7 +60,7 @@ export function SignInForm({ className, ...props }: React.ComponentPropsWithoutR
     <div className={cn('flex flex-col gap-6 w-96', className)} {...props}>
       <Card>
         <CardHeader>
-          <CardTitle className="text-2xl">Sign In</CardTitle>
+          <CardTitle className="text-2xl">{title}</CardTitle>
         </CardHeader>
         <CardContent>
           <form onSubmit={onSubmit}>
@@ -74,16 +80,15 @@ export function SignInForm({ className, ...props }: React.ComponentPropsWithoutR
                 />
               </div>
 
-              <div className="grid gap-2 animate-out">
-                <div className="flex items-center">
-                  <Label htmlFor="password">Password</Label>
-                </div>
+              <div className="grid gap-2">
+                <Label htmlFor="password">Password</Label>
                 <Input name="password" type="password" required />
               </div>
 
               <Button type="submit" disabled={isLoading}>
-                {isLoading ? <LoadingSpinner /> : 'Sign In with Email'}
+                {isLoading ? <LoadingSpinner /> : buttonText}
               </Button>
+
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
                   <span className="w-full border-t" />
@@ -92,12 +97,13 @@ export function SignInForm({ className, ...props }: React.ComponentPropsWithoutR
                   <span className="bg-background px-2 text-muted-foreground">Or continue with</span>
                 </div>
               </div>
+
               <Button
                 variant="outline"
                 className="w-full"
                 type="button"
                 disabled={isLoading}
-                onClick={() => signUp('google')}
+                onClick={() => handleOAuth('google')}
               >
                 <Icons.google className="mr-2 h-4 w-4" />
                 Google
@@ -107,16 +113,16 @@ export function SignInForm({ className, ...props }: React.ComponentPropsWithoutR
                 className="w-full"
                 type="button"
                 disabled={isLoading}
-                onClick={() => signUp('github')}
+                onClick={() => handleOAuth('github')}
               >
                 <Icons.gitHub className="mr-2 h-4 w-4" />
                 GitHub
               </Button>
             </div>
             <div className="mt-4 text-center text-sm">
-              Don&apos;t have an account?{' '}
-              <a href="/auth/sign-up" className="underline underline-offset-4">
-                Sign up
+              {altLink.text}{' '}
+              <a href={altLink.href} className="underline underline-offset-4">
+                {altLink.label}
               </a>
             </div>
           </form>
@@ -124,4 +130,4 @@ export function SignInForm({ className, ...props }: React.ComponentPropsWithoutR
       </Card>
     </div>
   );
-}
+} 

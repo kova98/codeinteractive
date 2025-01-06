@@ -11,9 +11,6 @@ export async function POST(req) {
     const name = formData.get('name');
     const email = formData.get('email');
     const comment = formData.get('comment');
-    console.log('name:', name);
-    console.log('email:', email);
-    console.log('comment:', comment);
 
     // Validate required fields
     if (!name || !email || !comment) {
