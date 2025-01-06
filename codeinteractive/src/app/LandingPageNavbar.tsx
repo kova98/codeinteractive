@@ -10,6 +10,7 @@ import { AuthButton } from '@/app/header-auth';
 import { ModeToggle } from '@/components/mode-toggle';
 import { useTheme } from 'next-themes';
 import { Badge } from '@/components/ui/badge';
+import Logo from '@/components/logo';
 
 interface RouteProps {
   href: string;
@@ -44,14 +45,7 @@ export const LandingPageNavbar = () => {
               <SheetContent side="left">
                 <SheetHeader>
                   <SheetTitle>
-                    <a className={'flex align-middle justify-center'} href="/">
-                      {' '}
-                      {theme.resolvedTheme === 'dark' ? (
-                        <img src="/logo-dark.svg" alt="logo" className="h-full object-contain w-3/4" />
-                      ) : (
-                        <img src="/logo-light.svg" alt="logo" className="h-full object-contain w-1/2" />
-                      )}
-                    </a>
+                    <Logo />
                   </SheetTitle>
                 </SheetHeader>
                 <nav className="flex flex-col justify-center items-center gap-2 mt-4">
@@ -73,15 +67,11 @@ export const LandingPageNavbar = () => {
 
           {/* desktop */}
           <NavigationMenuItem className="absolute left-5 hidden md:flex ">
-            <a rel="noreferrer noopener" href="/" className="ml-2 flex items-center h-full">
-              {theme.resolvedTheme === 'dark' ? (
-                <img src="/logo-dark.svg" alt="logo" className="h-full object-contain w-3/4" />
-              ) : (
-                <img src="/logo-light.svg" alt="logo" className="h-full object-contain w-3/4" />
-              )}
+            <div rel="noreferrer noopener" className="ml-2 flex items-center h-full">
+              <Logo />
               {/*<Badge variant={'destructive'}>beta</Badge>*/}
               <Badge className="absolute right-5 top-0 bg-yellow-500 font-semibold text-black">beta</Badge>
-            </a>
+            </div>
           </NavigationMenuItem>
 
           <NavigationMenuItem className="hidden md:flex gap-2">
