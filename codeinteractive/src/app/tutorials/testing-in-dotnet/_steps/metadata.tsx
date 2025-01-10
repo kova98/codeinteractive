@@ -89,7 +89,7 @@ export const parts: Step[] = [
     checks: [
       {
         type: CheckType.OutputContains,
-        value: `Cars\.Test\.CarServiceTests\.GetModels_Ford_ReturnsMustang \[FAIL\]`,
+        value: `Cars\\.Test\\.CarServiceTests\\.GetModels_Ford_ReturnsMustang \\[FAIL\\]`,
         message: 'Expected GetModels_Ford_ReturnsMustang to fail. Did you forget to modify the GetModels method?',
       },
     ],
@@ -221,13 +221,15 @@ export const parts: Step[] = [
         type: CheckType.TestPasses,
       },
       {
-        type: CheckType.OutputContains,
-        value: `(\[InlineData\("Mercedes")`,
+        type: CheckType.FileContains,
+        file: 'Cars.Test/CarServiceTests.cs',
+        value: `(\\[InlineData\\("Mercedes")`,
         message: 'Add the InlineData attribute for Mercedes.',
       },
       {
-        type: CheckType.OutputContains,
-        value: `(\[InlineData\("BMW")`,
+        type: CheckType.FileContains,
+        file: 'Cars.Test/CarServiceTests.cs',
+        value: `(\\[InlineData\\("BMW")`,
         message: 'Add the InlineData attribute for BMW.',
       },
     ],
@@ -245,8 +247,9 @@ export const parts: Step[] = [
         type: CheckType.TestPasses,
       },
       {
-        type: CheckType.OutputContains,
-        value: `(\[MemberData)`,
+        type: CheckType.FileContains,
+        file: 'Cars.Test/CarServiceTests.cs',
+        value: `(\\[MemberData)`,
         message: 'Add the MemberData attribute as shown in the example.',
       },
     ],
@@ -264,8 +267,9 @@ export const parts: Step[] = [
         type: CheckType.TestPasses,
       },
       {
-        type: CheckType.OutputContains,
-        value: `(\[ClassData)`,
+        type: CheckType.FileContains,
+        file: 'Cars.Test/CarServiceTests.cs',
+        value: `(\\[ClassData)`,
         message: 'Add the ClassData attribute as shown in the example.',
       },
     ],
