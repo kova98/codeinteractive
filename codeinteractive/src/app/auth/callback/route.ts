@@ -9,7 +9,7 @@ export async function GET(request: Request) {
   const requestUrl = new URL(request.url);
   const code = requestUrl.searchParams.get('code');
   const origin = requestUrl.origin;
-  const redirectTo = requestUrl.searchParams.get('redirect_to')?.toString();
+  // const redirectTo = requestUrl.searchParams.get('redirect_to')?.toString();
   const supabase = await createClient();
 
   if (code) {
@@ -17,14 +17,15 @@ export async function GET(request: Request) {
   }
 
   const { data } = await supabase.auth.getUser();
+  let user = '';
   if (data.user?.email) {
-    posthog.identify(data.user.email);
+    user = '?user=' + data.user.email;
   }
 
-  if (redirectTo) {
-    return NextResponse.redirect(`${origin}${redirectTo}`);
-  }
+  // if (redirectTo) {
+  //   return NextResponse.redirect(`${origin}${redirectTo}`);
+  // }
 
   // URL to redirect to after sign up process completes
-  return NextResponse.redirect(`${origin}/tutorials`);
+  return NextResponse.redirect(`${origin}/tutorials${user}`);
 }

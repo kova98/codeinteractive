@@ -4,6 +4,7 @@ import { tutorials } from '@/app/tutorials/_data';
 import StartButton from '@/app/tutorials/start-button';
 import { Button } from '@/components/ui/button';
 import { FeedbackButton } from '@/components/feedback-button';
+import Identifier from '@/components/identifier';
 
 export default function Tutorials() {
   const TutorialCard: React.FC = ({ tutorial }) => (
@@ -29,6 +30,7 @@ export default function Tutorials() {
 
   return (
     <div className={'container flex flex-col items-center'}>
+      <Identifier />
       <div className={'py-20 text-center'}>
         <h2 className={'font-bold text-5xl'}>Tutorials</h2>
         <h3 className={'pt-1 text-xl text-muted-foreground'}>New tutorials coming soon.</h3>
