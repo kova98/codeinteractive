@@ -17,6 +17,7 @@ import { useEffect, useState } from 'react';
 import { User } from '@supabase/auth-js';
 import { createClient } from '@/utils/supabase/client';
 import { useRouter } from 'next/navigation';
+import { getUsername } from '@/lib/utils';
 
 export function OptionsMenu() {
   const { setTheme } = useTheme();
@@ -41,7 +42,7 @@ export function OptionsMenu() {
     router.push('/');
   }
 
-  const username = user?.email?.split('@')[0];
+  const username = getUsername(user);
 
   return (
     <DropdownMenu>

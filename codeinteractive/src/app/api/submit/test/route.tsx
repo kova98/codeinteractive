@@ -2,6 +2,7 @@ import { getDriverUrl } from '@/lib/api-provider';
 import { createClient } from '@/utils/supabase/server';
 import { parts } from '@/app/tutorials/testing-in-dotnet/_steps/metadata';
 import { NextResponse } from 'next/server';
+import { getUsername } from '@/lib/utils';
 
 export async function POST(req: Request) {
   const requestJson = await req.json();
@@ -16,7 +17,7 @@ export async function POST(req: Request) {
 
   const client = await createClient();
   const { data } = await client.auth.getUser();
-  const username = data.user?.email!.split('@')[0];
+  const username = getUsername(data.user);
   const request = {
     user: username,
     courseId: courseId,
