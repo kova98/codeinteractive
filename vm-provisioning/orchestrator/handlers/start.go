@@ -59,12 +59,13 @@ func (h *StartHandler) Handle(w http.ResponseWriter, r *http.Request) {
 	csPort, driverPort := h.getFreePorts()
 	csBinding := fmt.Sprintf("%d:8080", csPort)
 	driverBinding := fmt.Sprintf("%d:8081", driverPort)
+	extensionsBinding := "/root/.local/share/code-server/extensions/:/root/.local/share/code-server/extensions/:ro"
 	img := "kova98k/codeinteractive:driver" // TODO: resolve image from course ID
 	network := "codeinteractive"
 
 	log.Println("Creating and starting container for", user)
 
-	o, err := exec.Command("docker", "run", "-d", "--name", user, "--network", network, "-p", csBinding, "-p", driverBinding, "-m", "800m", "--memory-swap", "1g", img).Output()
+	o, err := exec.Command("docker", "run", "-d", "--name", user, "--network", network, "-p", csBinding, "-p", driverBinding, "-v", extensionsBinding, "-m", "800m", "--memory-swap", "1g", img).Output()
 	if err != nil {
 		errStr := fmt.Sprintf("Error creating container: %s\n%s", err.Error(), o)
 		log.Println(errStr)
