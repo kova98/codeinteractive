@@ -19,6 +19,7 @@ import {
   Clock,
   MessageCircle,
   Lock,
+  TestTube2,
 } from 'lucide-react';
 import { Tutorial } from '@/lib/models';
 import StartButton from './start-button';
@@ -57,6 +58,9 @@ export default function TutorialCard({ tutorial }: { tutorial: Tutorial }) {
         return <MessageCircle className="w-12 h-12" />;
       case 'dotnet-auth-basics':
         return <Lock className="w-12 h-12" />;
+
+      case 'dotnet-unit-testing':
+        return <TestTube2 className="w-12 h-12" />;
 
       default:
         return <span>{id}</span>; // Keeping the fallback to see missing icons
@@ -149,7 +153,9 @@ export default function TutorialCard({ tutorial }: { tutorial: Tutorial }) {
                   {stats.duration}
                 </div>
               </div>
-              <StartButton tutorialUrl={tutorial.href} />
+              <StartButton 
+                tutorialId={tutorial.id} 
+              />
             </div>
           </div>
         </CardContent>

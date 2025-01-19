@@ -5,29 +5,39 @@ import Identifier from '@/components/identifier';
 import TutorialCard from '@/app/tutorials/tutorial-card';
 
 export default function Tutorials() {
+  function title(title: string, description: string) {
+    return (
+      <div className={'pt-24 pb-8 text-center'}>
+        <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">{title}</h1>
+        <p className="text-base text-muted-foreground"> {description}</p>
+      </div>
+    );
+  } 
+
   return (
     <div className={'container flex flex-col  items-center'}>
       <Identifier />
 
       {tutorialSections.map((section) => (
         <div key={section.title} className={'flex flex-col w-full items-center gap-4'}>
-          <div className={'pt-24 pb-8 text-center'}>
-            <h1 className="scroll-m-20 text-3xl font-bold tracking-tight">{section.title}</h1>
-            <p className="text-base text-muted-foreground"> {section.description}</p>
-          </div>
+          {title(section.title, section.description)}
           {section.tutorials.map((tutorial) => (
             <TutorialCard key={tutorial.title} tutorial={tutorial} />
           ))}
         </div>
       ))}
 
-      <div className={'py-20 text-center'}>
-        <h2 className={'font-bold text-3xl'}>Looking for something else?</h2>
+      <div className="w-full max-w-2xl mx-auto py-20 text-center space-y-6">
+        
+      {title('Looking for Something Specific?', "We're constantly adding new tutorials based on community feedback. ")}
+      <div className="flex gap-4 justify-center items-center">
+        <FeedbackButton>
+            <Button size="lg">
+              Request a Tutorial
+            </Button>
+          </FeedbackButton>
+        </div>
       </div>
-
-      <FeedbackButton>
-        <Button>Request Tutorial</Button>
-      </FeedbackButton>
 
       <div className={'p-24'}></div>
     </div>
