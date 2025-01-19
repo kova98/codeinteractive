@@ -22,6 +22,7 @@ import { useToast } from '@/hooks/use-toast';
 import Fireworks from 'react-canvas-confetti/dist/presets/fireworks';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface TutorialRunnerProps {
   tutorial: string;
@@ -29,6 +30,93 @@ interface TutorialRunnerProps {
   chapters: Chapter[];
   user: string;
   codeServerUrl: string;
+}
+
+function ContentSkeleton() {
+  return (
+    <div className="space-y-6">
+      {/* Title section */}
+      <div className="space-y-4">
+        <Skeleton className="h-8 w-3/4" />
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-2/3" />
+      </div>
+
+      {/* First code block */}
+      <div className="space-y-3">
+        <Skeleton className="h-4 w-1/4" /> {/* Code block title */}
+        <div className="space-y-2">
+          <Skeleton className="h-4 w-full" />
+          <Skeleton className="h-4 w-full" />
+          <Skeleton className="h-4 w-4/5" />
+          <Skeleton className="h-4 w-3/4" />
+        </div>
+      </div>
+
+      {/* Explanation paragraph */}
+      <div className="space-y-3">
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-5/6" />
+      </div>
+
+      {/* Second code block */}
+      <div className="space-y-3">
+        <Skeleton className="h-4 w-1/3" /> {/* Code block title */}
+        <div className="space-y-2">
+          <Skeleton className="h-4 w-full" />
+          <Skeleton className="h-4 w-full" />
+          <Skeleton className="h-4 w-full" />
+          <Skeleton className="h-4 w-2/3" />
+        </div>
+      </div>
+
+      {/* Technical explanation */}
+      <div className="space-y-3">
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-4/5" />
+      </div>
+
+      {/* Important note */}
+      <div className="space-y-2">
+        <Skeleton className="h-4 w-1/4" />
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-3/4" />
+      </div>
+
+      {/* Third code block */}
+      <div className="space-y-3">
+        <Skeleton className="h-4 w-1/4" /> {/* Code block title */}
+        <div className="space-y-2">
+          <Skeleton className="h-4 w-full" />
+          <Skeleton className="h-4 w-full" />
+          <Skeleton className="h-4 w-full" />
+          <Skeleton className="h-4 w-full" />
+          <Skeleton className="h-4 w-1/2" />
+        </div>
+      </div>
+
+      {/* Final explanation */}
+      <div className="space-y-3">
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-5/6" />
+        <Skeleton className="h-4 w-4/5" />
+      </div>
+
+      {/* Task section */}
+      <div className="space-y-3">
+        <Skeleton className="h-6 w-1/4" /> {/* Task title */}
+        <div className="space-y-2">
+          <Skeleton className="h-4 w-full" />
+          <Skeleton className="h-4 w-full" />
+          <Skeleton className="h-4 w-3/4" />
+        </div>
+      </div>
+    </div>
+  );
 }
 
 const TutorialRunner = (props: TutorialRunnerProps) => {
@@ -51,6 +139,8 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
   const [submitResponse, setSubmitResponse] = useState<SubmitTestResponse | null>();
   const [content, setContent] = useState<string>('');
   const [nextButtonText, setNextButtonText] = useState<string>('Next Lesson');
+  const [isEditorLoading, setIsEditorLoading] = useState(true);
+  const [isContentLoading, setIsContentLoading] = useState(true);
 
   const { toast } = useToast();
 
@@ -101,13 +191,20 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
   }, [step]);
 
   useEffect(() => {
-    setupEditor();
-  }, []);
+    renderStep();
+  }, [step, chapter]);
 
-  async function setupEditor() {
-    const response = await fetch('/api/check-cs?username=' + props.user);
-    setEditorReady(true);
-  }
+  useEffect(() => {
+    async function initEditor() {
+      try {
+        await fetch('/api/check-cs?username=' + props.user);
+        setIsEditorLoading(false);
+      } catch (error) {
+        console.error('Failed to init editor:', error);
+      }
+    }
+    initEditor();
+  }, [props.user]);
 
   function lastOpenFile(startIndex: number): string {
     const previousParts = props.steps.slice(0, startIndex).reverse();
@@ -189,9 +286,14 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
   };
 
   const renderStep = async () => {
-    const res = await fetch(`/api/content?tutorial=${props.tutorial}&chapter=${chapter.value}&part=${step.part}`);
-    const markdown = await res.text();
-    setContent(markdown);
+    setIsContentLoading(true);
+    try {
+      const res = await fetch(`/api/content?tutorial=${props.tutorial}&chapter=${chapter.value}&part=${step.part}`);
+      const markdown = await res.text();
+      setContent(markdown);
+    } finally {
+      setIsContentLoading(false);
+    }
   };
 
   return (
@@ -207,7 +309,11 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
             selectedPart={step}
           />
           <div className="flex-grow overflow-y-auto pr-5 pb-16 no-scrollbar">
-            <MarkdownRenderer markdown={content} />
+            {isContentLoading ? (
+              <ContentSkeleton />
+            ) : (
+              <MarkdownRenderer markdown={content} />
+            )}
           </div>
         </ResizablePanel>
         <ResizableHandle className={'border-0'} withHandle />
@@ -241,15 +347,14 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
             )}
           </div>
 
-          {editorReady && (
+          {!isEditorLoading ? (
             <iframe
               src={props.codeServerUrl}
               width="100%"
               height="100%"
               sandbox="allow-same-origin allow-scripts"
-            ></iframe>
-          )}
-          {!editorReady && (
+            />
+          ) : (
             <div className={'h-full w-full flex items-center justify-center scale-150'}>
               <LoadingSpinner />
             </div>
