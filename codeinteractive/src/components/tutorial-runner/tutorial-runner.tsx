@@ -4,25 +4,17 @@ import { ChapterPartSelector } from '@/components/tutorial-runner/chapter-part-s
 import * as React from 'react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import {
-  changeStep,
-  ChangeStepRequest,
-  run,
-  RunCommandRequest,
-  submitTest,
-  SubmitTestRequest,
-  SubmitTestResponse,
-} from '@/lib/api-provider';
+import { changeStep, ChangeStepRequest, submitTest, SubmitTestRequest, SubmitTestResponse } from '@/lib/api-provider';
 import { LoadingSpinner } from '@/components/loading-spinner';
 import { TestResultDisplay } from '@/components/tutorial-runner/test-result-display';
-import { Chapter, CheckType, Step } from '@/lib/models';
+import { Chapter, Step } from '@/lib/models';
 import { MarkdownRenderer } from '@/components/markdown-renderer';
 import { useSearchParams } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import Fireworks from 'react-canvas-confetti/dist/presets/fireworks';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
-import { Skeleton } from "@/components/ui/skeleton";
+import ContentSkeleton from '@/components/tutorial-runner/content-skeleton';
 
 interface TutorialRunnerProps {
   tutorial: string;
@@ -31,115 +23,25 @@ interface TutorialRunnerProps {
   user: string;
   codeServerUrl: string;
 }
-
-function ContentSkeleton() {
-  return (
-    <div className="space-y-6">
-      {/* Title section */}
-      <div className="space-y-4">
-        <Skeleton className="h-8 w-3/4" />
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-2/3" />
-      </div>
-
-      {/* First code block */}
-      <div className="space-y-3">
-        <Skeleton className="h-4 w-1/4" /> {/* Code block title */}
-        <div className="space-y-2">
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-4/5" />
-          <Skeleton className="h-4 w-3/4" />
-        </div>
-      </div>
-
-      {/* Explanation paragraph */}
-      <div className="space-y-3">
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-5/6" />
-      </div>
-
-      {/* Second code block */}
-      <div className="space-y-3">
-        <Skeleton className="h-4 w-1/3" /> {/* Code block title */}
-        <div className="space-y-2">
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-2/3" />
-        </div>
-      </div>
-
-      {/* Technical explanation */}
-      <div className="space-y-3">
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-4/5" />
-      </div>
-
-      {/* Important note */}
-      <div className="space-y-2">
-        <Skeleton className="h-4 w-1/4" />
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-3/4" />
-      </div>
-
-      {/* Third code block */}
-      <div className="space-y-3">
-        <Skeleton className="h-4 w-1/4" /> {/* Code block title */}
-        <div className="space-y-2">
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-1/2" />
-        </div>
-      </div>
-
-      {/* Final explanation */}
-      <div className="space-y-3">
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-5/6" />
-        <Skeleton className="h-4 w-4/5" />
-      </div>
-
-      {/* Task section */}
-      <div className="space-y-3">
-        <Skeleton className="h-6 w-1/4" /> {/* Task title */}
-        <div className="space-y-2">
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-3/4" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-const TutorialRunner = (props: TutorialRunnerProps) => {
+export default function TutorialRunner({ tutorial, steps, chapters, user, codeServerUrl }: TutorialRunnerProps) {
   const urlParams = useSearchParams();
   const chapterNum = parseInt(urlParams.get('chapter') ?? '1');
   const partNum = parseInt(urlParams.get('part') ?? '1');
 
-  const firstPart = (chapter: Chapter) => props.steps.find((x) => x.chapter === chapter.value && x.part === 1);
-  const selectedChapter = props.chapters.find((c) => c.value == chapterNum) ?? props.chapters[0];
+  const firstPart = (chapter: Chapter) => steps.find((x) => x.chapter === chapter.value && x.part === 1);
+  const selectedChapter = chapters.find((c) => c.value == chapterNum) ?? chapters[0];
   const selectedStep =
-    props.steps.find((p) => p.chapter == selectedChapter.value && p.part == partNum) ??
+    steps.find((p) => p.chapter == selectedChapter.value && p.part == partNum) ??
     firstPart(selectedChapter) ??
-    props.steps[0];
+    steps[0];
 
   const [chapter, setChapter] = useState<Chapter>(selectedChapter);
   const [step, setStep] = useState<Step>(selectedStep);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [canGoNext, setCanGoNext] = useState<boolean>(false);
-  const [editorReady, setEditorReady] = useState<boolean>(false);
   const [submitResponse, setSubmitResponse] = useState<SubmitTestResponse | null>();
   const [content, setContent] = useState<string>('');
   const [nextButtonText, setNextButtonText] = useState<string>('Next Lesson');
-  const [isEditorLoading, setIsEditorLoading] = useState(true);
   const [isContentLoading, setIsContentLoading] = useState(true);
 
   const { toast } = useToast();
@@ -147,19 +49,15 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
   useEffect(() => {
     setCanGoNext(false);
 
-    if (!props.user) {
-      return;
-    }
-
-    if (!editorReady) {
+    if (!user) {
       return;
     }
 
     const req: ChangeStepRequest = {
       courseId: 'testing-in-dotnet',
       courseStep: `${chapter.value}.${step.part}`,
-      user: props.user!,
-      openFile: step.openFile ?? lastOpenFile(props.steps.indexOf(step)),
+      user: user!,
+      openFile: step.openFile ?? lastOpenFile(steps.indexOf(step)),
     };
 
     setSubmitResponse(null);
@@ -170,22 +68,22 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
     if (typeof window !== 'undefined') {
       window.history.pushState({}, '', `?chapter=${step.chapter}&part=${step.part}`);
     }
-  }, [step, props.user, editorReady, chapter]);
+  }, [step, user, chapter]);
 
   useEffect(() => {
-    const isLastStep = step.part === props.steps.filter((s) => s.chapter === step.chapter).length;
+    const isLastStep = step.part === steps.filter((s) => s.chapter === step.chapter).length;
     if (!isLastStep) {
       setNextButtonText('Next Lesson');
       return;
     }
 
-    const isLastChapter = chapter.value === props.chapters.length;
+    const isLastChapter = chapter.value === chapters.length;
     if (isLastChapter) {
       setNextButtonText('Finish');
       return;
     }
 
-    const nextChapter = props.chapters.find((c) => c.value === chapter.value + 1);
+    const nextChapter = chapters.find((c) => c.value === chapter.value + 1);
     const nextChapterTitle = `Chapter ${nextChapter?.value}: ${nextChapter?.label}`;
     setNextButtonText(nextChapter ? nextChapterTitle : 'Next Chapter');
   }, [step]);
@@ -194,20 +92,8 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
     renderStep();
   }, [step, chapter]);
 
-  useEffect(() => {
-    async function initEditor() {
-      try {
-        await fetch('/api/check-cs?username=' + props.user);
-        setIsEditorLoading(false);
-      } catch (error) {
-        console.error('Failed to init editor:', error);
-      }
-    }
-    initEditor();
-  }, [props.user]);
-
   function lastOpenFile(startIndex: number): string {
-    const previousParts = props.steps.slice(0, startIndex).reverse();
+    const previousParts = steps.slice(0, startIndex).reverse();
     for (const part of previousParts) {
       if (part.openFile) {
         return part.openFile;
@@ -267,15 +153,15 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
   };
 
   const goToNextStep = () => {
-    const nextStep = props.steps.find((x) => x.chapter === step.chapter && x.part === step.part + 1);
+    const nextStep = steps.find((x) => x.chapter === step.chapter && x.part === step.part + 1);
     if (!nextStep) {
-      const nextChapter = props.chapters.find((x) => x.value === chapter.value + 1);
+      const nextChapter = chapters.find((x) => x.value === chapter.value + 1);
       if (!nextChapter) {
         return;
       }
 
       setChapter(nextChapter);
-      const nextStep = props.steps.find((x) => x.chapter === nextChapter.value && x.part === 1);
+      const nextStep = steps.find((x) => x.chapter === nextChapter.value && x.part === 1);
       setStep(nextStep ?? step);
 
       return;
@@ -288,7 +174,7 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
   const renderStep = async () => {
     setIsContentLoading(true);
     try {
-      const res = await fetch(`/api/content?tutorial=${props.tutorial}&chapter=${chapter.value}&part=${step.part}`);
+      const res = await fetch(`/api/content?tutorial=${tutorial}&chapter=${chapter.value}&part=${step.part}`);
       const markdown = await res.text();
       setContent(markdown);
     } finally {
@@ -301,19 +187,15 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
       <ResizablePanelGroup direction="horizontal" className={'pt-4'}>
         <ResizablePanel className="col-span-1 flex flex-col">
           <ChapterPartSelector
-            chapters={props.chapters}
+            chapters={chapters}
             setChapter={setChapter}
             selectedChapter={chapter}
-            allSteps={props.steps}
+            allSteps={steps}
             setStep={setStep}
             selectedPart={step}
           />
           <div className="flex-grow overflow-y-auto pr-5 pb-16 no-scrollbar">
-            {isContentLoading ? (
-              <ContentSkeleton />
-            ) : (
-              <MarkdownRenderer markdown={content} />
-            )}
+            {isContentLoading ? <ContentSkeleton /> : <MarkdownRenderer markdown={content} />}
           </div>
         </ResizablePanel>
         <ResizableHandle className={'border-0'} withHandle />
@@ -347,22 +229,15 @@ const TutorialRunner = (props: TutorialRunnerProps) => {
             )}
           </div>
 
-          {!isEditorLoading ? (
-            <iframe
-              src={props.codeServerUrl}
-              width="100%"
-              height="100%"
-              sandbox="allow-same-origin allow-scripts"
-            />
-          ) : (
-            <div className={'h-full w-full flex items-center justify-center scale-150'}>
-              <LoadingSpinner />
-            </div>
-          )}
+          <iframe
+            src={codeServerUrl}
+            width="100%"
+            height="100%"
+            sandbox="allow-same-origin allow-scripts"
+            className="w-full h-full"
+          />
         </ResizablePanel>
       </ResizablePanelGroup>
     </div>
   );
-};
-
-export default TutorialRunner;
+}
