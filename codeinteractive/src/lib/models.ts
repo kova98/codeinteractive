@@ -26,3 +26,19 @@ export interface Chapter {
   value: number;
   label: string;
 }
+
+export type Tutorial = {
+  title: string;
+  id: string;
+  type: 'tutorial' | 'project' | 'course'; // categorization
+  level: 'Beginner' | 'Intermediate' | 'Advanced';
+  description: string;
+  href: string;
+  chapters: { title: string; duration: number }[];
+};
+
+export type TutorialSection = {
+  title: string;
+  description: string;
+  tutorials: Tutorial[];
+};
