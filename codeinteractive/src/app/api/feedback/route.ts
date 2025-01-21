@@ -8,14 +8,13 @@ export async function POST(req) {
     const formData = new URLSearchParams(bodyText);
 
     // Extract the fields
-    const name = formData.get('name');
-    const email = formData.get('email');
+    const name = formData.get('name') ?? 'Anonymous';
+    const email = formData.get('email') ?? '';
     const comment = formData.get('comment');
 
-    // Validate required fields
-    if (!name || !email || !comment) {
+    if (!comment) {
       return Response.json(
-        { msg: 'All fields are required.' },
+        { msg: 'comment is required.' },
         {
           status: 400,
         }
