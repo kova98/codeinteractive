@@ -25,24 +25,24 @@ interface StartButtonProps {
 export default function StartButton({ tutorialId }: StartButtonProps) {
   const [loading, setLoading] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [email, setEmail] = useState('');
+  const [inputEmail, setInputEmail] = useState('');
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubscribed, setIsSubscribed] = useState(false);
-  let tutorialUrl = "/tutorials/" + tutorialId;
+  let tutorialUrl = '/tutorials/' + tutorialId;
   if (tutorialId === 'dotnet-unit-testing') {
-    tutorialUrl = "/tutorials/unit-testing";
+    tutorialUrl = '/tutorials/unit-testing';
   }
   useEffect(() => {
-
-
-    async function loadUser() {  
+    async function loadUser() {
       const supabase = await createClient();
-      const { data: { user } } = await supabase.auth.getUser();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
       setUserEmail(user?.email ?? null);
       posthog.capture('tutorial_button_clicked', {
         tutorialId,
-        userEmail: user?.email ?? null
+        userEmail: user?.email ?? null,
       });
     }
     loadUser();
@@ -61,9 +61,13 @@ export default function StartButton({ tutorialId }: StartButtonProps) {
     e.preventDefault();
     setIsSubmitting(true);
 
+    let emailToCapture = userEmail;
+    if (emailToCapture?.length === 0) {
+      emailToCapture = inputEmail;
+    }
     posthog.capture('tutorial_notification_requested', {
       tutorialId,
-      email: userEmail ?? email
+      email: emailToCapture,
     });
 
     setIsSubscribed(true);
@@ -74,7 +78,7 @@ export default function StartButton({ tutorialId }: StartButtonProps) {
     if (!open) {
       setTimeout(() => {
         setIsSubscribed(false);
-        setEmail('');
+        setInputEmail('');
       }, 1000);
     }
     setDialogOpen(open);
@@ -82,7 +86,7 @@ export default function StartButton({ tutorialId }: StartButtonProps) {
 
   let finalTutorialUrl = tutorialUrl;
   if (tutorialId === 'dotnet-unit-testing') {
-    finalTutorialUrl = "/tutorials/testing-in-dotnet";
+    finalTutorialUrl = '/tutorials/testing-in-dotnet';
   }
 
   return (
@@ -99,9 +103,7 @@ export default function StartButton({ tutorialId }: StartButtonProps) {
             <div className="py-6 text-center space-y-3">
               <Bell className="mx-auto h-12 w-12 text-green-500" />
               <DialogTitle>You&apos;re all set!</DialogTitle>
-              <DialogDescription>
-                We&apos;ll notify you when this tutorial becomes available.
-              </DialogDescription>
+              <DialogDescription>We&apos;ll notify you when this tutorial becomes available.</DialogDescription>
             </div>
           ) : (
             <>
@@ -118,19 +120,15 @@ export default function StartButton({ tutorialId }: StartButtonProps) {
                     <Input
                       type="email"
                       placeholder="Enter your email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      value={inputEmail}
+                      onChange={(e) => setInputEmail(e.target.value)}
                       required
                     />
                   </div>
                 )}
-                
+
                 <DialogFooter>
-                  <Button 
-                    type="submit" 
-                    disabled={isSubmitting || (!userEmail && !email)}
-                    className="w-full"
-                  >
+                  <Button type="submit" disabled={isSubmitting || (!userEmail && !inputEmail)} className="w-full">
                     {isSubmitting ? (
                       <LoadingSpinner />
                     ) : (
