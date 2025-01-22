@@ -2,6 +2,7 @@ import { Button } from './ui/button';
 
 import DemoVideo from '@/components/demo-video';
 import FeaturesPage from '@/components/features';
+import { Footer } from '@/components/Footer';
 
 export const Hero = () => {
   return (
@@ -28,19 +29,7 @@ export const Hero = () => {
 
       <FeaturesPage />
 
-      <footer className="border-t w-full">
-        <div className="flex flex-col md:flex-row items-center justify-center py-4 text-center text-balance text-sm leading-loose text-muted-foreground gap-2">
-          <Button variant="link" asChild>
-            <a href="/feedback">Give Feedback</a>
-          </Button>
-          <Button variant="link" asChild>
-            <a href="https://www.linkedin.com/company/code-interactive-dev">Follow us on LinkedIn</a>
-          </Button>
-          <Button variant="link" asChild>
-            <a href="https://discord.gg/4AxtJ7P4">Join our Discord</a>
-          </Button>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 };

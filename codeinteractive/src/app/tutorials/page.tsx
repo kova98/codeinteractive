@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { FeedbackButton } from '@/components/feedback-button';
 import Identifier from '@/components/identifier';
 import TutorialCard from '@/app/tutorials/tutorial-card';
+import { Footer } from '@/components/Footer';
 
 export default function Tutorials() {
   function title(title: string, description: string) {
@@ -15,7 +16,7 @@ export default function Tutorials() {
   } 
 
   return (
-    <div className={'container flex flex-col  items-center'}>
+    <div className="min-h-screen flex flex-col">
       <Identifier />
 
       {tutorialSections.map((section) => (
@@ -40,6 +41,8 @@ export default function Tutorials() {
       </div>
 
       <div className={'p-24'}></div>
+
+      <Footer />
     </div>
   );
 }
