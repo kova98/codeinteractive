@@ -1,0 +1,266 @@
+chapters:
+  - value: 1
+    label: Introduction
+  - value: 2
+    label: Mocking Dependencies
+  - value: 3
+    label: Parameterizing Tests
+  - value: 4
+    label: Testing for exceptions
+  - value: 5
+    label: Working with Untestable Code
+
+steps:
+  - id: 1
+    chapter: 1
+    part: 1
+    label: Benefits Of Unit Testing
+    canRun: false
+    openFile: README.md
+    testProject: ""
+    checks: []
+
+  - id: 2
+    chapter: 1
+    part: 2
+    label: Example Project
+    canRun: false
+    openFile: Cars/CarService.cs
+    testProject: ""
+    checks: []
+
+  - id: 3
+    chapter: 1
+    part: 3
+    label: The Testing Framework — xUnit
+    canRun: false
+    openFile: Cars.Test/UnitTest1.cs
+    testProject: ""
+    checks: []
+
+  - id: 4
+    chapter: 1
+    part: 4
+    label: Facts
+    canRun: false
+    openFile: Cars.Test/UnitTest1.cs
+    testProject: ""
+    checks: []
+
+  - id: 5
+    chapter: 1
+    part: 5
+    label: Your First Test
+    canRun: true
+    openFile: Cars.Test/CarServiceTests.cs
+    testProject: Cars.Test/Cars.Test.csproj
+    checks:
+      - type: test_passes
+
+  - id: 6
+    chapter: 1
+    part: 6
+    label: Detecting Regressions
+    canRun: true
+    openFile: Cars/CarService.cs
+    testProject: Cars.Test/Cars.Test.csproj
+    checks:
+      - type: output_contains
+        value: "Cars\\.Test\\.CarServiceTests\\.GetModels_Ford_ReturnsMustang \\[FAIL\\]"
+        message: "Expected GetModels_Ford_ReturnsMustang to fail. Did you forget to modify the GetModels method?"
+
+  - id: 7
+    chapter: 2
+    part: 1
+    label: Mocks
+    canRun: false
+    openFile: Shop/ProductService.cs
+    testProject: ""
+    checks: []
+
+  - id: 8
+    chapter: 2
+    part: 2
+    label: Setting up Mocks
+    canRun: true
+    openFile: Shop.Tests/ProductServiceTests.cs
+    testProject: Shop.Tests/Shop.Tests.csproj
+    checks:
+      - type: test_passes
+
+  - id: 9
+    chapter: 2
+    part: 3
+    label: Initializing Mocks Inside Constructor
+    canRun: true
+    openFile: Shop.Tests/ProductServiceTests.cs
+    testProject: Shop.Tests/Shop.Tests.csproj
+    checks:
+      - type: test_passes
+      - type: file_contains
+        value: "private readonly ProductService _productService;"
+        message: "Refactor the code as described before submitting. "
+        file: Shop.Tests/ProductServiceTests.cs
+      - type: file_contains
+        value: "private readonly IProductRepository _productRepo;"
+        message: "Refactor the code as described before submitting. "
+        file: Shop.Tests/ProductServiceTests.cs
+      - type: file_contains
+        value: "public ProductServiceTests()"
+        message: "Refactor the code as described before submitting. "
+        file: Shop.Tests/ProductServiceTests.cs
+
+  - id: 10
+    chapter: 2
+    part: 4
+    label: Testing Behavior Inside Try/Catch
+    canRun: true
+    openFile: Shop.Tests/ProductServiceTests.cs
+    testProject: Shop.Tests/Shop.Tests.csproj
+    checks:
+      - type: test_passes
+
+  - id: 11
+    chapter: 2
+    part: 5
+    label: Testing Method Calls
+    canRun: true
+    openFile: Shop.Tests/ProductServiceTests.cs
+    testProject: Shop.Tests/Shop.Tests.csproj
+    checks:
+      - type: test_passes
+      - type: file_contains
+        value: "public async Task ProcessOrder_Success_CallsProductUpdated()"
+        message: "Add the test before submitting."
+        file: Shop.Tests/ProductServiceTests.cs
+
+  - id: 12
+    chapter: 2
+    part: 6
+    label: Testing Method Call Parameters
+    canRun: true
+    openFile: Shop.Tests/ProductServiceTests.cs
+    testProject: Shop.Tests/Shop.Tests.csproj
+    checks:
+      - type: test_passes
+
+  - id: 13
+    chapter: 3
+    part: 1
+    label: Introduction
+    canRun: false
+    openFile: Cars/CarService.cs
+    testProject: ""
+    checks: []
+
+  - id: 14
+    chapter: 3
+    part: 2
+    label: Theories - Inline Data
+    canRun: true
+    openFile: Cars.Test/CarServiceTests.cs
+    testProject: Cars.Test/Cars.Test.csproj
+    checks:
+      - type: test_passes
+      - type: file_contains
+        file: Cars.Test/CarServiceTests.cs
+        value: '(\[InlineData\("Mercedes")'
+        message: "Add the InlineData attribute for Mercedes."
+      - type: file_contains
+        file: Cars.Test/CarServiceTests.cs
+        value: '(\[InlineData\("BMW")'
+        message: "Add the InlineData attribute for BMW."
+
+  - id: 15
+    chapter: 3
+    part: 3
+    label: Member Data
+    canRun: true
+    openFile: Cars.Test/CarServiceTests.cs
+    testProject: Cars.Test/Cars.Test.csproj
+    checks:
+      - type: test_passes
+      - type: file_contains
+        file: Cars.Test/CarServiceTests.cs
+        value: "(\[MemberData)"
+        message: "Add the MemberData attribute as shown in the example."
+
+  - id: 16
+    chapter: 3
+    part: 4
+    label: Class Data
+    canRun: true
+    openFile: Cars.Test/CarServiceTests.cs
+    testProject: Cars.Test/Cars.Test.csproj
+    checks:
+      - type: test_passes
+      - type: file_contains
+        file: Cars.Test/CarServiceTests.cs
+        value: "(\[ClassData)"
+        message: "Add the ClassData attribute as shown in the example."
+
+  - id: 17
+    chapter: 4
+    part: 1
+    label: Introduction
+    canRun: false
+    openFile: Cars/CarService.cs
+    testProject: ""
+    checks: []
+
+  - id: 18
+    chapter: 4
+    part: 2
+    label: Testing Synchronous Methods
+    canRun: true
+    openFile: Cars/CarService.cs
+    testProject: Cars.Test/Cars.Test.csproj
+    checks:
+      - type: test_passes
+
+  - id: 19
+    chapter: 4
+    part: 3
+    label: Testing Asynchronous Methods
+    canRun: true
+    openFile: Cars/CarService.cs
+    testProject: Cars.Test/Cars.Test.csproj
+    checks:
+      - type: test_passes
+
+  - id: 20
+    chapter: 4
+    part: 4
+    label: Testing Code Inside try/catch
+    canRun: true
+    openFile: Cars/CarService.cs
+    testProject: Cars.Test/Cars.Test.csproj
+    checks:
+      - type: test_passes
+
+  - id: 21
+    chapter: 5
+    part: 1
+    label: Inversion Of Control
+    canRun: false
+    openFile: Shop/ProductService.cs
+    testProject: ""
+    checks: []
+
+  - id: 22
+    chapter: 5
+    part: 2
+    label: Refactoring For Testability
+    canRun: false
+    openFile: Shop/ProductService.cs
+    testProject: ""
+    checks: []
+
+  - id: 23
+    chapter: 5
+    part: 3
+    label: Mocking The Dependency
+    canRun: false
+    openFile: Shop.Tests/ProductServiceTests.cs
+    testProject: ""
+    checks: [] 
