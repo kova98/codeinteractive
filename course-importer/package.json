@@ -1,0 +1,25 @@
+{
+  "type": "module",
+  "scripts": {
+    "import-courses": "node --loader ts-node/esm import-courses.ts"
+  },
+  "name": "course-importer",
+  "version": "1.0.0",
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@prisma/client": "^6.2.1",
+    "@types/js-yaml": "^4.0.9",
+    "@types/marked": "^6.0.0",
+    "@types/node": "^22.10.10",
+    "chalk": "^5.4.1",
+    "gray-matter": "^4.0.3",
+    "js-yaml": "^4.1.0",
+    "marked": "^15.0.6",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.3"
+  }
+}

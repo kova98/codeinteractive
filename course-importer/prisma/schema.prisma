@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model TutorialStep {
+  id           Int      @id @default(autoincrement())
+  tutorialId   String
+  chapter      Int
+  part         Int
+  label        String
+  canRun       Boolean  @default(false)
+  openFile     String
+  testProject  String   @default("")
+  checks       Json     @db.JsonB @default("[]")
+  markdown     String   @db.Text
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([tutorialId, chapter, part])
+} 
