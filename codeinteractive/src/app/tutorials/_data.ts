@@ -136,7 +136,7 @@ export const tutorialSections: TutorialSection[] = [
         type: 'tutorial',
         level: 'Intermediate',
         description: 'Master the art of writing effective unit tests',
-        href: '/tutorials/unit-testing',
+        href: '/tutorials/dotnet-unit-testing',
         chapters: [
           { title: 'Introduction', duration: 45 },
           { title: 'Mocking dependencies', duration: 60 },

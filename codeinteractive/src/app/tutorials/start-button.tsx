@@ -29,10 +29,8 @@ export default function StartButton({ tutorialId }: StartButtonProps) {
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubscribed, setIsSubscribed] = useState(false);
-  let tutorialUrl = '/tutorials/' + tutorialId;
-  if (tutorialId === 'dotnet-unit-testing') {
-    tutorialUrl = '/tutorials/unit-testing';
-  }
+  let tutorialUrl = '/tutorial/' + tutorialId;
+
   useEffect(() => {
     async function loadUser() {
       const supabase = await createClient();
@@ -49,7 +47,7 @@ export default function StartButton({ tutorialId }: StartButtonProps) {
   }, []);
 
   const handleClick = (e: React.MouseEvent) => {
-    if (tutorialId !== 'dotnet-unit-testing') {
+    if (tutorialId !== 'dotnet-unit-testing' && tutorialId !== 'dotnet-csharp-basics') {
       e.preventDefault();
       setDialogOpen(true);
       return;
@@ -85,9 +83,6 @@ export default function StartButton({ tutorialId }: StartButtonProps) {
   }
 
   let finalTutorialUrl = tutorialUrl;
-  if (tutorialId === 'dotnet-unit-testing') {
-    finalTutorialUrl = '/tutorials/testing-in-dotnet';
-  }
 
   return (
     <>

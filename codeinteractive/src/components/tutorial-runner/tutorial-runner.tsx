@@ -14,7 +14,6 @@ import { useToast } from '@/hooks/use-toast';
 import Fireworks from 'react-canvas-confetti/dist/presets/fireworks';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
-import ContentSkeleton from '@/components/tutorial-runner/content-skeleton';
 
 interface TutorialRunnerProps {
   tutorial: string;
@@ -27,7 +26,6 @@ export default function TutorialRunner({ tutorial, steps, chapters, user, codeSe
   const urlParams = useSearchParams();
   const chapterNum = parseInt(urlParams.get('chapter') ?? '1');
   const partNum = parseInt(urlParams.get('part') ?? '1');
-
   const firstPart = (chapter: Chapter) => steps.find((x) => x.chapter === chapter.value && x.part === 1);
   const selectedChapter = chapters.find((c) => c.value == chapterNum) ?? chapters[0];
   const selectedStep =
@@ -40,9 +38,7 @@ export default function TutorialRunner({ tutorial, steps, chapters, user, codeSe
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [canGoNext, setCanGoNext] = useState<boolean>(false);
   const [submitResponse, setSubmitResponse] = useState<SubmitTestResponse | null>();
-  const [content, setContent] = useState<string>('');
   const [nextButtonText, setNextButtonText] = useState<string>('Next Lesson');
-  const [isContentLoading, setIsContentLoading] = useState(true);
 
   const { toast } = useToast();
 
@@ -54,7 +50,7 @@ export default function TutorialRunner({ tutorial, steps, chapters, user, codeSe
     }
 
     const req: ChangeStepRequest = {
-      courseId: 'testing-in-dotnet',
+      courseId: step.tutorialId,
       courseStep: `${chapter.value}.${step.part}`,
       user: user!,
       openFile: step.openFile ?? lastOpenFile(steps.indexOf(step)),
@@ -62,7 +58,6 @@ export default function TutorialRunner({ tutorial, steps, chapters, user, codeSe
 
     setSubmitResponse(null);
     changeStep(req);
-    renderStep();
 
     // change the current uri to include the chapter and part
     if (typeof window !== 'undefined') {
@@ -87,10 +82,6 @@ export default function TutorialRunner({ tutorial, steps, chapters, user, codeSe
     const nextChapterTitle = `Chapter ${nextChapter?.value}: ${nextChapter?.label}`;
     setNextButtonText(nextChapter ? nextChapterTitle : 'Next Chapter');
   }, [step]);
-
-  useEffect(() => {
-    renderStep();
-  }, [step, chapter]);
 
   function lastOpenFile(startIndex: number): string {
     const previousParts = steps.slice(0, startIndex).reverse();
@@ -117,7 +108,7 @@ export default function TutorialRunner({ tutorial, steps, chapters, user, codeSe
     const request: SubmitTestRequest = {
       part: step.part,
       chapter: step.chapter,
-      courseId: 'testing-in-dotnet',
+      courseId: step.tutorialId,
     };
 
     try {
@@ -171,17 +162,6 @@ export default function TutorialRunner({ tutorial, steps, chapters, user, codeSe
     setSubmitResponse(null);
   };
 
-  const renderStep = async () => {
-    setIsContentLoading(true);
-    try {
-      const res = await fetch(`/api/content?tutorial=${tutorial}&chapter=${chapter.value}&part=${step.part}`);
-      const markdown = await res.text();
-      setContent(markdown);
-    } finally {
-      setIsContentLoading(false);
-    }
-  };
-
   return (
     <div className={`h-[calc(100vh-3.5rem)] px-6`}>
       <ResizablePanelGroup direction="horizontal" className={'pt-4'}>
@@ -195,7 +175,7 @@ export default function TutorialRunner({ tutorial, steps, chapters, user, codeSe
             selectedPart={step}
           />
           <div className="flex-grow overflow-y-auto pr-5 pb-16 no-scrollbar">
-            {isContentLoading ? <ContentSkeleton /> : <MarkdownRenderer markdown={content} />}
+            <MarkdownRenderer markdown={step.markdown} />
           </div>
         </ResizablePanel>
         <ResizableHandle className={'border-0'} withHandle />

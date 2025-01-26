@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { EditorNavbar } from '@/app/tutorials/editor-navbar';
+import { EditorNavbar } from '@/app/tutorial/editor-navbar';
 import React from 'react';
 
 export default function FeedbackForm() {

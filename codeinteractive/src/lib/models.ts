@@ -20,6 +20,8 @@ export interface Step {
   openFile: string;
   testProject: string;
   checks: Check[];
+  markdown: string;
+  tutorialId: string;
 }
 
 export interface Chapter {

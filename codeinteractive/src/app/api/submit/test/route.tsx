@@ -1,29 +1,40 @@
+import { PrismaClient } from '@prisma/client';
 import { getDriverUrl } from '@/lib/api-provider';
 import { createClient } from '@/utils/supabase/server';
-import { parts } from '@/app/tutorials/testing-in-dotnet/_steps/metadata';
 import { NextResponse } from 'next/server';
 import { getUsername } from '@/lib/utils';
+import { Step } from '@/lib/models';
 
 export async function POST(req: Request) {
+  const prisma = new PrismaClient();
   const requestJson = await req.json();
-
   const part = parseInt(requestJson['part']);
   const chapter = parseInt(requestJson['chapter']);
   const courseId = requestJson['courseId'];
 
-  const partObj = parts.find((p) => p.chapter === chapter && p.part === part);
-  const checks = partObj?.checks ?? [];
-  const testProject = partObj?.testProject ?? '';
+  // Fetch the specific step from database
+  const step = (await prisma.tutorialStep.findUnique({
+    where: {
+      tutorialId_chapter_part: {
+        tutorialId: courseId,
+        chapter: chapter,
+        part: part,
+      },
+    },
+  })) as Step;
 
   const client = await createClient();
   const { data } = await client.auth.getUser();
   const username = getUsername(data.user);
+
   const request = {
     user: username,
     courseId: courseId,
-    checks: checks,
-    testProject: testProject,
+    checks: step?.checks ?? [],
+    testProject: step?.testProject ?? '',
   };
+
+  console.log(request);
 
   const url = getDriverUrl(username);
 
@@ -37,7 +48,6 @@ export async function POST(req: Request) {
     return NextResponse.json(json);
   } catch (err) {
     console.error('POST submit/test:', err);
-    // return response
-    return { failedChecks: [], testOutput: {} };
+    return NextResponse.json({ failedChecks: [], testOutput: {} });
   }
 }

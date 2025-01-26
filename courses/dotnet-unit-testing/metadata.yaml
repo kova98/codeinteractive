@@ -55,7 +55,7 @@ steps:
     openFile: Cars.Test/CarServiceTests.cs
     testProject: Cars.Test/Cars.Test.csproj
     checks:
-      - type: test_passes
+      - type: TestPasses
 
   - id: 6
     chapter: 1
@@ -65,7 +65,7 @@ steps:
     openFile: Cars/CarService.cs
     testProject: Cars.Test/Cars.Test.csproj
     checks:
-      - type: output_contains
+      - type: OutputContains
         value: "Cars\\.Test\\.CarServiceTests\\.GetModels_Ford_ReturnsMustang \\[FAIL\\]"
         message: "Expected GetModels_Ford_ReturnsMustang to fail. Did you forget to modify the GetModels method?"
 
@@ -86,7 +86,7 @@ steps:
     openFile: Shop.Tests/ProductServiceTests.cs
     testProject: Shop.Tests/Shop.Tests.csproj
     checks:
-      - type: test_passes
+      - type: TestPasses
 
   - id: 9
     chapter: 2
@@ -96,16 +96,16 @@ steps:
     openFile: Shop.Tests/ProductServiceTests.cs
     testProject: Shop.Tests/Shop.Tests.csproj
     checks:
-      - type: test_passes
-      - type: file_contains
+      - type: TestPasses
+      - type: FileContains
         value: "private readonly ProductService _productService;"
         message: "Refactor the code as described before submitting. "
         file: Shop.Tests/ProductServiceTests.cs
-      - type: file_contains
+      - type: FileContains
         value: "private readonly IProductRepository _productRepo;"
         message: "Refactor the code as described before submitting. "
         file: Shop.Tests/ProductServiceTests.cs
-      - type: file_contains
+      - type: FileContains
         value: "public ProductServiceTests()"
         message: "Refactor the code as described before submitting. "
         file: Shop.Tests/ProductServiceTests.cs
@@ -118,7 +118,7 @@ steps:
     openFile: Shop.Tests/ProductServiceTests.cs
     testProject: Shop.Tests/Shop.Tests.csproj
     checks:
-      - type: test_passes
+      - type: TestPasses
 
   - id: 11
     chapter: 2
@@ -128,8 +128,8 @@ steps:
     openFile: Shop.Tests/ProductServiceTests.cs
     testProject: Shop.Tests/Shop.Tests.csproj
     checks:
-      - type: test_passes
-      - type: file_contains
+      - type: TestPasses
+      - type: FileContains
         value: "public async Task ProcessOrder_Success_CallsProductUpdated()"
         message: "Add the test before submitting."
         file: Shop.Tests/ProductServiceTests.cs
@@ -142,7 +142,7 @@ steps:
     openFile: Shop.Tests/ProductServiceTests.cs
     testProject: Shop.Tests/Shop.Tests.csproj
     checks:
-      - type: test_passes
+      - type: TestPasses
 
   - id: 13
     chapter: 3
@@ -161,14 +161,14 @@ steps:
     openFile: Cars.Test/CarServiceTests.cs
     testProject: Cars.Test/Cars.Test.csproj
     checks:
-      - type: test_passes
-      - type: file_contains
+      - type: TestPasses
+      - type: FileContains
         file: Cars.Test/CarServiceTests.cs
-        value: '(\[InlineData\("Mercedes")'
+        value: "(\\[InlineData\\(\"Mercedes\")"
         message: "Add the InlineData attribute for Mercedes."
-      - type: file_contains
+      - type: FileContains
         file: Cars.Test/CarServiceTests.cs
-        value: '(\[InlineData\("BMW")'
+        value: "(\\[InlineData\\(\"BMW\")"
         message: "Add the InlineData attribute for BMW."
 
   - id: 15
@@ -179,10 +179,10 @@ steps:
     openFile: Cars.Test/CarServiceTests.cs
     testProject: Cars.Test/Cars.Test.csproj
     checks:
-      - type: test_passes
-      - type: file_contains
+      - type: TestPasses
+      - type: FileContains
         file: Cars.Test/CarServiceTests.cs
-        value: "(\[MemberData)"
+        value: "(\\[MemberData)"
         message: "Add the MemberData attribute as shown in the example."
 
   - id: 16
@@ -193,10 +193,10 @@ steps:
     openFile: Cars.Test/CarServiceTests.cs
     testProject: Cars.Test/Cars.Test.csproj
     checks:
-      - type: test_passes
-      - type: file_contains
+      - type: TestPasses
+      - type: FileContains
         file: Cars.Test/CarServiceTests.cs
-        value: "(\[ClassData)"
+        value: "(\\[ClassData)"
         message: "Add the ClassData attribute as shown in the example."
 
   - id: 17
@@ -216,7 +216,7 @@ steps:
     openFile: Cars/CarService.cs
     testProject: Cars.Test/Cars.Test.csproj
     checks:
-      - type: test_passes
+      - type: TestPasses
 
   - id: 19
     chapter: 4
@@ -226,7 +226,7 @@ steps:
     openFile: Cars/CarService.cs
     testProject: Cars.Test/Cars.Test.csproj
     checks:
-      - type: test_passes
+      - type: TestPasses
 
   - id: 20
     chapter: 4
@@ -236,7 +236,7 @@ steps:
     openFile: Cars/CarService.cs
     testProject: Cars.Test/Cars.Test.csproj
     checks:
-      - type: test_passes
+      - type: TestPasses
 
   - id: 21
     chapter: 5
@@ -263,4 +263,4 @@ steps:
     canRun: false
     openFile: Shop.Tests/ProductServiceTests.cs
     testProject: ""
-    checks: [] 
+    checks: []

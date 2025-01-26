@@ -1,4 +1,4 @@
-import { EditorNavbar } from '@/app/tutorials/editor-navbar';
+import { EditorNavbar } from '@/app/tutorial/editor-navbar';
 import AnonAuth from '@/components/anon-auth';
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
