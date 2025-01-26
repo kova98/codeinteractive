@@ -47,7 +47,9 @@ export default function StartButton({ tutorialId }: StartButtonProps) {
   }, []);
 
   const handleClick = (e: React.MouseEvent) => {
-    if (tutorialId !== 'dotnet-unit-testing' && tutorialId !== 'dotnet-csharp-basics') {
+    // TODO: add back once ready
+    // if (tutorialId !== 'dotnet-unit-testing' && tutorialId !== 'dotnet-csharp-basics') {
+    if (tutorialId !== 'dotnet-unit-testing') {
       e.preventDefault();
       setDialogOpen(true);
       return;
