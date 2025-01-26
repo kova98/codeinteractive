@@ -5,30 +5,10 @@ import chalk from "chalk";
 import yaml from "js-yaml";
 import { fileURLToPath } from "url";
 import { dirname } from "path";
+import { Chapter, Step, CourseMetadata } from "./types";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-
-interface Chapter {
-  value: number;
-  label: string;
-}
-
-interface Step {
-  id: number;
-  chapter: number;
-  part: number;
-  label: string;
-  canRun: boolean;
-  openFile: string;
-  testProject: string;
-  checks: any[];
-}
-
-interface CourseMetadata {
-  chapters: Chapter[];
-  steps: Step[];
-}
 
 const prisma = new PrismaClient();
 
@@ -43,7 +23,7 @@ async function loadMetadata(course: string): Promise<CourseMetadata> {
   }
 }
 
-async function importCourses() {
+async function importContent() {
   try {
     const coursesDir = path.join(process.cwd(), "..", "courses");
     const courses = await fs.readdir(coursesDir);
@@ -184,4 +164,4 @@ if (courseArg) {
   console.log(chalk.blue(`Importing single course: ${courseName}`));
 }
 
-importCourses();
+importContent();
