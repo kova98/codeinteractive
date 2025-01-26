@@ -25,8 +25,8 @@ export interface Step {
 }
 
 export interface Chapter {
-  value: number;
-  label: string;
+  number: number;
+  title: string;
 }
 
 export type Tutorial = {

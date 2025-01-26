@@ -34,8 +34,6 @@ export async function POST(req: Request) {
     testProject: step?.testProject ?? '',
   };
 
-  console.log(request);
-
   const url = getDriverUrl(username);
 
   try {

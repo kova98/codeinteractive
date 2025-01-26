@@ -49,6 +49,8 @@ async function importCourses() {
     const courses = await fs.readdir(coursesDir);
     let totalSteps = 0;
     let processedSteps = 0;
+    let totalChapters = 0;
+    let processedChapters = 0;
     let errors = 0;
 
     // Process each course
@@ -56,10 +58,42 @@ async function importCourses() {
       try {
         const metadata = await loadMetadata(course);
         totalSteps += metadata.steps.length;
+        totalChapters += metadata.chapters.length;
 
         console.log(chalk.blue(`Processing course: ${course}`));
-        console.log(chalk.blue(`Found ${metadata.steps.length} steps`));
+        console.log(chalk.blue(`Found ${metadata.chapters.length} chapters and ${metadata.steps.length} steps`));
 
+        // Process chapters first
+        for (const chapter of metadata.chapters) {
+          try {
+            await prisma.tutorialChapter.upsert({
+              where: {
+                tutorialId_number: {
+                  tutorialId: course,
+                  number: chapter.value,
+                },
+              },
+              create: {
+                tutorialId: course,
+                number: chapter.value,
+                title: chapter.label,
+              },
+              update: {
+                title: chapter.label,
+              },
+            });
+
+            processedChapters++;
+            console.log(
+              chalk.green(`✓ Processed ${course} - Chapter ${chapter.value}`, `(${processedChapters}/${totalChapters})`)
+            );
+          } catch (err) {
+            errors++;
+            console.error(chalk.red(`Error processing chapter ${chapter.value} in ${course}:`, err));
+          }
+        }
+
+        // Then process steps
         for (const step of metadata.steps) {
           try {
             const contentPath = path.join(coursesDir, course, "content", `${step.chapter}.${step.part}.md`);
@@ -71,7 +105,6 @@ async function importCourses() {
               console.warn(chalk.yellow(`⚠ No content file found for ${course} Step ${step.chapter}.${step.part}`));
             }
 
-            // Create or update the tutorial step
             await prisma.tutorialStep.upsert({
               where: {
                 tutorialId_chapter_part: {
@@ -119,9 +152,10 @@ async function importCourses() {
     }
 
     console.log(chalk.blue("\nImport Summary:"));
+    console.log(chalk.green(`Successfully processed: ${processedChapters} chapters`));
     console.log(chalk.green(`Successfully processed: ${processedSteps} steps`));
     if (errors > 0) {
-      console.log(chalk.red(`Errors encountered: ${errors} steps`));
+      console.log(chalk.red(`Errors encountered: ${errors} items`));
     }
   } catch (err) {
     console.error(chalk.red("Failed to import courses:", err));

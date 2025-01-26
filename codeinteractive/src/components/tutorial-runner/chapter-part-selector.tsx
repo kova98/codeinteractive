@@ -36,10 +36,10 @@ export function ChapterPartSelector({
   allSteps,
   selectedPart,
 }: ChapterSelectorProps) {
-  const [steps, setSteps] = React.useState<Step[]>(allSteps.filter((p) => p.chapter === selectedChapter.value));
+  const [steps, setSteps] = React.useState<Step[]>(allSteps.filter((p) => p.chapter === selectedChapter.number));
 
   React.useEffect(() => {
-    setSteps(allSteps.filter((p) => p.chapter === selectedChapter.value));
+    setSteps(allSteps.filter((p) => p.chapter === selectedChapter.number));
   }, [selectedChapter, allSteps]);
 
   return (
@@ -49,19 +49,19 @@ export function ChapterPartSelector({
         <BreadcrumbItem>
           <DropdownMenu>
             <DropdownMenuTrigger className="flex items-center gap-1">
-              {selectedChapter.label}
+              {selectedChapter.title}
               <ChevronDown />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start">
               {chapters.map((chapter) => (
                 <DropdownMenuItem
-                  key={chapter.value}
+                  key={chapter.number}
                   onClick={() => {
                     setChapter(chapter);
-                    setStep(allSteps.find((p) => p.chapter === chapter.value && p.part === 1) ?? allSteps[0]);
+                    setStep(allSteps.find((p) => p.chapter === chapter.number && p.part === 1) ?? allSteps[0]);
                   }}
                 >
-                  {chapter.value}. {chapter.label}
+                  {chapter.number}. {chapter.title}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>

@@ -26,10 +26,10 @@ export default function TutorialRunner({ tutorial, steps, chapters, user, codeSe
   const urlParams = useSearchParams();
   const chapterNum = parseInt(urlParams.get('chapter') ?? '1');
   const partNum = parseInt(urlParams.get('part') ?? '1');
-  const firstPart = (chapter: Chapter) => steps.find((x) => x.chapter === chapter.value && x.part === 1);
-  const selectedChapter = chapters.find((c) => c.value == chapterNum) ?? chapters[0];
+  const firstPart = (chapter: Chapter) => steps.find((x) => x.chapter === chapter.number && x.part === 1);
+  const selectedChapter = chapters.find((c) => c.number == chapterNum) ?? chapters[0];
   const selectedStep =
-    steps.find((p) => p.chapter == selectedChapter.value && p.part == partNum) ??
+    steps.find((p) => p.chapter == selectedChapter.number && p.part == partNum) ??
     firstPart(selectedChapter) ??
     steps[0];
 
@@ -51,7 +51,7 @@ export default function TutorialRunner({ tutorial, steps, chapters, user, codeSe
 
     const req: ChangeStepRequest = {
       courseId: step.tutorialId,
-      courseStep: `${chapter.value}.${step.part}`,
+      courseStep: `${chapter.number}.${step.part}`,
       user: user!,
       openFile: step.openFile ?? lastOpenFile(steps.indexOf(step)),
     };
@@ -72,14 +72,14 @@ export default function TutorialRunner({ tutorial, steps, chapters, user, codeSe
       return;
     }
 
-    const isLastChapter = chapter.value === chapters.length;
+    const isLastChapter = chapter.number === chapters.length;
     if (isLastChapter) {
       setNextButtonText('Finish');
       return;
     }
 
-    const nextChapter = chapters.find((c) => c.value === chapter.value + 1);
-    const nextChapterTitle = `Chapter ${nextChapter?.value}: ${nextChapter?.label}`;
+    const nextChapter = chapters.find((c) => c.number === chapter.number + 1);
+    const nextChapterTitle = `Chapter ${nextChapter?.number}: ${nextChapter?.title}`;
     setNextButtonText(nextChapter ? nextChapterTitle : 'Next Chapter');
   }, [step]);
 
@@ -146,13 +146,13 @@ export default function TutorialRunner({ tutorial, steps, chapters, user, codeSe
   const goToNextStep = () => {
     const nextStep = steps.find((x) => x.chapter === step.chapter && x.part === step.part + 1);
     if (!nextStep) {
-      const nextChapter = chapters.find((x) => x.value === chapter.value + 1);
+      const nextChapter = chapters.find((x) => x.number === chapter.number + 1);
       if (!nextChapter) {
         return;
       }
 
       setChapter(nextChapter);
-      const nextStep = steps.find((x) => x.chapter === nextChapter.value && x.part === 1);
+      const nextStep = steps.find((x) => x.chapter === nextChapter.number && x.part === 1);
       setStep(nextStep ?? step);
 
       return;

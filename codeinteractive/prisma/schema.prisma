@@ -21,6 +21,17 @@ model Feedback {
   createdAt DateTime @default(now())
 }
 
+model TutorialChapter {
+  id         Int      @id @default(autoincrement())
+  tutorialId String
+  number     Int
+  title      String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([tutorialId, number])
+}
+
 model TutorialStep {
   id           Int      @id @default(autoincrement())
   tutorialId   String

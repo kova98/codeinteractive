@@ -5,6 +5,7 @@ import { createClient } from '@/utils/supabase/server';
 import { getApiUrl, initCourse, start } from '@/lib/api-provider';
 import { getUsername } from '@/lib/utils';
 import { PrismaClient } from '@prisma/client';
+import { notFound } from 'next/navigation';
 
 interface PageProps {
   params: {
@@ -13,39 +14,50 @@ interface PageProps {
 }
 
 export default async function TutorialPage({ params }: PageProps) {
-  // Get user data and setup
   const prisma = new PrismaClient();
-  const client = await createClient();
-  const { data } = await client.auth.getUser();
-  const username = getUsername(data.user);
-  const codeServerUrl = `${getApiUrl(username)}/?folder=/tmp/${username}/${params.id}`;
 
-  // Initialize the course
-  await start({ courseId: params.id, userId: username });
-  await initCourse({ user: username, course: params.id });
+  try {
+    // Get user data and setup
+    const client = await createClient();
+    const { data } = await client.auth.getUser();
+    const username = getUsername(data.user);
+    const codeServerUrl = `${getApiUrl(username)}/?folder=/tmp/${username}/${params.id}`;
 
-  const steps = (await prisma.tutorialStep.findMany({
-    where: {
-      tutorialId: params.id,
-    },
-    orderBy: [{ chapter: 'asc' }, { part: 'asc' }],
-  })) as Step[];
+    // Initialize the course
+    await start({ courseId: params.id, userId: username });
+    await initCourse({ user: username, course: params.id });
+    // Fetch steps and chapters in parallel
+    const [steps, chapters] = await Promise.all([
+      prisma.tutorialStep.findMany({
+        where: { tutorialId: params.id },
+        orderBy: [{ chapter: 'asc' }, { part: 'asc' }],
+      }) as Promise<Step[]>,
 
-  // Extract unique chapters from steps
-  const chapters = Array.from(new Set(steps.map((step) => step.chapter)))
-    .map((chapterNum) => ({
-      value: chapterNum as number,
-      label: steps.find((s) => s.chapter === chapterNum)?.label as string,
-    }))
-    .sort((a, b) => a.value - b.value);
+      prisma.tutorialChapter.findMany({
+        where: { tutorialId: params.id },
+        orderBy: { number: 'asc' },
+      }),
+    ]);
+    if (steps.length === 0 || chapters.length === 0) {
+      notFound();
+    }
 
-  return (
-    <TutorialRunner
-      tutorial={params.id}
-      steps={steps}
-      chapters={chapters}
-      user={username}
-      codeServerUrl={codeServerUrl}
-    />
-  );
+    // Map chapters to the expected format
+    const mappedChapters = chapters.map((chapter) => ({
+      number: chapter.number,
+      title: chapter.title,
+    }));
+
+    return (
+      <TutorialRunner
+        tutorial={params.id}
+        steps={steps}
+        chapters={mappedChapters}
+        user={username}
+        codeServerUrl={codeServerUrl}
+      />
+    );
+  } finally {
+    await prisma.$disconnect();
+  }
 }
