@@ -1,0 +1,97 @@
+repo: https://github.com/kova98/course-dotnet-csharp-basics
+
+# Chapter 1: First Steps
+# The 30-Second Program (done)
+# Playing with Text (strings, basic output)
+# Numbers and Math (int, double, basic operations)
+# Your First Game (combining text and numbers)
+# 2. Chapter 2: Working with Data
+# Storing Information (variables intro)
+# Different Types of Data (common types overview)
+# Lists of Things (arrays and List<T>)
+# Building a Todo List (practical project)
+# Chapter 3: Making Decisions
+# Yes or No (if statements)
+# Multiple Choices (switch statements)
+# Repeating Actions (loops)
+# Adventure Game (combining conditions and loops)
+# Chapter 4: Building Blocks
+# Code Organization (methods)
+# Input and Output (method parameters and returns)
+# Saving Code for Later (creating libraries)
+# Calculator App (practical project)
+# Chapter 5: Complex Data
+# Custom Types (classes intro)
+# Reference vs Value (understanding memory)
+# Properties and Fields (data encapsulation)
+# RPG Character Builder (practical project)
+
+chapters:
+  - value: 1
+    label: First Steps
+  - value: 2
+    label: Working with Data
+  - value: 3
+    label: Making Decisions
+  - value: 4
+    label: Building Blocks
+  - value: 5
+    label: Complex Data
+
+steps:
+  - id: 1
+    chapter: 1
+    part: 1
+    label: The 30-Second Program
+    canRun: true
+    openFile: Program.cs
+    checks:
+      - type: OutputContains
+        value: "Hello, Universe!"
+        message: "Make your program say Hello, Universe!"
+
+  - id: 2
+    chapter: 1
+    part: 2
+    label: Getting Input
+    canRun: true
+    openFile: Program.cs
+    checks:
+      - type: FileContains
+        value: "Console.ReadLine"
+        message: "Get input from the user"
+        file: Program.cs
+      - type: OutputContains
+        value: "favorite programming language"
+        message: "Ask about their favorite programming language"
+      - type: FileContains
+        value: 'Console.WriteLine($"'
+        message: "Use string interpolation to include their answer in your response"
+        file: Program.cs
+      - type: OutputContains
+        value: "is"
+        message: "Respond with a message about their chosen language"
+
+  - id: 3
+    chapter: 1
+    part: 3
+    label: Types
+    canRun: true
+    openFile: Program.cs
+    checks:
+      - type: FileContains
+        value: "int number"
+        message: "Change the number variable type from var to int"
+        file: Program.cs
+
+  - id: 4
+    chapter: 1
+    part: 4
+    label: Type Conversion
+    canRun: true
+    openFile: Program.cs
+    testProject: HelloWorld/HelloWorld.csproj
+    checks:
+      - type: FileContains
+        value: "int.Parse"
+        message: "Use int.Parse to convert the input string to an int"
