@@ -3,8 +3,7 @@ import * as path from "path";
 import chalk from "chalk";
 import yaml from "js-yaml";
 import { CleanOptions, simpleGit } from "simple-git";
-import { CourseMetadata, Step } from "./types";
-
+import type { CourseMetadata, Step } from "./types";
 async function loadMetadata(course: string): Promise<CourseMetadata> {
   try {
     const metadataPath = path.join(process.cwd(), "..", "courses", course, "metadata.yaml");
@@ -108,6 +107,9 @@ async function importCode(specificCourse?: string) {
     const availableCourses = (await fs.readdir(coursesDir, { withFileTypes: true }))
       .filter((dirent) => dirent.isDirectory())
       .map((dirent) => dirent.name);
+
+    // let's not fuck up the old course
+    availableCourses.splice(availableCourses.indexOf("dotnet-unit-testing"), 1);
 
     // If specific course is provided, verify it exists BEFORE proceeding
     if (specificCourse) {
