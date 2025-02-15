@@ -13,42 +13,15 @@ import (
 	"strings"
 )
 
-type Check struct {
-	Type    string `json:"type"`
-	Value   string `json:"value,omitempty"`
-	Message string `json:"message,omitempty"`
-	File    string `json:"file,omitempty"`
-}
-
-type SubmitTestRequest struct {
-	User        string  `json:"user"`
-	CourseID    string  `json:"courseId"`
-	TestProject string  `json:"testProject"`
-	Checks      []Check `json:"checks"`
-}
-
-type FailedTest struct {
-	Name       string `json:"name"`
-	Message    string `json:"message"`
-	StackTrace string `json:"stackTrace"`
-}
-
-type SubmitTestResponse struct {
-	Success      bool         `json:"success"`
-	Errors       []string     `json:"errors,omitempty"`
-	FailedChecks []Check      `json:"failedChecks,omitempty"`
-	FailedTests  []FailedTest `json:"failedTests,omitempty"`
-}
-
 func SubmitTestHandler(w http.ResponseWriter, r *http.Request) {
-	var req SubmitTestRequest
+	var req models.SubmitTestRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		util.BadRequest(w, "Invalid request body")
 		return
 	}
 
 	dirPath := util.GetCoursePath(req.User, req.CourseID)
-	response := SubmitTestResponse{}
+	response := models.SubmitTestResponse{}
 
 	// Do FileContains checks before running any tests
 	for _, check := range req.Checks {
@@ -123,7 +96,7 @@ func SubmitTestHandler(w http.ResponseWriter, r *http.Request) {
 	// Check if any tests failed
 	for _, result := range testRun.Results.UnitTestResult {
 		if result.Outcome != "Passed" {
-			response.FailedTests = append(response.FailedTests, FailedTest{
+			response.FailedTests = append(response.FailedTests, models.FailedTest{
 				Name:       result.TestName,
 				Message:    result.Output.ErrorInfo.Message,
 				StackTrace: result.Output.ErrorInfo.StackTrace,

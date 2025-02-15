@@ -14,6 +14,7 @@ import (
 func main() {
 	mux := http.NewServeMux()
 	mux.Handle("/submit/test", http.HandlerFunc(handlers.SubmitTestHandler))
+	mux.Handle("/submit/run", http.HandlerFunc(handlers.SubmitRunHandler))
 
 	// TODO: Remove CORS. This should be called from the backend, not exposed to the browser
 	mux.Handle("/run-cmd", CORS(http.HandlerFunc(runCmdHandler)))
@@ -91,7 +92,7 @@ func initializeCourseDir(user, course string) {
 	}
 
 	token := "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"
-	url := fmt.Sprintf("https://%s@github.com/kova98/course-testing-in-dotnet.git", token)
+	url := fmt.Sprintf("https://%s@github.com/kova98/course-%s.git", token, course)
 
 	// clone the repo
 	cmd = exec.Command("git", "clone", "-v", url, dirPath)
@@ -111,12 +112,16 @@ func initializeCourseDir(user, course string) {
 		log.Printf("Failed to fetch: %s\n%s", err, out)
 	}
 
+	if course != "dotnet-unit-testing" {
+		return
+	}
+
 	// download dependencies right away to make running tests faster
 	go func() {
 		log.Println("Restoring...")
 		out, err := util.ExecuteCmd([]string{"dotnet", "restore"}, dirPath)
 		if err != nil {
-		    log.Printf("Failed to restore: %s\n%s", err, out)
+			log.Printf("Failed to restore: %s\n%s", err, out)
 		}
 	}()
 }
