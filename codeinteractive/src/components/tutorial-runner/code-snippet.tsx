@@ -23,7 +23,7 @@ export const CodeSnippet: React.FC<CodeSnippetProps> = ({ code, language = 'csha
 
   return (
     <div className="relative my-5">
-      <Button variant={'secondary'} size="sm" onClick={copyToClipboard} className="absolute top-2 right-2">
+      <Button variant={'ghost'} size="sm" onClick={copyToClipboard} className="absolute top-2 right-2 text-white ">
         {copied ? <Check className="h-4 w-4" /> : <Clipboard className="h-4 w-4" />}
       </Button>
       <SyntaxHighlighter className="rounded-lg" language={language} style={vs2015}>
