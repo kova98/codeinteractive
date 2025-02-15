@@ -23,5 +23,6 @@
   "workbench.layoutControl.enabled": false,
   "window.commandCenter": false,
   "workbench.startupEditor": "none",
-  "timeline.excludeSources": ["*"]
+  "timeline.excludeSources": ["*"],
+  "workbench.action.terminal.new": true
 }
