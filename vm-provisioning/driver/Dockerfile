@@ -23,6 +23,9 @@ COPY code-server-config.yaml /root/.config/code-server/config.yaml
 
 COPY --from=build /app/codeint .
 
+# Set terminal prompt
+RUN echo "export PS1='\\$ '" >> /root/.bashrc
+
 EXPOSE 8080
 EXPOSE 8081
 
