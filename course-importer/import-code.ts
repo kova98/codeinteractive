@@ -2,7 +2,7 @@ import * as fs from "fs/promises";
 import * as path from "path";
 import chalk from "chalk";
 import yaml from "js-yaml";
-import { simpleGit } from "simple-git";
+import { CleanOptions, simpleGit } from "simple-git";
 import { CourseMetadata, Step } from "./types";
 
 async function loadMetadata(course: string): Promise<CourseMetadata> {
@@ -68,11 +68,24 @@ async function pushBranch(coursePath: string, step: Step, repo: string) {
       }
     }
 
+    // Copy .gitignore from the course root if it exists
+    const courseGitignorePath = path.join(coursePath, ".gitignore");
+    const hasGitignore = await fs
+      .access(courseGitignorePath)
+      .then(() => true)
+      .catch(() => false);
+
+    if (hasGitignore) {
+      await fs.copyFile(courseGitignorePath, path.join(repoPath, ".gitignore"));
+    }
+
     // Copy code from step directory to repo
     await fs.cp(stepPath, repoPath, { recursive: true });
 
-    // Add all changes
+    // Add all changes, respecting .gitignore
     await repoGit.add(".");
+
+    await repoGit.clean(CleanOptions.FORCE);
 
     // Commit changes
     await repoGit.commit(`Update step ${step.chapter}.${step.part} code`);
@@ -110,6 +123,7 @@ async function importCode(specificCourse?: string) {
     // Process all courses if no specific course provided
     console.log(chalk.blue(`Processing all courses`));
     for (const course of availableCourses) {
+      console.log(chalk.blue(`Processing course: ${course}`));
       await processCourse(coursesDir, course);
     }
   } catch (err) {
