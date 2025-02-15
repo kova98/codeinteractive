@@ -3,12 +3,11 @@ import * as fs from "fs/promises";
 import * as path from "path";
 import chalk from "chalk";
 import yaml from "js-yaml";
-import { fileURLToPath } from "url";
-import { dirname } from "path";
-import { Chapter, Step, CourseMetadata } from "./types";
+import type { CourseMetadata } from "./types";
+import dotenv from "dotenv";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+// Load .env file
+dotenv.config();
 
 const prisma = new PrismaClient();
 
@@ -19,7 +18,7 @@ async function loadMetadata(course: string): Promise<CourseMetadata> {
     return yaml.load(metadataContent) as CourseMetadata;
   } catch (err) {
     console.error(chalk.red(`Error loading metadata for ${course}:`, err));
-    return { chapters: [], steps: [] };
+    return { chapters: [], steps: [], repo: "" };
   }
 }
 
@@ -32,6 +31,9 @@ async function importContent() {
     let totalChapters = 0;
     let processedChapters = 0;
     let errors = 0;
+
+    // let's not fuck up the old course
+    courses.splice(courses.indexOf("dotnet-unit-testing"), 1);
 
     // Process each course
     for (const course of courses) {
@@ -163,5 +165,7 @@ if (courseArg) {
   const courseName = courseArg.split("=")[1];
   console.log(chalk.blue(`Importing single course: ${courseName}`));
 }
+
+console.log("running");
 
 importContent();
