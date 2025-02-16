@@ -8,4 +8,7 @@ mv ~/.local/lib/code-server-$VERSION-linux-amd64 ~/.local/lib/code-server-$VERSI
 ln -s ~/.local/lib/code-server-$VERSION/bin/code-server /usr/bin/code-server
 
 ## Install c# extension
-code-server --install-extension  muhammad-sammy.csharp@2.55.28
+## No longer necessary. We do it manually on the host 
+
+#code-server --install-extension  muhammad-sammy.csharp@2.55.28
+#code-server --install-extension  fabiospampinato.vscode-terminals@1.15.0

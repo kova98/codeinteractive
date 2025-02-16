@@ -78,6 +78,17 @@ async function pushBranch(coursePath: string, step: Step, repo: string) {
       await fs.copyFile(courseGitignorePath, path.join(repoPath, ".gitignore"));
     }
 
+    // Copy vscode directory from the course root and rename it to .vscode
+    const courseVscodePath = path.join(coursePath, "vscode");
+    const hasVscode = await fs
+      .access(courseVscodePath)
+      .then(() => true)
+      .catch(() => false);
+
+    if (hasVscode) {
+      await fs.cp(courseVscodePath, path.join(repoPath, ".vscode"), { recursive: true });
+    }
+
     // Copy code from step directory to repo
     await fs.cp(stepPath, repoPath, { recursive: true });
 

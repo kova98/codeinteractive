@@ -9,14 +9,14 @@
   "explorer.decorations.colors": false,
   "explorer.decorations.badges": false,
   "security.workspace.trust.enabled": false,
-  "explorer.openEditors.visible": 0,
   "workbench.sideBar.location": "left",
   "files.exclude": {
     "**/bin": true,
     "**/obj": true,
     "**/*.sln": true,
     ".gitignore": true,
-    "preload.csproj": true
+    "preload.csproj": true,
+    ".vscode" : true
   },
   "workbench.activityBar.location": "hidden",
   "workbench.editor.editorActionsLocation": "hidden",

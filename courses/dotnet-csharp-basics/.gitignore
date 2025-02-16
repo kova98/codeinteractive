@@ -22,7 +22,8 @@ bld/
 *.userprefs
 *.vspscc
 *.vssscc
-.vscode/
+.vscode/*
+!.vscode/terminals.json
 *_i.c
 *_p.c
 *.ncb
