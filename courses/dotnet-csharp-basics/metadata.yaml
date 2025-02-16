@@ -46,9 +46,8 @@ steps:
     canRun: true
     openFile: Program.cs
     checks:
-      - type: OutputContains
-        value: "Hello, Universe!"
-        message: "Make your program say Hello, Universe!"
+      - type: Builds
+        message: Follow the instructions to create your first C# program
 
   - id: 2
     chapter: 1
@@ -58,19 +57,18 @@ steps:
     openFile: Program.cs
     checks:
       - type: FileContains
-        value: "Console.ReadLine"
-        message: "Get input from the user"
+        value: Console\.ReadLine
+        message: Get input from the user
         file: Program.cs
       - type: OutputContains
-        value: "favorite programming language"
-        message: "Ask about their favorite programming language"
+        value: favorite programming language
+        message: Ask about their favorite programming language
       - type: FileContains
-        value: 'Console.WriteLine($"'
-        message: "Use string interpolation to include their answer in your response"
+        value: Console\.WriteLine\(\$
+        message: Use string interpolation to include their answer in your response
         file: Program.cs
-      - type: OutputContains
-        value: "is"
-        message: "Respond with a message about their chosen language"
+      - type: Builds
+        message: Make sure there are no errors
 
   - id: 3
     chapter: 1
@@ -80,8 +78,8 @@ steps:
     openFile: Program.cs
     checks:
       - type: FileContains
-        value: "int number"
-        message: "Change the number variable type from var to int"
+        value: int number
+        message: Change the number variable type from var to int
         file: Program.cs
 
   - id: 4
@@ -93,5 +91,8 @@ steps:
     testProject: HelloWorld/HelloWorld.csproj
     checks:
       - type: FileContains
-        value: "int.Parse"
-        message: "Use int.Parse to convert the input string to an int"
+        value: int\.Parse
+        message: Use int.Parse() to convert the input string to an int
+        file: Program.cs
+      - type: Builds
+        message: Make sure there are no errors
