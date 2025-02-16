@@ -74,6 +74,18 @@ func changeStepHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Clean the directory, but dont run it on the old course (not sure how it will affect performance)
+	if req.CourseID != "dotnet-unit-testing" {
+		output, err = util.ExecuteCmds([][]string{
+			{"git", "clean", "-f"},
+		}, dirPath)
+		if err != nil {
+			http.Error(w, "Failed to execute command: "+err.Error()+"\n"+output, http.StatusInternalServerError)
+			return
+		}
+
+	}
+
 	// Return the output of the command in the response
 	w.WriteHeader(http.StatusOK)
 	w.Write([]byte(output))
