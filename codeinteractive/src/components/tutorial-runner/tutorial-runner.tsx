@@ -14,15 +14,25 @@ import { useToast } from '@/hooks/use-toast';
 import Fireworks from 'react-canvas-confetti/dist/presets/fireworks';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
+import posthog from 'posthog-js';
+import { NotifyDialog } from '@/components/notify-dialog';
 
 interface TutorialRunnerProps {
   tutorial: string;
   steps: Step[];
   chapters: Chapter[];
   user: string;
+  userEmail: string;
   codeServerUrl: string;
 }
-export default function TutorialRunner({ tutorial, steps, chapters, user, codeServerUrl }: TutorialRunnerProps) {
+export default function TutorialRunner({
+  tutorial,
+  steps,
+  chapters,
+  user,
+  userEmail,
+  codeServerUrl,
+}: TutorialRunnerProps) {
   const urlParams = useSearchParams();
   const chapterNum = parseInt(urlParams.get('chapter') ?? '1');
   const partNum = parseInt(urlParams.get('part') ?? '1');
@@ -39,6 +49,7 @@ export default function TutorialRunner({ tutorial, steps, chapters, user, codeSe
   const [canGoNext, setCanGoNext] = useState<boolean>(false);
   const [submitResponse, setSubmitResponse] = useState<SubmitTestResponse | null>();
   const [nextButtonText, setNextButtonText] = useState<string>('Next Lesson');
+  const [dialogOpen, setDialogOpen] = useState(false);
 
   const { toast } = useToast();
 
@@ -91,6 +102,14 @@ export default function TutorialRunner({ tutorial, steps, chapters, user, codeSe
       }
     }
     return '';
+  }
+
+  function comingSoon() {
+    posthog.capture('chapter1_finished', {
+      tutorialId: tutorial,
+      userEmail: userEmail,
+    });
+    setDialogOpen(true);
   }
 
   const submit = async () => {
@@ -148,12 +167,18 @@ export default function TutorialRunner({ tutorial, steps, chapters, user, codeSe
     if (!nextStep) {
       const nextChapter = chapters.find((x) => x.number === chapter.number + 1);
       if (!nextChapter) {
+        comingSoon();
         return;
       }
 
       setChapter(nextChapter);
       const nextStep = steps.find((x) => x.chapter === nextChapter.number && x.part === 1);
-      setStep(nextStep ?? step);
+      if (!nextStep) {
+        comingSoon();
+        return;
+      }
+
+      setStep(nextStep);
 
       return;
     }
@@ -218,6 +243,16 @@ export default function TutorialRunner({ tutorial, steps, chapters, user, codeSe
           />
         </ResizablePanel>
       </ResizablePanelGroup>
+      <NotifyDialog
+        setOpen={setDialogOpen}
+        open={dialogOpen}
+        userEmail={userEmail}
+        tutorialId={tutorial}
+        description="The next chapter is currently in development. Would you like to be notified when it's ready?"
+        successMessage="We'll notify you when the next chapter becomes available."
+        triggerEvent="chapter1_finished"
+        notifyEvent="chapter2_notification_requested"
+      />
     </div>
   );
 }

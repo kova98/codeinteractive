@@ -54,6 +54,7 @@ export default async function TutorialPage({ params }: PageProps) {
         steps={steps}
         chapters={mappedChapters}
         user={username}
+        userEmail={data.user?.email ?? ''}
         codeServerUrl={codeServerUrl}
       />
     );
