@@ -68,7 +68,7 @@ steps:
         message: Use string interpolation to include their answer in your response
         file: Program.cs
       - type: Builds
-        message: Make sure there are no errors
+        message: Make sure there are no errors. Run the program using `dotnet run` to see what's wrong.
 
   - id: 3
     chapter: 1
@@ -95,4 +95,4 @@ steps:
         message: Use int.Parse() to convert the input string to an int
         file: Program.cs
       - type: Builds
-        message: Make sure there are no errors
+        message: Make sure there are no errors. Run the program using `dotnet run` to see what's wrong.
