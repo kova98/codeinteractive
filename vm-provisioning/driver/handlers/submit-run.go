@@ -1,4 +1,4 @@
-﻿package handlers
+package handlers
 
 import (
 	"encoding/json"
@@ -24,6 +24,11 @@ func SubmitRunHandler(w http.ResponseWriter, r *http.Request) {
 	// Do FileContains checks before running any tests
 	for _, check := range req.Checks {
 		if check.Type == "FileContains" {
+			if check.File == "" {
+				util.BadRequest(w, "Empty file name in FileContains check")
+				return
+			}
+
 			data, err := os.ReadFile(path.Join(dirPath, check.File))
 			if err != nil {
 				log.Println("Error reading file:", err)
@@ -47,7 +52,7 @@ func SubmitRunHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// build
+	// Build
 	output, err := util.ExecuteCmds([][]string{{"dotnet", "build"}}, dirPath)
 	log.Println(err, output)
 
@@ -61,6 +66,10 @@ func SubmitRunHandler(w http.ResponseWriter, r *http.Request) {
 			response.Errors = append(response.Errors, check.Message)
 		}
 	}
+
+	// Run
+	output, err = util.ExecuteCmds([][]string{{"dotnet", "run"}}, dirPath)
+	log.Println(err, output)
 
 	// Do OutputContains checks
 	for _, check := range req.Checks {
