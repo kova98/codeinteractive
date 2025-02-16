@@ -36,8 +36,13 @@ export async function POST(req: Request) {
 
   const url = getDriverUrl(username);
 
+  let endpoint = '/submit/run';
+  if (courseId === 'dotnet-unit-testing') {
+    endpoint = '/submit/test';
+  }
+
   try {
-    const response = await fetch(`${url}/submit/test`, {
+    const response = await fetch(`${url}/${endpoint}`, {
       method: 'POST',
       body: JSON.stringify(request),
     });
