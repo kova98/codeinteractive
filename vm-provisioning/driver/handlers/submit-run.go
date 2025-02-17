@@ -52,23 +52,27 @@ func SubmitRunHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Build
-	output, err := util.ExecuteCmds([][]string{{"dotnet", "build"}}, dirPath)
-	log.Println(err, output)
-
 	// Do Builds check
 	for _, check := range req.Checks {
-		if check.Type == "Builds" && err != nil {
+		if check.Type == "Builds" {
+			output, err := util.ExecuteCmds([][]string{{"dotnet", "build"}}, dirPath)
+			log.Println(err, output)
+			if err == nil { // build passed
+				break
+			}
+
 			response.FailedChecks = append(response.FailedChecks, check)
 			if check.Message == "" {
 				check.Message = "Expected project to build. Check the details."
 			}
 			response.Errors = append(response.Errors, check.Message)
+
+			break // A single builds check is enough
 		}
 	}
 
 	// Run
-	output, err = util.ExecuteCmds([][]string{{"dotnet", "run"}}, dirPath)
+	output, err := util.ExecuteCmds([][]string{{"dotnet", "run"}}, dirPath)
 	log.Println(err, output)
 
 	// Do OutputContains checks
