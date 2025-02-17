@@ -74,6 +74,13 @@ export default function TutorialRunner({
     if (typeof window !== 'undefined') {
       window.history.pushState({}, '', `?chapter=${step.chapter}&part=${step.part}`);
     }
+
+    if (chapter.number == 2 && step.part == 1) {
+      posthog.capture('chapter1_finished', {
+        tutorialId: tutorial,
+        userEmail: userEmail,
+      });
+    }
   }, [step, user, chapter]);
 
   useEffect(() => {
@@ -250,7 +257,6 @@ export default function TutorialRunner({
         tutorialId={tutorial}
         description="The next chapter is currently in development. Would you like to be notified when it's ready?"
         successMessage="We'll notify you when the next chapter becomes available."
-        triggerEvent="chapter1_finished"
         notifyEvent="chapter2_notification_requested"
       />
     </div>

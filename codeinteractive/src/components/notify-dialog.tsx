@@ -19,7 +19,6 @@ interface NotifyDialogProps {
   tutorialId: string;
   description: string;
   successMessage: string;
-  triggerEvent: string;
   notifyEvent: string;
   setOpen: (open: boolean) => void;
 }
@@ -30,7 +29,6 @@ export function NotifyDialog({
   tutorialId,
   description,
   successMessage,
-  triggerEvent,
   notifyEvent,
   setOpen,
 }: NotifyDialogProps) {
