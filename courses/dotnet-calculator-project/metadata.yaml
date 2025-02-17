@@ -1,0 +1,14 @@
+repo: https://github.com/kova98/course-dotnet-calculator-project
+
+  - value: 1
+    label: Basic Calculator
+  - value: 2
+    label: Tokenization - Breaking Down Expressions
+  - value: 3
+    label: Operator Precedence
+  - value: 4
+    label: Reverse Polish Notation
+  - value: 5
+    label: Nested Expressions
+  - value: 6
+    label: Handling Errors & Edge Cases
