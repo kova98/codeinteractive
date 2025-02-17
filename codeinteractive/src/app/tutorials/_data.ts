@@ -13,11 +13,11 @@ export const tutorialSections: TutorialSection[] = [
         description: 'Your first steps into C# programming',
         href: '/tutorials/csharp-basics',
         chapters: [
-          { title: 'Your first program', duration: 30 },
-          { title: 'Basic syntax', duration: 45 },
-          { title: 'Variables and types', duration: 45 },
-          { title: 'Control flow basics', duration: 45 },
-          { title: 'Working with methods', duration: 45 },
+          { title: 'First Steps', duration: 15 },
+          { title: 'Working With Data', duration: 60 },
+          { title: 'Making Decisions', duration: 45 },
+          { title: 'Building Blocks', duration: 60 },
+          { title: 'Complex Data', duration: 90 },
         ],
       },
       {
