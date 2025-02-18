@@ -29,14 +29,14 @@ repo: https://github.com/kova98/course-dotnet-csharp-basics
 chapters:
   - value: 1
     label: First Steps
-  - value: 2
-    label: Working with Data
-  - value: 3
-    label: Making Decisions
-  - value: 4
-    label: Building Blocks
-  - value: 5
-    label: Complex Data
+#  - value: 2
+#    label: Working with Data
+#  - value: 3
+#    label: Making Decisions
+#  - value: 4
+#    label: Building Blocks
+#  - value: 5
+#    label: Complex Data
 
 steps:
   - id: 1
