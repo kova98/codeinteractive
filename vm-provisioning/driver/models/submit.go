@@ -4,7 +4,12 @@ type Check struct {
 	Type    string `json:"type"`
 	Value   string `json:"value,omitempty"`
 	Message string `json:"message,omitempty"`
-	File    string `json:"file,omitempty"`
+
+	// Used in the FileContains check
+	File string `json:"file,omitempty"`
+
+	// Used in the RunOutputContains check
+	Args string `json:"args,omitempty"`
 }
 
 // Submit Run
