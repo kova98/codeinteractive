@@ -43,6 +43,7 @@ steps:
         message: Your program should not display "Please provide an expression" if arguments are provided.
       - type: FileContains
         value: = args\[0\]
+        file: Program.cs
         message: Get the first argument from the args array and assign it to a variable.
       - type: Builds
         message: Build failed. Use 'dotnet run' to see what's wrong.
@@ -74,6 +75,7 @@ steps:
     checks:
       - type: FileContains
         value: switch
+        file: Program.cs
         message: Use a switch expression to handle different operations.
       - type: OutputContains
         args: ["4 * 3"]
