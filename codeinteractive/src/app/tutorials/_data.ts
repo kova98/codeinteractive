@@ -28,11 +28,12 @@ export const tutorialSections: TutorialSection[] = [
         description: 'Create your first interactive console application',
         href: '/tutorials/calculator',
         chapters: [
-          { title: 'Basic operations', duration: 30 },
-          { title: 'User input', duration: 45 },
-          { title: 'Error handling', duration: 45 },
-          { title: 'Advanced operations', duration: 45 },
-          { title: 'Code organization', duration: 30 },
+          { title: 'Basic Calculator', duration: 30 },
+          { title: 'Tokenization - Breaking Down Expressions', duration: 45 },
+          { title: 'Operator Precedence', duration: 45 },
+          { title: 'Reverse Polish Notation', duration: 60 },
+          { title: 'Nested Expressions', duration: 60 },
+          { title: 'Publishing', duration: 30 },
         ],
       },
       {
