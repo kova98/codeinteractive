@@ -38,3 +38,7 @@ catch (FormatException)
 {
     Console.WriteLine("Invalid number format");
 }
+catch (ArgumentException)
+{
+    Console.WriteLine("Unknown operation: %");
+}
