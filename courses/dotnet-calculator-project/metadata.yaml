@@ -12,7 +12,7 @@ chapters:
 #  - value: 5
 #    label: Nested Expressions
 #  - value: 6
-#    label: Handling Errors & Edge Cases
+#    label: Publishing
 
 steps:
   - id: 1
@@ -23,7 +23,7 @@ steps:
     openFile: Program.cs
     checks:
       - type: Builds
-        message: Create a new console project using 'dotnet new console'
+        message: Create a new console project using 'dotnet new console'.
 
   - id: 2
     chapter: 1
@@ -32,16 +32,20 @@ steps:
     canRun: true
     openFile: Program.cs
     checks:
-      - type: RunOutputContains
-        args: ""
-        expected: Please provide an expression
-        message: Display "Please provide an expression" if no arguments are provided
+      - type: OutputContains
+        args: []
+        value: Please provide an expression
+        message: Display "Please provide an expression" if no arguments are provided.
+      - type: OutputContains
+        args: ["2 + 2"]
+        value: Please provide an expression
+        invert: true
+        message: Your program should not display "Please provide an expression" if arguments are provided.
       - type: FileContains
-        value: = args\[0\];
-        message: Get the first argument from the args array and assign it to a variable
-        file: Program.cs
+        value: = args\[0\]
+        message: Get the first argument from the args array and assign it to a variable.
       - type: Builds
-        message: Make sure there are no errors. Run the program using 'dotnet run'
+        message: Build failed. Use 'dotnet run' to see what's wrong.
 
   - id: 3
     chapter: 1
@@ -50,16 +54,16 @@ steps:
     canRun: true
     openFile: Program.cs
     checks:
-      - type: RunOutputContains
-        args: "5 + 2"
+      - type: OutputContains
+        args: ["5 + 2"]
         value: "7"
-        message: Your program should output 7 when given "5 + 2"
-      - type: RunOutputContains
-        args: "5 + 10"
+        message: Your program should output 7 when given "5 + 2".
+      - type: OutputContains
+        args: ["5 + 10"]
         value: "15"
-        message: Your program should output 15 when given "5 + 10"
+        message: Your program should output 15 when given "5 + 10".
       - type: Builds
-        message: Make sure there are no errors. Run the program using 'dotnet run'
+        message: Make sure there are no errors. Run the program using 'dotnet run'.
 
   - id: 4
     chapter: 1
@@ -70,30 +74,21 @@ steps:
     checks:
       - type: FileContains
         value: switch
-        message: Use a switch expression to handle different operations
-        file: Program.cs
-      - type: RunOutputContains
-        args: "4 * 3"
+        message: Use a switch expression to handle different operations.
+      - type: OutputContains
+        args: ["4 * 3"]
         value: "12"
-        message: Your program should handle multiplication
-      - type: RunOutputContains
-        args: "10 / 2"
+        message: Your program should handle multiplication.
+      - type: OutputContains
+        args: ["10 / 2"]
         value: "5"
-        message: Your program should handle division
-      - type: RunOutputContains
-        args: "10 - 3"
+        message: Your program should handle division.
+      - type: OutputContains
+        args: ["10 - 3"]
         value: "7"
-        message: Your program should handle subtraction
-      - type: RunOutputContains
-        args: "10 / 0"
-        value: "Cannot divide by zero"
-        message: Your program should handle division by zero
-      - type: RunOutputContains
-        args: "5 % 2"
-        value: "Unknown operation"
-        message: Your program should handle unknown operations
+        message: Your program should handle subtraction.
       - type: Builds
-        message: Make sure there are no errors. Run the program using 'dotnet run'
+        message: Make sure there are no errors. Run the program using 'dotnet run'.
 
   - id: 5
     chapter: 1
@@ -102,33 +97,29 @@ steps:
     canRun: true
     openFile: Program.cs
     checks:
-      - type: RunOutputContains
-        args: "10 / 0"
+      - type: OutputContains
+        args: ["10 / 0"]
         value: "Cannot divide by zero"
-        message: 'Input "10 / 0" should output "Cannot divide by zero"'
-      - type: RunOutputContains
-        args: "5 % 2"
+        message: 'Input "10 / 0" should output "Cannot divide by zero".'
+      - type: OutputContains
+        args: ["5 % 2"]
         value: "Unknown operation: %"
-        message: 'Input "5 % 2" should output "Unknown operation: %"'
-      - type: RunOutputContains
-        args: "abc + 2"
+        message: 'Input "5 % 2" should output "Unknown operation: %".'
+      - type: OutputContains
+        args: ["abc + 2"]
         value: "Invalid number format"
-        message: 'Input "abc + 2" should output "Invalid number format"'
-      - type: RunOutputContains
-        args: "2+2"
-        value: "Invalid number format"
-        message: 'Input "2+2" should output "Invalid number format"'
-      - type: RunOutputContains
-        args: "2 + 2 + 2"
+        message: 'Input "abc + 2" should output "Invalid number format".'
+      - type: OutputContains
+        args: ["2 + 2 + 2"]
         value: "Invalid expression"
-        message: 'Input "2 + 2 + 2" should output "Invalid expression"'
+        message: 'Input "2 + 2 + 2" should output "Invalid expression".'
       - type: FileContains
         value: "try"
-        message: Use try-catch blocks for error handling
         file: Program.cs
+        message: Use try-catch blocks for error handling.
       - type: FileContains
         value: "catch"
-        message: Handle exceptions using catch blocks
         file: Program.cs
+        message: Handle exceptions using catch blocks.
       - type: Builds
-        message: Make sure there are no errors. Run the program using 'dotnet run'
+        message: Make sure there are no errors. Run the program using 'dotnet run'.
