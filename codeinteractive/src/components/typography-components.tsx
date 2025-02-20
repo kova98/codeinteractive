@@ -32,9 +32,21 @@ export function TypographyTable({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function TypographyList({ children }: { children: React.ReactNode }) {
-  return <ul className="my-6 ml-6 list-disc [&>li]:mt-2">{children}</ul>;
+interface TypographyListProps {
+  children: React.ReactNode;
+  as?: 'ul' | 'ol';
 }
+
+export const TypographyList: React.FC<TypographyListProps> = ({ 
+  children, 
+  as: Element = 'ul' 
+}) => {
+  return (
+    <Element className="my-6 ml-6 list-decimal [&>li]:mt-2">
+      {children}
+    </Element>
+  );
+};
 
 export function TypographyInlineCode({ children }: { children: React.ReactNode }) {
   return (

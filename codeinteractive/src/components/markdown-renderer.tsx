@@ -18,6 +18,7 @@ const markdownComponents = {
   h4: TypographyH4,
   p: TypographyP,
   ul: ({ children }) => <TypographyList>{children}</TypographyList>,
+  ol: ({ children }) => <TypographyList as="ol">{children}</TypographyList>,
   code({ node, inline, className, children, ...props }: any) {
     const match = /language-(\w+)/.exec(className || '');
 
