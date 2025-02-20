@@ -2,42 +2,58 @@ package handlers
 
 import (
 	"encoding/json"
-	"github.com/kova98/codeinteractive/driver/models"
-	"github.com/kova98/codeinteractive/driver/util"
-	"log"
+	"fmt"
+	"log/slog"
 	"net/http"
 	"os"
 	"path"
 	"regexp"
+	"strings"
+
+	"github.com/kova98/codeinteractive/driver/models"
+	"github.com/kova98/codeinteractive/driver/util"
 )
 
-func SubmitRunHandler(w http.ResponseWriter, r *http.Request) {
-	var req models.SubmitTestRequest
+type SubmitRunHandler struct {
+	l *slog.Logger
+}
+
+func NewSubmitRunHandler(l *slog.Logger) *SubmitRunHandler {
+	return &SubmitRunHandler{l: l}
+}
+
+func (h *SubmitRunHandler) Handle(w http.ResponseWriter, r *http.Request) {
+	var req models.SubmitRunRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		h.l.Error("failed to decode request body", "error", err)
 		util.BadRequest(w, "Invalid request body")
 		return
 	}
 
+	h.l.Info("handling submit run request", "user", req.User, "courseId", req.CourseID, "checksCount", len(req.Checks))
+
 	dirPath := util.GetCoursePath(req.User, req.CourseID)
 	response := models.SubmitRunResponse{}
 
-	// Do FileContains checks before running any tests
+	// Do FileContains checks before running any other checks
 	for _, check := range req.Checks {
 		if check.Type == "FileContains" {
 			if check.File == "" {
+				h.l.Error("empty file name in FileContains check")
 				util.BadRequest(w, "Empty file name in FileContains check")
 				return
 			}
 
 			data, err := os.ReadFile(path.Join(dirPath, check.File))
 			if err != nil {
-				log.Println("Error reading file:", err)
+				h.l.Error("failed to read file for FileContains check", "error", err, "file", check.File)
 				util.BadRequest(w, "Failed to read file: "+err.Error())
 				return
 			}
 
 			matched, _ := regexp.MatchString(check.Value, string(data))
 			if !matched {
+				h.l.Info("check:FileContains", "ok", false, "file", check.File, "pattern", check.Value)
 				response.FailedChecks = append(response.FailedChecks, check)
 				if check.Message == "" {
 					check.Message = "Expected " + check.File + " to contain: " + check.Value
@@ -52,12 +68,15 @@ func SubmitRunHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	built := false
+
 	// Do Builds check
 	for _, check := range req.Checks {
 		if check.Type == "Builds" {
 			output, err := util.ExecuteCmds([][]string{{"dotnet", "build"}}, dirPath)
-			log.Println(err, output)
 			if err == nil { // build passed
+				h.l.Info("check:Builds", "ok", true, "output", output)
+				built = true
 				break
 			}
 
@@ -67,51 +86,84 @@ func SubmitRunHandler(w http.ResponseWriter, r *http.Request) {
 			}
 			response.Errors = append(response.Errors, check.Message)
 
-			break // A single builds check is enough
+			// Build failed. We can't do any other checks.
+			response.Success = false
+			util.Ok(w, response)
+			h.l.Info("check:Builds", "ok", false, "output", output, "error", err)
+			return
 		}
 	}
 
-	output := ""
 	// Do OutputContains checks
 	for _, check := range req.Checks {
 		if check.Type == "OutputContains" {
-			// Run only once, even if there are multiple OutputContains checks
-			if output == "" {
-				o, err := util.ExecuteCmds([][]string{{"dotnet", "run"}}, dirPath)
-				output = o
-				log.Println(err, output)
+			if !built {
+				h.l.Error("OutputContains check without Builds check", "checks", req.Checks)
+				util.BadRequest(w, "Invalid request body")
+				return
 			}
 
-			matched, _ := regexp.MatchString(check.Value, output)
+			cmd := []string{"dotnet", "run"}
+			cmd = append(cmd, check.Args...)
+			cmd = append(cmd, "--no-build")
+
+			output, err := util.ExecuteCmds([][]string{cmd}, dirPath)
+			h.l.Info("check:OutputContains dotnet run", "ok", err == nil, "error", err, "output", output, "args", check.Args)
+			if err != nil {
+				response.FailedChecks = append(response.FailedChecks, check)
+				response.Errors = append(response.Errors, runErrorMsg(check.Args))
+				response.Success = false
+				util.Ok(w, response)
+				return
+			}
+
+			matched, err := regexp.MatchString(check.Value, output)
+			if err != nil {
+				h.l.Error("check:OutputContains regex", "error", err, "output", output, "value", check.Value, "args", check.Args)
+				util.BadRequest(w, "failed to run OutputContains check")
+				return
+			}
+
+			if check.Invert {
+				matched = !matched
+			}
+
+			h.l.Info("check:OutputContains", "ok", matched, "value", check.Value, "output", output, "args", check.Args)
+
 			if !matched {
 				response.FailedChecks = append(response.FailedChecks, check)
 				if check.Message == "" {
 					check.Message = "Expected output to contain: " + check.Value
+					if len(check.Args) > 0 {
+						check.Message = check.Message + " for input: " + strings.Join(check.Args, " ")
+					}
 				}
 				response.Errors = append(response.Errors, check.Message)
 			}
 		}
 	}
 
-	// Do RunOutputContains checks
-	for _, check := range req.Checks {
-		if check.Type == "RunOutputContains" {
-			o, err := util.ExecuteCmds([][]string{{"dotnet", "run", check.Args}}, dirPath)
-			log.Println(err, o)
-
-			matched, _ := regexp.MatchString(check.Value, o)
-			if !matched {
-				response.FailedChecks = append(response.FailedChecks, check)
-				if check.Message == "" {
-					check.Message = "Expected output to contain: " + check.Value + " for input: " + check.Args
-				}
-				response.Errors = append(response.Errors, check.Message)
-			}
-		}
-	}
-
-	// We check for errors because tests failing doesn't necessarily mean the submission failed
 	response.Success = len(response.Errors) == 0
 
+	h.l.Info("request:completed", "ok", response.Success, "errors", len(response.Errors), "user", req.User, "courseId", req.CourseID)
+
 	util.Ok(w, response)
+}
+
+func runErrorMsg(args []string) string {
+	if len(args) == 0 {
+		return "Failed to run. Use 'dotnet run' to see what's wrong."
+	}
+
+	// We need to quote the args if they contain spaces
+	argStr := ""
+	for _, arg := range args {
+		if strings.Contains(arg, " ") {
+			argStr = argStr + fmt.Sprintf("\"%s\"", arg)
+		} else {
+			argStr = argStr + arg
+		}
+	}
+
+	return fmt.Sprintf("Failed to run with args: %v. Use 'dotnet run %s' to see what's wrong.", args, argStr)
 }

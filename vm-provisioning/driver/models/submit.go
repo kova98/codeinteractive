@@ -1,4 +1,4 @@
-﻿package models
+package models
 
 type Check struct {
 	Type    string `json:"type"`
@@ -8,8 +8,9 @@ type Check struct {
 	// Used in the FileContains check
 	File string `json:"file,omitempty"`
 
-	// Used in the RunOutputContains check
-	Args string `json:"args,omitempty"`
+	// Used in the OutputContains check
+	Args   []string `json:"args,omitempty"`
+	Invert bool     `json:"invert,omitempty"`
 }
 
 // Submit Run

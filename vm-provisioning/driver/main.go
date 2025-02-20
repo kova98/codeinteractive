@@ -6,15 +6,20 @@ import (
 	"github.com/kova98/codeinteractive/driver/handlers"
 	"github.com/kova98/codeinteractive/driver/util"
 	"log"
+	"log/slog"
 	"net/http"
 	"os"
 	"os/exec"
 )
 
 func main() {
+	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
+	submitTestHandler := handlers.NewSubmitTestHandler(logger)
+	submitRunHandler := handlers.NewSubmitRunHandler(logger)
+
 	mux := http.NewServeMux()
-	mux.Handle("/submit/test", http.HandlerFunc(handlers.SubmitTestHandler))
-	mux.Handle("/submit/run", http.HandlerFunc(handlers.SubmitRunHandler))
+	mux.Handle("/submit/test", http.HandlerFunc(submitTestHandler.Handle))
+	mux.Handle("/submit/run", http.HandlerFunc(submitRunHandler.Handle))
 
 	// TODO: Remove CORS. This should be called from the backend, not exposed to the browser
 	mux.Handle("/run-cmd", CORS(http.HandlerFunc(runCmdHandler)))

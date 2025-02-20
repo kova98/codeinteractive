@@ -1,4 +1,4 @@
-﻿package handlers
+package handlers
 
 import (
 	"encoding/json"
@@ -6,6 +6,7 @@ import (
 	"github.com/kova98/codeinteractive/driver/models"
 	"github.com/kova98/codeinteractive/driver/util"
 	"log"
+	"log/slog"
 	"net/http"
 	"os"
 	"path"
@@ -13,7 +14,15 @@ import (
 	"strings"
 )
 
-func SubmitTestHandler(w http.ResponseWriter, r *http.Request) {
+type SubmitTestHandler struct {
+	L *slog.Logger
+}
+
+func NewSubmitTestHandler(l *slog.Logger) *SubmitTestHandler {
+	return &SubmitTestHandler{L: l}
+}
+
+func (h *SubmitTestHandler) Handle(w http.ResponseWriter, r *http.Request) {
 	var req models.SubmitTestRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		util.BadRequest(w, "Invalid request body")
