@@ -6,7 +6,7 @@ COPY . .
 RUN go build -o codeint
 
 # Stage 2: Set up environment and code-server
-FROM mcr.microsoft.com/dotnet/sdk:8.0-noble-amd64
+FROM mcr.microsoft.com/dotnet/sdk:9.0-noble-amd64
 
 WORKDIR /app
 
