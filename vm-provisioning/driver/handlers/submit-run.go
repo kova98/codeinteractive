@@ -52,6 +52,11 @@ func (h *SubmitRunHandler) Handle(w http.ResponseWriter, r *http.Request) {
 			}
 
 			matched, _ := regexp.MatchString(check.Value, string(data))
+
+			if check.Invert {
+				matched = !matched
+			}
+
 			if !matched {
 				h.l.Info("check:FileContains", "ok", false, "file", check.File, "pattern", check.Value)
 				response.FailedChecks = append(response.FailedChecks, check)
