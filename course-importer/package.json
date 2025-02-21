@@ -3,7 +3,7 @@
   "scripts": {
     "import-content": "tsx import-content.ts",
     "import-code": "tsx import-code.ts",
-    "import-all": "npm run import-content && npm run import-code"
+    "import-all": "tsx import-all.ts"
   },
   "name": "course-importer",
   "version": "1.0.0",
