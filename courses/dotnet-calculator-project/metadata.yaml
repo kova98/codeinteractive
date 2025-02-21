@@ -20,7 +20,7 @@ steps:
     part: 1
     label: Project Outline and Setup
     canRun: true
-    openFile: Program.cs
+    openFile: README.md
     checks:
       - type: Builds
         message: Create a new console project using 'dotnet new console'.

@@ -1,0 +1,214 @@
+repo: https://github.com/kova98/course-dotnet-todo-project
+
+chapters:
+  - value: 1
+    label: Basic Todo List
+  - value: 2
+    label: Task Management
+  - value: 3
+    label: Data Persistence
+  - value: 4
+    label: Advanced Features
+#  - value: 5
+#    label: Finishing Touches
+
+steps:
+  # Chapter 1: Basic Todo List
+  - id: 1
+    chapter: 1
+    part: 1
+    label: Project Setup and Models
+    canRun: true
+    openFile: README.md
+    checks:
+      - type: Builds
+        message: Create a new console project and make sure it builds.
+      - type: FileContains
+        value: (?s)class Todo.*public int Id.*public string Description
+        file: Program.cs
+        message: Create a Todo class with Id and Description properties.
+
+  - id: 2
+    chapter: 1
+    part: 2
+    label: Command Line Arguments
+    canRun: true
+    openFile: Program.cs
+    checks:
+      - type: OutputContains
+        args: []
+        value: "Available commands:\n  add <description>\n  list\n  remove <id>"
+        message: Display available commands when no arguments are provided.
+      - type: OutputContains
+        args: ["unknown"]
+        value: "Command entered: unknown"
+        message: Echo back unknown commands.
+
+  - id: 3
+    chapter: 1
+    part: 3
+    label: Adding Tasks
+    canRun: true
+    openFile: Program.cs
+    checks:
+      - type: OutputContains
+        args: ["add", "Buy milk"]
+        value: "Added task: Buy milk"
+        message: Confirm when a task is added.
+      - type: OutputContains
+        args: ["add"]
+        value: "Task description required"
+        message: Handle missing task description.
+      - type: FileContains
+        value: "List<Todo>"
+        file: Program.cs
+        message: Create a list to store the tasks.
+
+  - id: 4
+    chapter: 1
+    part: 4
+    label: Listing Tasks
+    canRun: true
+    openFile: Program.cs
+    checks:
+      - type: OutputContains
+        args: ["list"]
+        value: "No tasks."
+        message: Handle empty list case.
+      - type: OutputContains
+        args: ["add", "Buy milk", "list"]
+        value: "1. Buy milk"
+        message: Display tasks with numbers.
+
+  - id: 5
+    chapter: 1
+    part: 5
+    label: Removing Tasks
+    canRun: true
+    openFile: Program.cs
+    checks:
+      - type: OutputContains
+        args: ["remove"]
+        value: "Task ID required"
+        message: Handle missing task ID.
+      - type: OutputContains
+        args: ["remove", "999"]
+        value: "Task not found"
+        message: Handle non-existent task ID.
+      - type: OutputContains
+        args: ["add", "Buy milk", "remove", "1"]
+        value: "Task removed: Buy milk"
+        message: Confirm task removal with description.
+
+  - id: 6
+    chapter: 1
+    part: 6
+    label: Error Handling
+    canRun: true
+    openFile: Program.cs
+    checks:
+      - type: OutputContains
+        args: ["delete", "1"]
+        value: "Unknown command: delete"
+        message: Handle unknown commands.
+      - type: OutputContains
+        args: ["remove", "abc"]
+        value: "Invalid ID: abc"
+        message: Handle invalid number format.
+      - type: FileContains
+        value: "ShowCommands"
+        file: Program.cs
+        message: Extract command display to a method.
+#  # Chapter 2: Task Management
+#  - id: 4
+#    chapter: 2
+#    part: 1
+#    label: Task Status
+#    canRun: true
+#    openFile: Program.cs
+#    checks:
+#      - type: FileContains
+#        value: "enum TaskStatus"
+#        file: Program.cs
+#        message: Create an enum for task status (Pending, Completed).
+#      - type: OutputContains
+#        args: ["complete", "1"]
+#        value: "Task marked as completed"
+#        message: Allow marking tasks as completed.
+#
+#  - id: 5
+#    chapter: 2
+#    part: 2
+#    label: Task Priority
+#    canRun: true
+#    openFile: Program.cs
+#    checks:
+#      - type: OutputContains
+#        args: ["add", "--priority", "high", "Important task"]
+#        value: "Added high priority task"
+#        message: Support adding tasks with priority levels.
+#      - type: OutputContains
+#        args: ["list", "--priority", "high"]
+#        value: "High priority tasks"
+#        message: Support filtering tasks by priority.
+#
+#  # Chapter 3: Data Persistence
+#  - id: 6
+#    chapter: 3
+#    part: 1
+#    label: File Storage
+#    canRun: true
+#    openFile: Program.cs
+#    checks:
+#      - type: FileContains
+#        value: "File."
+#        file: Program.cs
+#        message: Use File operations to save tasks.
+#      - type: FileExists
+#        value: "tasks.json"
+#        message: Save tasks to a JSON file.
+#
+#  - id: 7
+#    chapter: 3
+#    part: 2
+#    label: JSON Serialization
+#    canRun: true
+#    openFile: Program.cs
+#    checks:
+#      - type: FileContains
+#        value: "System.Text.Json"
+#        file: Program.cs
+#        message: Use System.Text.Json for serialization.
+#
+#  # Chapter 4: Advanced Features
+#  - id: 8
+#    chapter: 4
+#    part: 1
+#    label: Due Dates
+#    canRun: true
+#    openFile: Program.cs
+#    checks:
+#      - type: OutputContains
+#        args: ["add", "--due", "tomorrow", "Time sensitive task"]
+#        value: "Added task with due date"
+#        message: Support adding tasks with due dates.
+#      - type: OutputContains
+#        args: ["list", "--overdue"]
+#        value: "Overdue tasks"
+#        message: Support showing overdue tasks.
+#
+#  - id: 9
+#    chapter: 4
+#    part: 2
+#    label: Categories and Tags
+#    canRun: true
+#    openFile: Program.cs
+#    checks:
+#      - type: OutputContains
+#        args: ["add", "--category", "work", "Project meeting"]
+#        value: "Added task to category: work"
+#        message: Support categorizing tasks.
+#      - type: OutputContains
+#        args: ["list", "--category", "work"]
+#        value: "Work tasks"
+#        message: Support filtering by category.
