@@ -5,9 +5,27 @@ import chalk from "chalk";
 import yaml from "js-yaml";
 import type { CourseMetadata } from "./types";
 import dotenv from "dotenv";
+import { join } from "path";
+import { existsSync } from "fs";
 
-// Load .env file
-dotenv.config();
+const envPath = join(process.cwd(), ".env.local");
+
+// Check if .env.local exists
+if (!existsSync(envPath)) {
+  console.error(chalk.red("Error: .env.local file not found"));
+  console.log(chalk.blue("Please create .env.local with DATABASE_URL"));
+  process.exit(1);
+}
+
+// Load .env.local file
+dotenv.config({ path: envPath });
+
+// Verify DATABASE_URL exists
+if (!process.env.DATABASE_URL) {
+  console.error(chalk.red("Error: DATABASE_URL not found in .env.local"));
+  console.log(chalk.blue("Please add DATABASE_URL to .env.local"));
+  process.exit(1);
+}
 
 const prisma = new PrismaClient();
 
@@ -22,18 +40,33 @@ async function loadMetadata(course: string): Promise<CourseMetadata> {
   }
 }
 
-async function importContent() {
+async function importContent(specificCourse?: string) {
   try {
     const coursesDir = path.join(process.cwd(), "..", "courses");
+
+    // Get all course directories
     const courses = await fs.readdir(coursesDir);
+
+    // let's not fuck up the old course
+    courses.splice(courses.indexOf("dotnet-unit-testing"), 1);
+
+    // If specific course is provided, verify it exists
+    if (specificCourse) {
+      if (!courses.includes(specificCourse)) {
+        console.error(chalk.red(`Course '${specificCourse}' not found`));
+        console.error(chalk.blue(`Available courses: ${courses.join(", ")}`));
+        process.exit(1);
+      }
+      // Filter to only process the specified course
+      courses.length = 0;
+      courses.push(specificCourse);
+    }
+
     let totalSteps = 0;
     let processedSteps = 0;
     let totalChapters = 0;
     let processedChapters = 0;
     let errors = 0;
-
-    // let's not fuck up the old course
-    courses.splice(courses.indexOf("dotnet-unit-testing"), 1);
 
     // Process each course
     for (const course of courses) {
@@ -147,25 +180,24 @@ async function importContent() {
   }
 }
 
-// Add command line argument support
+// Replace command line argument handling with this:
 const args = process.argv.slice(2);
 if (args.includes("--help") || args.includes("-h")) {
   console.log(`
-Usage: npm run import-courses [options]
+Usage: npm run import-content [course]
+       npm run import-content [options]
+
+Arguments:
+  course         Name of specific course to import
 
 Options:
   --help, -h     Show this help message
-  --course=name  Import specific course only
-  `);
+`);
   process.exit(0);
 }
 
-const courseArg = args.find((arg) => arg.startsWith("--course="));
-if (courseArg) {
-  const courseName = courseArg.split("=")[1];
-  console.log(chalk.blue(`Importing single course: ${courseName}`));
-}
+// Get course from first argument
+const course = args[0];
 
-console.log("running");
-
-importContent();
+// Run the import
+importContent(course);
