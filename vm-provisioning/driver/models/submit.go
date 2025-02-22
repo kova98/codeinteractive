@@ -11,6 +11,9 @@ type Check struct {
 	// Used in the OutputContains check
 	Args []string `json:"args,omitempty"`
 
+	// Used in the SequenceOutputContains check
+	Commands [][]string `json:"commands,omitempty"`
+
 	// Used in the OutputContains and FileContains checks
 	Invert bool `json:"invert,omitempty"`
 }

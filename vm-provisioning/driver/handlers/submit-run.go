@@ -99,21 +99,28 @@ func (h *SubmitRunHandler) Handle(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	// Do OutputContains checks
+	// Do OutputContains and SequenceOutputContains checks
 	for _, check := range req.Checks {
-		if check.Type == "OutputContains" {
+		if check.Type == "OutputContains" || check.Type == "SequenceOutputContains" {
 			if !built {
-				h.l.Error("OutputContains check without Builds check", "checks", req.Checks)
-				util.BadRequest(w, "OutputContains check without Builds check")
+				h.l.Error(check.Type+" check without Builds check", "checks", req.Checks)
+				util.BadRequest(w, check.Type+" check without Builds check")
 				return
 			}
 
-			cmd := []string{"dotnet", "run"}
-			cmd = append(cmd, check.Args...)
-			cmd = append(cmd, "--no-build")
+			var output string
+			var err error
 
-			output, err := util.ExecuteCmds([][]string{cmd}, dirPath)
-			h.l.Info("check:OutputContains dotnet run", "ok", err == nil, "error", err, "output", output, "args", check.Args)
+			if check.Type == "SequenceOutputContains" {
+				output, err = util.ExecuteCmds(check.Commands, dirPath)
+			} else {
+				cmd := []string{"dotnet", "run"}
+				cmd = append(cmd, check.Args...)
+				cmd = append(cmd, "--no-build")
+				output, err = util.ExecuteCmds([][]string{cmd}, dirPath)
+			}
+
+			h.l.Info("check:"+check.Type, "ok", err == nil, "error", err, "output", output)
 			if err != nil {
 				response.FailedChecks = append(response.FailedChecks, check)
 				response.Errors = append(response.Errors, runErrorMsg(check.Args))
@@ -124,8 +131,8 @@ func (h *SubmitRunHandler) Handle(w http.ResponseWriter, r *http.Request) {
 
 			matched, err := regexp.MatchString(check.Value, output)
 			if err != nil {
-				h.l.Error("check:OutputContains regex", "error", err, "output", output, "value", check.Value, "args", check.Args)
-				util.BadRequest(w, "failed to run OutputContains check")
+				h.l.Error("check:"+check.Type+" regex", "error", err, "output", output, "value", check.Value, "commands", check.Commands)
+				util.BadRequest(w, "failed to run "+check.Type+" check")
 				return
 			}
 
@@ -133,7 +140,7 @@ func (h *SubmitRunHandler) Handle(w http.ResponseWriter, r *http.Request) {
 				matched = !matched
 			}
 
-			h.l.Info("check:OutputContains", "ok", matched, "value", check.Value, "output", output, "args", check.Args)
+			h.l.Info("check:"+check.Type, "ok", matched, "value", check.Value, "output", output)
 
 			if !matched {
 				response.FailedChecks = append(response.FailedChecks, check)
