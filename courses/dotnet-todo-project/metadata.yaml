@@ -35,9 +35,11 @@ steps:
     canRun: true
     openFile: Program.cs
     checks:
+      - type: Builds
+        message: Make sure the project builds.
       - type: OutputContains
         args: []
-        value: "Available commands:\n  add <description>\n  list\n  remove <id>"
+        value: (?s)Available commands:.*add <description>.*list.*remove <id>
         message: Display available commands when no arguments are provided.
       - type: OutputContains
         args: ["unknown"]
@@ -51,6 +53,8 @@ steps:
     canRun: true
     openFile: Program.cs
     checks:
+      - type: Builds
+        message: Make sure the project builds.
       - type: OutputContains
         args: ["add", "Buy milk"]
         value: "Added task: Buy milk"
@@ -71,54 +75,68 @@ steps:
     canRun: true
     openFile: Program.cs
     checks:
+      - type: Builds
+        message: Make sure the project builds.
       - type: OutputContains
         args: ["list"]
-        value: "No tasks."
+        value: "No tasks"
         message: Handle empty list case.
-      - type: OutputContains
-        args: ["add", "Buy milk", "list"]
-        value: "1. Buy milk"
-        message: Display tasks with numbers.
 
   - id: 5
     chapter: 1
     part: 5
+    label: Saving Tasks to Disk
+    canRun: true
+    openFile: Program.cs
+    checks:
+      - type: Builds
+        message: Make sure the project builds.
+      - type: SequenceOutputContains
+        commands:
+          - ["rm", "-f", "todos.txt"]
+          - ["dotnet", "run", "add", "Buy milk"]
+          - ["dotnet", "run", "list"]
+        value: 1\. Buy milk
+        message: Tasks should persist between commands.
+
+  - id: 6
+    chapter: 1
+    part: 6
     label: Removing Tasks
     canRun: true
     openFile: Program.cs
     checks:
+      - type: Builds
+        message: Make sure the project builds.
+      - type: SequenceOutputContains
+        commands:
+          - ["rm", "-f", "todos.txt"]
+          - ["dotnet", "run", "add", "Buy milk"]
+          - ["dotnet", "run", "remove", "1"]
+        value: "Task removed: Buy milk"
+        message: Remove the task and show its description.
+
+  - id: 7
+    chapter: 1
+    part: 7
+    label: Error Handling
+    canRun: true
+    openFile: Program.cs
+    checks:
+      - type: Builds
+        message: Make sure the project builds.
       - type: OutputContains
         args: ["remove"]
         value: "Task ID required"
         message: Handle missing task ID.
       - type: OutputContains
-        args: ["remove", "999"]
-        value: "Task not found"
-        message: Handle non-existent task ID.
-      - type: OutputContains
-        args: ["add", "Buy milk", "remove", "1"]
-        value: "Task removed: Buy milk"
-        message: Confirm task removal with description.
-
-  - id: 6
-    chapter: 1
-    part: 6
-    label: Error Handling
-    canRun: true
-    openFile: Program.cs
-    checks:
-      - type: OutputContains
-        args: ["delete", "1"]
-        value: "Unknown command: delete"
-        message: Handle unknown commands.
-      - type: OutputContains
         args: ["remove", "abc"]
         value: "Invalid ID: abc"
         message: Handle invalid number format.
-      - type: FileContains
-        value: "ShowCommands"
-        file: Program.cs
-        message: Extract command display to a method.
+      - type: OutputContains
+        args: ["remove", "999"]
+        value: "Task not found"
+        message: Handle non-existent task ID.
 #  # Chapter 2: Task Management
 #  - id: 4
 #    chapter: 2

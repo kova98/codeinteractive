@@ -1,50 +1,30 @@
-using System;
-using System.Collections.Generic;
-
-void ShowCommands()
+if (args.Length == 0)
 {
     Console.WriteLine("Available commands:");
     Console.WriteLine("  add <description>");
     Console.WriteLine("  list");
     Console.WriteLine("  remove <id>");
-}
-
-if (args.Length == 0)
-{
-    ShowCommands();
     return;
 }
 
 var command = args[0];
 
-var todos = new List<Todo>();
+var todos = LoadTasks();
 
-if (command == "add")
+if (command == "add" && args.Length > 1)
 {
-    if (args.Length < 2)
-    {
-        Console.WriteLine("Task description required");
-        Console.WriteLine("Example: todo add \"Buy groceries\"");
-        return;
-    }
-
-    var description = args[1];
-    var todo = new Todo
-    {
-        Id = todos.Count + 1,
-        Description = description
-    };
-
-    todos.Add(todo);
+    string description = args[1];
+    int id = todos.Count > 0 ? todos.Max(t => t.Id) + 1 : 1;
+    todos.Add(new Todo { Id = id, Description = description });
+    SaveTasks(todos);
     Console.WriteLine($"Added task: {description}");
-    return;
 }
 
 if (command == "list")
 {
     if (todos.Count == 0)
     {
-        Console.WriteLine("No tasks.");
+        Console.WriteLine("No tasks");
         return;
     }
 
@@ -52,43 +32,50 @@ if (command == "list")
     {
         Console.WriteLine($"{todo.Id}. {todo.Description}");
     }
-
-    return;
 }
+
 
 if (command == "remove")
 {
-    if (args.Length < 2)
-    {
-        Console.WriteLine("Task ID required");
-        Console.WriteLine("Example: todo remove 1");
-        return;
-    }
-
-    if (!int.TryParse(args[1], out int id))
-    {
-        Console.WriteLine($"Invalid ID: {args[1]}");
-        Console.WriteLine("ID must be a number");
-        return;
-    }
-
+    var id = int.Parse(args[1]);
     var todo = todos.FirstOrDefault(t => t.Id == id);
-    if (todo == null)
-    {
-        Console.WriteLine("Task not found");
-        return;
-    }
-
     todos.Remove(todo);
+    SaveTasks(todos);
     Console.WriteLine($"Task removed: {todo.Description}");
     return;
 }
 
-Console.WriteLine($"Unknown command: {command}");
-ShowCommands();
+static void SaveTasks(List<Todo> todos)
+{
+    var lines = todos.Select(t => $"{t.Id}:{t.Description}");
+    File.WriteAllLines("todos.txt", lines);
+}
 
-public class Todo
+static List<Todo> LoadTasks()
+{
+    if (!File.Exists("todos.txt"))
+    {
+        return new List<Todo>();
+    }
+
+    var todos = new List<Todo>();
+    foreach (var line in File.ReadAllLines("todos.txt"))
+    {
+        var parts = line.Split(':');
+        if (parts.Length == 2)
+        {
+            todos.Add(new Todo
+            {
+                Id = int.Parse(parts[0]),
+                Description = parts[1]
+            });
+        }
+    }
+    return todos;
+}
+
+class Todo
 {
     public int Id { get; set; }
-    public string Description { get; set; }
+    public string Description { get; set; } = "";
 }

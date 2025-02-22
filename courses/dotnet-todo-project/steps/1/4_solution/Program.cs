@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-
 if (args.Length == 0)
 {
     Console.WriteLine("Available commands:");
@@ -40,11 +37,6 @@ if (command == "list")
     {
         Console.WriteLine("No tasks.");
         return;
-    }
-
-    foreach (var todo in todos)
-    {
-        Console.WriteLine($"{todo.Id}. {todo.Description}");
     }
 
     return;

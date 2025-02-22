@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-
 if (args.Length == 0)
 {
     Console.WriteLine("Available commands:");
@@ -42,21 +39,37 @@ if (command == "list")
         return;
     }
 
-    foreach (var todo in todos)
-    {
-        Console.WriteLine($"{todo.Id}. {todo.Description}");
-    }
+    // Implement the list command here.
+    // Before doing that, make sure you are saving and loading the tasks.
 
     return;
 }
 
-if (command == "remove")
+static void SaveTasks(List<Todo> todos)
 {
-    // Implement the remove command here
+    var lines = todos.Select(t => $"{t.Id}:{t.Description}");
+    File.WriteAllLines("todos.txt", lines);
 }
 
-public class Todo
+static List<Todo> LoadTasks()
+{
+    if (!File.Exists("todos.txt"))
+    {
+        return new List<Todo>();
+    }
+
+    var todos = new List<Todo>();
+    foreach (var line in File.ReadAllLines("todos.txt"))
+    {
+        var parts = line.Split(':');
+        var todo = new Todo { Id = int.Parse(parts[0]), Description = parts[1] };
+        todos.Add(todo);
+    }
+    return todos;
+}
+
+class Todo
 {
     public int Id { get; set; }
-    public string Description { get; set; }
+    public string Description { get; set; } = "";
 }

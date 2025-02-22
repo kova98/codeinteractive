@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-
 if (args.Length == 0)
 {
     Console.WriteLine("Available commands:");
@@ -12,33 +9,22 @@ if (args.Length == 0)
 
 var command = args[0];
 
-var todos = new List<Todo>();
+var todos = LoadTasks();
 
-if (command == "add")
+if (command == "add" && args.Length > 1)
 {
-    if (args.Length < 2)
-    {
-        Console.WriteLine("Task description required");
-        return;
-    }
-
-    var description = args[1];
-    var todo = new Todo
-    {
-        Id = todos.Count + 1,
-        Description = description
-    };
-
-    todos.Add(todo);
+    string description = args[1];
+    int id = todos.Count > 0 ? todos.Max(t => t.Id) + 1 : 1;
+    todos.Add(new Todo { Id = id, Description = description });
+    SaveTasks(todos);
     Console.WriteLine($"Added task: {description}");
-    return;
 }
 
 if (command == "list")
 {
     if (todos.Count == 0)
     {
-        Console.WriteLine("No tasks.");
+        Console.WriteLine("No tasks");
         return;
     }
 
@@ -46,38 +32,44 @@ if (command == "list")
     {
         Console.WriteLine($"{todo.Id}. {todo.Description}");
     }
-
-    return;
 }
 
 if (command == "remove")
 {
-    if (args.Length < 2)
-    {
-        Console.WriteLine("Task ID required");
-        return;
-    }
-
-    if (!int.TryParse(args[1], out int id))
-    {
-        Console.WriteLine("Invalid task ID");
-        return;
-    }
-
-    var todo = todos.FirstOrDefault(t => t.Id == id);
-    if (todo == null)
-    {
-        Console.WriteLine("Task not found");
-        return;
-    }
-
-    todos.Remove(todo);
-    Console.WriteLine($"Task removed: {todo.Description}");
-    return;
+    // Implement the remove command here
 }
 
-public class Todo
+static void SaveTasks(List<Todo> todos)
+{
+    var lines = todos.Select(t => $"{t.Id}:{t.Description}");
+    File.WriteAllLines("todos.txt", lines);
+}
+
+static List<Todo> LoadTasks()
+{
+    if (!File.Exists("todos.txt"))
+    {
+        return new List<Todo>();
+    }
+
+    var todos = new List<Todo>();
+    foreach (var line in File.ReadAllLines("todos.txt"))
+    {
+        var parts = line.Split(':');
+        if (parts.Length == 2)
+        {
+            todos.Add(new Todo
+            {
+                Id = int.Parse(parts[0]),
+                Description = parts[1]
+            });
+        }
+    }
+    return todos;
+}
+
+class Todo
 {
     public int Id { get; set; }
-    public string Description { get; set; }
+    public string Description { get; set; } = "";
 }

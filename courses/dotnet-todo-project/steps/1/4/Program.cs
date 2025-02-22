@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-
 if (args.Length == 0)
 {
     Console.WriteLine("Available commands:");

@@ -1,0 +1,79 @@
+if (args.Length == 0)
+{
+    Console.WriteLine("Available commands:");
+    Console.WriteLine("  add <description>");
+    Console.WriteLine("  list");
+    Console.WriteLine("  remove <id>");
+    return;
+}
+
+var command = args[0];
+
+var todos = LoadTasks();
+
+if (command == "add" && args.Length > 1)
+{
+    string description = args[1];
+    int id = todos.Count > 0 ? todos.Max(t => t.Id) + 1 : 1;
+    todos.Add(new Todo { Id = id, Description = description });
+    SaveTasks(todos);
+    Console.WriteLine($"Added task: {description}");
+}
+
+if (command == "list")
+{
+    if (todos.Count == 0)
+    {
+        Console.WriteLine("No tasks");
+        return;
+    }
+
+    foreach (var todo in todos)
+    {
+        Console.WriteLine($"{todo.Id}. {todo.Description}");
+    }
+}
+
+if (command == "remove")
+{
+    var id = int.Parse(args[1]);
+    var todo = todos.FirstOrDefault(t => t.Id == id);
+    todos.Remove(todo);
+    SaveTasks(todos);
+    Console.WriteLine($"Task removed: {todo.Description}");
+}
+
+static void SaveTasks(List<Todo> todos)
+{
+    var lines = todos.Select(t => $"{t.Id}:{t.Description}");
+    File.WriteAllLines("todos.txt", lines);
+}
+
+static List<Todo> LoadTasks()
+{
+    if (!File.Exists("todos.txt"))
+    {
+        return new List<Todo>();
+    }
+
+    var todos = new List<Todo>();
+    foreach (var line in File.ReadAllLines("todos.txt"))
+    {
+        var parts = line.Split(':');
+        if (parts.Length == 2)
+        {
+            todos.Add(new Todo
+            {
+                Id = int.Parse(parts[0]),
+                Description = parts[1]
+            });
+        }
+    }
+    return todos;
+}
+
+class Todo
+{
+    public int Id { get; set; }
+    public string Description { get; set; } = "";
+}
