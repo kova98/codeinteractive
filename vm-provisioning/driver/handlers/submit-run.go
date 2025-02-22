@@ -104,7 +104,7 @@ func (h *SubmitRunHandler) Handle(w http.ResponseWriter, r *http.Request) {
 		if check.Type == "OutputContains" {
 			if !built {
 				h.l.Error("OutputContains check without Builds check", "checks", req.Checks)
-				util.BadRequest(w, "Invalid request body")
+				util.BadRequest(w, "OutputContains check without Builds check")
 				return
 			}
 
