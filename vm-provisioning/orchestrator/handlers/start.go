@@ -65,7 +65,7 @@ func (h *StartHandler) Handle(w http.ResponseWriter, r *http.Request) {
 
 	log.Println("Creating and starting container for", user)
 
-	o, err := exec.Command("docker", "run", "-d", "--name", user, "--network", network, "-p", csBinding, "-p", driverBinding, "-v", extensionsBinding, "-m", "800m", "--memory-swap", "1g", img).Output()
+	o, err := exec.Command("docker", "run", "-d", "--name", user, "--network", network, "-p", csBinding, "-p", driverBinding, "-v", extensionsBinding, "-m", "800m", "--memory-swap", "1g", img).CombinedOutput()
 	if err != nil {
 		errStr := fmt.Sprintf("Error creating container: %s\n%s", err.Error(), o)
 		log.Println(errStr)
