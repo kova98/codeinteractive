@@ -1,5 +1,4 @@
-﻿version: "3.8"
-services:
+﻿services:
   orchestrator:
     image: kova98k/codeinteractive:orchestrator
     container_name: orchestrator

@@ -1,4 +1,3 @@
-version: "3.8"
 services:
   orchestrator:
     image: kova98k/codeinteractive:orchestrator
