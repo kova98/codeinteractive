@@ -1,4 +1,4 @@
-﻿package models
+package models
 
 // TestRun struct represents the XML output of dotnet test -l trx
 // Unnecessary fields are commented out.
