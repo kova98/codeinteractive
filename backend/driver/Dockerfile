@@ -29,5 +29,6 @@ RUN echo "export PS1='\\$ '" >> /root/.bashrc
 EXPOSE 8080
 EXPOSE 8081
 
-# Start code-server and application
-CMD /bin/sh -c "code-server --bind-addr 0.0.0.0:8080 & CODE_SERVER_PID=$! && ./codeint && wait $CODE_SERVER_PID"
+# Start code-server and application. code-server output is suppressed.
+CMD /bin/sh -c "code-server --bind-addr 0.0.0.0:8080 > /dev/null 2>&1 & CODE_SERVER_PID=$! && ./codeint && wait $CODE_SERVER_PID"
+
