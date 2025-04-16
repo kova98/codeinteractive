@@ -1,4 +1,4 @@
-package main
+package models
 
 type RunCommandRequest struct {
 	User     string   `json:"user"`

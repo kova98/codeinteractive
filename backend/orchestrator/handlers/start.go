@@ -4,22 +4,24 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/kova98/codeinteractive/orchestrator/domain"
-	"log"
+	"log/slog"
 	"net/http"
 	"os/exec"
 	"strings"
 )
 
-func NewStartHandler(containers *map[string]*domain.Container) *StartHandler {
+func NewStartHandler(containers *map[string]*domain.Container, l *slog.Logger) *StartHandler {
 	return &StartHandler{
 		containers: containers,
 		counter:    1,
+		l:          l,
 	}
 }
 
 type StartHandler struct {
 	containers *map[string]*domain.Container
 	counter    int
+	l          *slog.Logger
 }
 
 type StartRequest struct {
@@ -43,14 +45,13 @@ func (h *StartHandler) Handle(w http.ResponseWriter, r *http.Request) {
 
 	if containerExists(user) {
 		if containerIsRunning(user) {
-			log.Println("Container " + user + " is already running")
 			return
 		}
 
-		log.Println("Container exists but is not running. Starting it...")
-		err := exec.Command("docker", "start", user).Run()
+		out, err := exec.Command("docker", "start", user).CombinedOutput()
 		if err != nil {
-			http.Error(w, "Failed to start container: "+err.Error(), http.StatusInternalServerError)
+			http.Error(w, "Failed to start container", http.StatusInternalServerError)
+			h.l.Error("failed to start container", "error", err, "output", out)
 		}
 		return
 	}
@@ -63,17 +64,14 @@ func (h *StartHandler) Handle(w http.ResponseWriter, r *http.Request) {
 	img := "kova98k/codeinteractive:driver" // TODO: resolve image from course ID
 	network := "codeinteractive"
 
-	log.Println("Creating and starting container for", user)
-
-	o, err := exec.Command("docker", "run", "-d", "--name", user, "--network", network, "-p", csBinding, "-p", driverBinding, "-v", extensionsBinding, "-m", "800m", "--memory-swap", "1g", img).CombinedOutput()
+	out, err := exec.Command("docker", "run", "-d", "--name", user, "--network", network, "-p", csBinding, "-p", driverBinding, "-v", extensionsBinding, "-m", "800m", "--memory-swap", "1g", img).CombinedOutput()
 	if err != nil {
-		errStr := fmt.Sprintf("Error creating container: %s\n%s", err.Error(), o)
-		log.Println(errStr)
+		h.l.Error("failed to create and start container", "error", err, "output", out)
 		return
 	}
-	output := strings.TrimSpace(string(o))
 
-	log.Printf("Started container | user %s | id %s | code-server port %s | driver port %s", user, output, csBinding, driverBinding)
+	// Output should be the container ID
+	output := strings.TrimSpace(string(out))
 
 	// Store container info
 	(*h.containers)[user] = &domain.Container{
@@ -84,7 +82,6 @@ func (h *StartHandler) Handle(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Write([]byte("Container started"))
-
 }
 
 func (h *StartHandler) getFreePorts() (int, int) {

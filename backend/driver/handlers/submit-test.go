@@ -5,7 +5,6 @@ import (
 	"encoding/xml"
 	"github.com/kova98/codeinteractive/driver/models"
 	"github.com/kova98/codeinteractive/driver/util"
-	"log"
 	"log/slog"
 	"net/http"
 	"os"
@@ -15,11 +14,11 @@ import (
 )
 
 type SubmitTestHandler struct {
-	L *slog.Logger
+	l *slog.Logger
 }
 
 func NewSubmitTestHandler(l *slog.Logger) *SubmitTestHandler {
-	return &SubmitTestHandler{L: l}
+	return &SubmitTestHandler{l: l}
 }
 
 func (h *SubmitTestHandler) Handle(w http.ResponseWriter, r *http.Request) {
@@ -37,7 +36,7 @@ func (h *SubmitTestHandler) Handle(w http.ResponseWriter, r *http.Request) {
 		if check.Type == "FileContains" {
 			data, err := os.ReadFile(path.Join(dirPath, check.File))
 			if err != nil {
-				log.Println("Error reading file:", err)
+				h.l.Error("SubmitTest: error reading file", "error", err)
 				util.BadRequest(w, "Failed to read file: "+err.Error())
 				return
 			}
@@ -61,7 +60,7 @@ func (h *SubmitTestHandler) Handle(w http.ResponseWriter, r *http.Request) {
 	output, err := util.ExecuteCmds([][]string{{"dotnet", "test", req.TestProject, "-l", "\"trx;logfilename=/tmp/test-results.trx\""}}, dirPath)
 	if err != nil && !strings.Contains(output, "Starting test execution") {
 		// Return error if the tests never ran
-		log.Println(err, output)
+		h.l.Error("SubmitTest: tests never ran", "error", err, "output", output)
 		util.InternalServerError(w)
 		return
 	}
@@ -83,14 +82,14 @@ func (h *SubmitTestHandler) Handle(w http.ResponseWriter, r *http.Request) {
 	// Parse the test results
 	data, err := os.ReadFile("/tmp/test-results.trx")
 	if err != nil {
-		log.Println("Failed to read file: " + err.Error())
+		h.l.Error("SubmitTest: failed to read file", "error", err.Error())
 		util.InternalServerError(w)
 		return
 	}
 	var testRun models.TestRun
 	err = xml.Unmarshal(data, &testRun)
 	if err != nil {
-		log.Println("Failed to unmarshal XML: " + err.Error())
+		h.l.Error("SubmitTest: Failed to unmarshal XML", "error", err.Error())
 		util.InternalServerError(w)
 		return
 	}
