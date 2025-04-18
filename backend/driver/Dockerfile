@@ -13,6 +13,11 @@ WORKDIR /app
 USER root
 RUN chmod -R 777 /tmp
 
+# Install .NET 8 SDK
+RUN wget https://dotnet.microsoft.com/download/dotnet/scripts/v1/dotnet-install.sh -O /tmp/dotnet-install.sh && \
+    chmod +x /tmp/dotnet-install.sh && \
+    /tmp/dotnet-install.sh --channel 8.0 --install-dir /usr/share/dotnet
+
 # Install code-server
 COPY code-server-install.sh /tmp/
 RUN chmod +x /tmp/code-server-install.sh && sh -x /tmp/code-server-install.sh
