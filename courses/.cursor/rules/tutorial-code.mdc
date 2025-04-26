@@ -1,0 +1,37 @@
+---
+description: Document describing the format to be followed when creating tutorial code
+globs: 
+alwaysApply: false
+---
+## Cursor Rule: tutorial-code (Generic)
+
+### 1. Directory and File Structure
+- With simple tutorials, each step is a flat folder containing all files needed to run that step.
+- More complex projects can have more complex hierarchies
+- From the first code step onward, each step includes a minimal, runnable project file (e.g., `*.csproj`, `package.json`, `pyproject.toml`, etc.) as appropriate for the language.
+- Each step contains the completed code from the previous step, plus the new changes for the current step.
+- Only add new files or code when introduced by the tutorial content.
+- Exceptionally, add helper code to make the tutorial clearer. 
+
+### 2. Code Evolution
+- Key files (e.g., main model, main logic) should match exactly what is shown in the content for that step.
+- Only add properties, functions, or annotations after the challenge or instruction that introduces them.
+- Do not include extra code, logic, or comments not present in the content.
+- No need to delete files unless explicitly stated in the content of the tutorial. 
+
+### 3. Namespaces, Imports, and Project Structure
+- All files use the namespace/module/package structure appropriate for the language and project.
+- The project is always runnable with the standard command for that language (e.g., `dotnet run`, `npm start`, `python main.py`).
+
+### 4. Step Content and Challenges
+- The code in each step should start with the previous challenge completed.
+- The code for each step should be minimal, focused, and match the learning objective for that step.
+- Do not include solution code for the current step's challenge in the starting files for that step.
+
+### 5. Readme and Entry Points
+- If a step's challenge is to create a file (e.g., main entry point), that file should not be present in the step's starting files. If this is the first step of the first chapter, Use an empty `README.md` instead. 
+
+### 6. General Best Practices
+- Prefer a flat folder structure unless a nested structure is absolutely necessary for the concept being taught.
+- All code samples must be directly runnable with the provided project file and dependencies.
+- Avoid unnecessary comments or boilerplate; keep code as simple as possible. 
