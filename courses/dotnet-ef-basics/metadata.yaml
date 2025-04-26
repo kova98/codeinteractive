@@ -1,0 +1,105 @@
+repo: https://github.com/kova98/course-dotnet-ef-basics
+
+chapters:
+  - value: 1
+    label: "Getting Started"
+  # - value: 2
+  #   label: "Modeling Real-World Data"
+  # - value: 3
+  #   label: "Migrations and Database Management"
+  # - value: 4
+  #   label: "Advanced Querying and Operations"
+  # - value: 5
+  #   label: "Organizing and Scaling Your Codebase"
+
+steps:
+  - id: 1
+    chapter: 1
+    part: 1
+    label: "Project Setup"
+    canRun: true
+    openFile: "README.md"
+    checks:
+      - type: Builds
+        message: "Project failed to build"
+
+  - id: 2
+    chapter: 1
+    part: 2
+    label: "Creating Data Models"
+    canRun: true
+    openFile: "Book.cs"
+    checks:
+      - type: FileExists
+        file: "LibraryContext.cs"
+        message: "LibraryContext.cs file is missing. Did you forget to create it?"
+      - type: FileContains
+        value: "public class Book"
+        file: "Book.cs"
+        message: "Book class is not defined correctly"
+      - type: FileContains
+        value: "public int PublicationYear { get; set; }"
+        file: "Book.cs"
+        message: "PublicationYear property is missing"
+      - type: FileContains
+        value: "public string Genre { get; set; }"
+        file: "Book.cs"
+        message: "Genre property is missing"
+      - type: FileContains
+        value: "public int PageCount { get; set; }"
+        file: "Book.cs"
+        message: "PageCount property is missing"
+      - type: Builds
+        message: "Project failed to build"
+  - id: 3
+    chapter: 1
+    part: 3
+    label: "Creating DbContext"
+    canRun: true
+    openFile: "LibraryContext.cs"
+    checks:
+      - type: FileExists
+        file: "LibraryContext.cs"
+        message: "The file LibraryContext.cs is missing"
+      - type: FileContains
+        value: "public class LibraryContext : DbContext"
+        file: "LibraryContext.cs"
+        message: "LibraryContext class is not defined correctly"
+      - type: Builds
+        message: "Project failed to build"
+
+  - id: 4
+    chapter: 1
+    part: 4
+    label: "Searching and Updating"
+    canRun: true
+    openFile: "Program.cs"
+    checks:
+      - type: FileContains
+        value: ".Where("
+        file: "Program.cs"
+        message: "You should use .Where to search for books."
+      - type: FileContains
+        value: ".SaveChanges()"
+        file: "Program.cs"
+        message: "You should call SaveChanges after updating a book."
+      - type: Builds
+        message: "Project failed to build"
+
+  - id: 5
+    chapter: 1
+    part: 5
+    label: "Deleting Books"
+    canRun: true
+    openFile: "Program.cs"
+    checks:
+      - type: FileContains
+        value: ".Remove("
+        file: "Program.cs"
+        message: "You should use .Remove to delete a book."
+      - type: FileContains
+        value: ".SaveChanges()"
+        file: "Program.cs"
+        message: "You should call SaveChanges after deleting a book."
+      - type: Builds
+        message: "Project failed to build" 
