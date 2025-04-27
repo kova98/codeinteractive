@@ -35,6 +35,34 @@ func (h *SubmitRunHandler) Handle(w http.ResponseWriter, r *http.Request) {
 	dirPath := util.GetCoursePath(req.User, req.CourseID)
 	response := models.SubmitRunResponse{}
 
+	// Do FileExists and DirectoryExists checks
+	for _, check := range req.Checks {
+		if check.Type == "FileExists" || check.Type == "DirectoryExists" {
+			if check.File == "" {
+				h.l.Error(fmt.Sprintf("empty name in %s check", check.Type))
+				util.BadRequest(w, fmt.Sprintf("Empty name in %s check", check.Type))
+				return
+			}
+
+			_, err := os.Stat(path.Join(dirPath, check.File))
+			exists := err == nil || !os.IsNotExist(err)
+
+			if !exists {
+				h.l.Info("check:"+check.Type, "ok", false, "file", check.File)
+				response.FailedChecks = append(response.FailedChecks, check)
+				if check.Message == "" {
+					check.Message = "Expected " + check.File + " to exist"
+				}
+				response.Errors = append(response.Errors, check.Message)
+			}
+		}
+	}
+
+	if len(response.FailedChecks) > 0 {
+		util.Ok(w, response)
+		return
+	}
+
 	// Do FileContains checks before running any other checks
 	for _, check := range req.Checks {
 		if check.Type == "FileContains" {
@@ -80,7 +108,6 @@ func (h *SubmitRunHandler) Handle(w http.ResponseWriter, r *http.Request) {
 		if check.Type == "Builds" {
 			output, err := util.ExecuteCmds([][]string{{"dotnet", "build"}}, dirPath)
 			if err == nil { // build passed
-				h.l.Info("check:Builds", "ok", true, "output", output)
 				built = true
 				break
 			}
