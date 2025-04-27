@@ -58,18 +58,18 @@ export const tutorialSections: TutorialSection[] = [
     description: 'Essential components for modern .NET applications',
     tutorials: [
       {
-        title: 'Entity Framework Basics',
+        title: 'Entity Framework Fundamentals',
         id: 'dotnet-ef-basics',
         type: 'tutorial',
         level: 'Intermediate',
         description: 'Master database operations with Entity Framework',
         href: '/tutorials/ef-basics',
         chapters: [
-          { title: 'First database', duration: 45 },
-          { title: 'Data models', duration: 60 },
-          { title: 'CRUD operations', duration: 60 },
-          { title: 'Relationships', duration: 75 },
-          { title: 'Advanced queries', duration: 60 },
+          { title: 'Getting Started', duration: 45 },
+          { title: 'Modeling Real-World Data', duration: 60 },
+          { title: 'Migrations and Database Management', duration: 50 },
+          { title: 'Advanced Querying and Operations', duration: 60 },
+          { title: 'Organizing and Scaling Your Codebase', duration: 40 },
         ],
       },
       {
