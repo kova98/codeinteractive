@@ -185,15 +185,6 @@ tutorial-name/
      message: "Models directory is missing"
    ```
 
-6. **Package Checks**
-   - Verifies NuGet packages are installed
-   - Example:
-   ```yaml
-   - type: PackageExists
-     package: "Microsoft.EntityFrameworkCore"
-     message: "Entity Framework Core package is not installed"
-   ```
-
 ## Check Combinations
 You can combine multiple checks to create more complex validations:
 

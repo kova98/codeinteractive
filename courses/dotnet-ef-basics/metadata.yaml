@@ -26,7 +26,7 @@ steps:
   - id: 2
     chapter: 1
     part: 2
-    label: "Creating Data Models"
+    label: "Creating Your First Model"
     canRun: true
     openFile: "Book.cs"
     checks:
@@ -37,36 +37,22 @@ steps:
         value: "public class Book"
         file: "Book.cs"
         message: "Book class is not defined correctly"
-      - type: FileContains
-        value: "public int PublicationYear { get; set; }"
-        file: "Book.cs"
-        message: "PublicationYear property is missing"
-      - type: FileContains
-        value: "public string Genre { get; set; }"
-        file: "Book.cs"
-        message: "Genre property is missing"
-      - type: FileContains
-        value: "public int PageCount { get; set; }"
-        file: "Book.cs"
-        message: "PageCount property is missing"
       - type: Builds
         message: "Project failed to build"
+        
   - id: 3
     chapter: 1
     part: 3
-    label: "Creating DbContext"
+    label: "Working with the Database"
     canRun: true
-    openFile: "LibraryContext.cs"
+    openFile: "Program.cs"
     checks:
-      - type: FileExists
-        file: "LibraryContext.cs"
-        message: "The file LibraryContext.cs is missing"
-      - type: FileContains
-        value: "public class LibraryContext : DbContext"
-        file: "LibraryContext.cs"
-        message: "LibraryContext class is not defined correctly"
       - type: Builds
         message: "Project failed to build"
+      - type: OutputContains
+        args: []
+        value: Books in database
+        message: Your program should display the number of books in the database.
 
   - id: 4
     chapter: 1
@@ -76,11 +62,11 @@ steps:
     openFile: "Program.cs"
     checks:
       - type: FileContains
-        value: ".Where("
+        value: \.Where\(   
         file: "Program.cs"
         message: "You should use .Where to search for books."
       - type: FileContains
-        value: ".SaveChanges()"
+        value: \.SaveChanges\(
         file: "Program.cs"
         message: "You should call SaveChanges after updating a book."
       - type: Builds
@@ -94,11 +80,11 @@ steps:
     openFile: "Program.cs"
     checks:
       - type: FileContains
-        value: ".Remove("
+        value: \.Remove\(
         file: "Program.cs"
         message: "You should use .Remove to delete a book."
       - type: FileContains
-        value: ".SaveChanges()"
+        value: \.SaveChanges\(
         file: "Program.cs"
         message: "You should call SaveChanges after deleting a book."
       - type: Builds

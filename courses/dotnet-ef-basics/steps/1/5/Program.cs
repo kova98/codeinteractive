@@ -1,5 +1,3 @@
-using EfBasics;
-
 using var db = new LibraryContext();
 
 // Example: Find all available books
@@ -22,7 +20,7 @@ if (firstAvailable != null)
 // Print updated status
 Console.WriteLine("Library status:");
 foreach (var book in db.Books)
-{
+{ 
     var status = book.IsAvailable ? "Available" : "Unavailable";
     Console.WriteLine($"- {book.Title} ({status})");
 } 
