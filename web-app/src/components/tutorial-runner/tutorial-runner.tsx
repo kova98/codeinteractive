@@ -247,6 +247,7 @@ export default function TutorialRunner({
             height="100%"
             sandbox="allow-same-origin allow-scripts"
             className="w-full h-full"
+            allow="clipboard-read; clipboard-write"
           />
         </ResizablePanel>
       </ResizablePanelGroup>
