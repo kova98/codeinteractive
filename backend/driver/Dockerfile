@@ -13,10 +13,13 @@ WORKDIR /app
 USER root
 RUN chmod -R 777 /tmp
 
-# Install .NET 8 SDK
+# Install .NET 8 SDK, and EF Core tools
 RUN wget https://dotnet.microsoft.com/download/dotnet/scripts/v1/dotnet-install.sh -O /tmp/dotnet-install.sh && \
     chmod +x /tmp/dotnet-install.sh && \
-    /tmp/dotnet-install.sh --channel 8.0 --install-dir /usr/share/dotnet
+    /tmp/dotnet-install.sh --channel 8.0 --install-dir /usr/share/dotnet && \
+    dotnet tool install --global dotnet-ef --version 9.*
+
+ENV PATH="${PATH}:/root/.dotnet/tools"
 
 # Install code-server
 COPY code-server-install.sh /tmp/
