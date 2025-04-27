@@ -1,4 +1,10 @@
 build:
+	@containers=$$(docker ps -a --filter "ancestor=kova98k/codeinteractive:driver" --format "{{.ID}}"); \
+	if [ -n "$$containers" ]; then \
+		docker rm -f $$containers; \
+	else \
+		echo "No containers found for the image 'kova98k/codeinteractive:driver'."; \
+	fi; \
 	docker build -t kova98k/codeinteractive:driver ./driver
 	docker build -t kova98k/codeinteractive:orchestrator ./orchestrator
 
