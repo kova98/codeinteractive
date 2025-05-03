@@ -30,7 +30,7 @@ export default function StartButton({ tutorialId }: StartButtonProps) {
     loadUser();
   }, []);
 
-  const enabledCourses = ['dotnet-unit-testing', 'dotnet-csharp-basics', 'dotnet-calculator-project', 'dotnet-todo-project', 'dotnet-ef-basics'];
+  const enabledCourses = ['dotnet-unit-testing', 'dotnet-csharp-basics', 'dotnet-calculator-project', 'dotnet-todo-project', 'dotnet-ef-basics', 'dotnet-chat-app'];
 
   const handleClick = (e: React.MouseEvent) => {
     posthog.capture('tutorial_button_clicked', {

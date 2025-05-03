@@ -160,11 +160,10 @@ export const tutorialSections: TutorialSection[] = [
         description: 'Build a full-featured chat application',
         href: '/tutorials/chat-app',
         chapters: [
-          { title: 'Backend setup', duration: 75 },
-          { title: 'Real-time chat', duration: 90 },
-          { title: 'User management', duration: 75 },
-          { title: 'File sharing', duration: 90 },
-          { title: 'Deployment', duration: 60 },
+          { title: 'Simple Chat App', duration: 60 },
+          { title: 'Connection Management', duration: 75 },
+          { title: 'Groups and Rooms', duration: 60 },
+          { title: 'Production Ready', duration: 90 },
         ],
       },
       {
