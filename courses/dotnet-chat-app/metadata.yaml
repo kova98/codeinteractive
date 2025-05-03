@@ -1,0 +1,36 @@
+repo: https://github.com/kova98/course-dotnet-chat-app
+
+chapters:
+  - value: 1
+    label: "Simple Chat App"
+  # - value: 2
+  #   label: "Connection Management"
+  # - value: 3
+  #   label: "Groups and Rooms"
+  # - value: 4
+  #   label: "Production Ready"
+
+steps:
+  - id: 1.1
+    chapter: 1
+    part: 1
+    label: "Server Setup"
+    canRun: true
+    openFile: "Program.cs"
+    checks:
+      - type: FileExists
+        file: "Program.cs"
+        message: "Program.cs file is missing"
+      - type: FileExists
+        file: "ChatHub.cs"
+        message: "ChatHub.cs is missing"
+        
+  - id: 1.2
+    chapter: 1
+    part: 2
+    label: "Client Setup"
+    canRun: true
+    openFile: "wwwroot/chat.js"
+    checks:
+      - type: FileExists
+        file: "wwwroot/index.html"
