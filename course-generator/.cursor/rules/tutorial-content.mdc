@@ -1,0 +1,272 @@
+---
+description: Document describing the format to be followed when creating tutorial content
+globs: 
+alwaysApply: false
+---
+
+# Interactive Tutorial Template
+
+## Directory Structure
+```
+tutorial-name/
+├── metadata.yaml          # Tutorial configuration and steps
+├── content/              # Markdown content for each step
+│   ├── 1.1.md           # Content for Chapter 1, Step 1
+│   ├── 1.2.md           # Content for Chapter 1, Step 2
+│   └── ...
+├── steps/                # Code for each step
+│   ├── 1/               # Chapter 1
+│   │   ├── 1/           # Step 1
+│   │   │   ├── Program.cs
+│   │   │   └── ...
+│   │   ├── 2/           # Step 2
+│   │   │   ├── Program.cs
+│   │   │   └── ...
+│   │   └── ...
+│   ├── 2/               # Chapter 2
+│   │   └── ...
+│   └── ...
+```
+
+## File Types and Their Purpose
+
+1. **metadata.yaml**
+   - Contains tutorial configuration
+   - Defines chapters and steps
+   - Specifies validation checks
+   - Example structure:
+   ```yaml
+   repo: <github-repository-url>
+
+   chapters:
+     - value: <chapter-number>
+       label: <chapter-title>
+
+   steps:
+     - id: <step-id>
+       chapter: <chapter-number>
+       part: <part-number>
+       label: <step-title>
+       canRun: <true/false>
+       openFile: <file-to-open>
+       checks:
+         - type: <check-type>
+           # Additional check parameters...
+   ```
+2. **content/ Directory**
+   - Contains markdown files for each step
+   - Naming convention: `<chapter>.<step>.md`
+   - Each file contains:
+     - Step description
+     - Learning objectives
+     - Instructions
+     - Explanations
+     - Code examples
+
+3. **steps/ Directory**
+   - Contains code for each step
+   - Organized by chapter and step number
+   - Each step directory contains complete, runnable code
+   - Code should be minimal and focused on the step's objectives
+   - Code should contain at least the previous step's completed challenge
+
+## Best Practices
+
+1. **Content Organization**
+   - Each step should be self-contained
+   - Content should be clear and concise
+   - Include both theory and practical examples
+   - Use consistent formatting
+
+2. **Code Organization**
+   - Each step's code should be complete to match the content and ready for user to solve the challenge
+   - Each step builds upon the previous, like you would when developing a project
+   - Code should demonstrate the specific concept being taught
+   - Avoid leaving comments unless necessary
+   - Follow best practices for the language/framework
+   - Use as little code as possible, prefer simple over clever
+
+3. **Step Progression**
+   - Start with basic concepts
+   - Build complexity gradually
+   - Each step should build on previous knowledge
+   - Include appropriate checks and validations
+
+4. **Validation Checks**
+   - Be specific and clear
+   - Test both success and failure cases
+   - Include helpful error messages
+   - Verify both code structure and functionality
+
+
+## C# Specific Best Practices
+
+1. **Simplicity**
+   - prefer console applications whenever possible. 
+   - prefer Minimal API over Controllers
+   - keep dependencies to minimum
+   - keep project settings and boilerplate to minimum
+
+## Available Check Types
+
+1. **Build Checks**
+   - Verifies that the code compiles successfully
+   - Example:
+   ```yaml
+   - type: Builds
+     message: "Project failed to build. Fix all errors and try again."
+   ```
+
+2. **Output Checks**
+   - Verifies program output matches expected values
+   - Parameters:
+     - `args`: Command line arguments to pass
+     - `value`: Expected output to match
+     - `invert`: Optional boolean to invert the check
+     - `message`: Error message if check fails
+   - Examples:
+   ```yaml
+   # Basic output check
+   - type: OutputContains
+     args: ["hello"]
+     value: "Hello, World!"
+     message: "Program should output 'Hello, World!' when given 'hello'"
+
+   # Inverted check (output should NOT contain)
+   - type: OutputContains
+     args: ["test"]
+     value: "Error"
+     invert: true
+     message: "Program should not output 'Error' for valid input"
+   ```
+
+3. **File Content Checks**
+   - Verifies specific code patterns exist in files
+   - Parameters:
+     - `value`: Pattern to search for (can be regex)
+     - `file`: File to check
+     - `message`: Error message if check fails
+   - Examples:
+   ```yaml
+   # Check for class definition
+   - type: FileContains
+     value: "class Program"
+     file: Program.cs
+     message: "Program.cs should contain a Program class"
+
+   # Check for method with specific parameters
+   - type: FileContains
+     value: "public void Calculate\\(int a, int b\\)"
+     file: Calculator.cs
+     message: "Calculator class should have a Calculate method with two int parameters"
+
+   # Check for using statement
+   - type: FileContains
+     value: "using System;"
+     file: Program.cs
+     message: "Program.cs should include System namespace"
+   ```
+
+4. **File Existence Checks**
+   - Verifies that required files exist
+   - Example:
+   ```yaml
+   - type: FileExists
+     file: Program.cs
+     message: "Program.cs file is missing"
+   ```
+
+5. **Directory Checks**
+   - Verifies directory structure
+   - Example:
+   ```yaml
+   - type: DirectoryExists
+     path: "Models"
+     message: "Models directory is missing"
+   ```
+
+## Check Combinations
+You can combine multiple checks to create more complex validations:
+
+```yaml
+- id: 1
+  chapter: 1
+  part: 1
+  label: "Basic Setup"
+  checks:
+    # Verify project structure
+    - type: DirectoryExists
+      path: "Models"
+      message: "Models directory is missing"
+    - type: DirectoryExists
+      path: "Data"
+      message: "Data directory is missing"
+    
+    # Verify required files
+    - type: FileExists
+      file: "Program.cs"
+      message: "Program.cs is missing"
+    
+    # Verify code structure
+    - type: FileContains
+      value: "class Program"
+      file: "Program.cs"
+      message: "Program.cs should contain a Program class"
+    
+    # Verify build
+    - type: Builds
+      message: "Project failed to build"
+```
+
+## Example Tutorial Structure
+
+1. **Basic Setup (Chapter 1)**
+   - Step 1: Project Creation
+     - content/1.1.md
+     - steps/1/1/Program.cs
+   - Step 2: Basic Configuration
+     - content/1.2.md
+     - steps/1/2/Program.cs
+
+2. **Core Concepts (Chapter 2)**
+   - Step 1: Basic Operations
+     - content/2.1.md
+     - steps/2/1/Program.cs
+   - Step 2: Error Handling
+     - content/2.2.md
+     - steps/2/2/Program.cs
+
+## Content File Template (content/X.Y.md)
+```markdown
+# [Concept Title]
+
+[Introduction paragraph explaining the concept]
+
+[Code example or explanation]
+
+```language
+[Code snippet]
+```
+
+[Explanation of what's happening]
+
+[More detailed explanation of concepts]
+
+[Additional examples or edge cases]
+
+### [Sub-topic or Challenge]
+
+[Instructions for the challenge]
+
+[Code example showing what to modify]
+
+```language
+[Code to modify]
+```
+
+[Additional context or hints if needed]
+```
+
+## Example Content File
+
+[1.3.md](mdc:dotnet-csharp-basics/content/1.3.md)

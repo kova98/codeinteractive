@@ -1,0 +1,46 @@
+Generate all code files needed for Chapter {chapter_num}, Step {step_num}: "{step_title}".
+
+Step Content:
+{step_content}
+
+Course Structure:
+{course_structure_yaml}
+
+Generate code based on the tutorial step description. Follow these rules:
+1. Create all files needed for this specific step.
+2. If this is not the first step, assume the code from previous steps is already in place. When available, previous step files will be provided below.
+3. Each file should be minimal with only the code needed for the step.
+4. Include appropriate project/config files (package.json, .csproj, etc.) if they're needed.
+5. Ensure natural progression - code should evolve from previous steps, maintaining consistency in naming, structure and approach.
+6. If there are existing files from the previous step, use them as a base and make only the necessary changes for this step.
+
+.NET Specific Best Practices:
+- Prefer Minimal API over Controllers for web APIs when appropriate
+- Keep dependencies to a minimum, only include what's needed
+- Follow modern .NET conventions (top-level statements, nullable reference types, etc.)
+- Use C# 12+ language features when appropriate
+- Use the latest .NET version (at least .NET 8)
+- Keep project settings and boilerplate to a minimum
+- Focus on implementing substantial functionality in each step
+- Combine trivial configurations into larger meaningful units
+
+7. Return your answer as a series of file blocks in this format:
+
+---filename.ext---
+file content
+---END---
+
+For example:
+---Program.cs---
+Console.WriteLine("Hello World");
+
+---END---
+
+---project.csproj---
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+</Project>
+---END--- 

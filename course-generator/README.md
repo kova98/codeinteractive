@@ -16,14 +16,11 @@ Generator is a utility that will:
 ```bash
 
 # Enter venv
-python3 -m venv env
-source env/bin/activate  
+python3 -m venv venv --system-site-packages
+source venv/bin/activate
 
 # Install dependencies
 pip install -r requirements.txt
-
-# Run
-python -m src.cli generate-outline "TOPIC"
 
 # First, generate the course outline
 python -m src.cli generate-outline "Your Course Topic"
@@ -32,11 +29,21 @@ python -m src.cli generate-outline "Your Course Topic"
 python -m src.cli generate-and-split 1
 python -m src.cli generate-and-split 2
 
-# Or generate and then split
+# Or, use individual commands for more control
 python -m src.cli generate-chapter 1
 python -m src.cli split-chapter 1
 
+# Generate code for a specific chapter
+python -m src.cli generate-code 1
+
+# Generate code for all chapters
+python -m src.cli generate-all-code
+
 ```
 
+## Generating course outline training data
 
+```bash
+python src/generate_training_data.py
+```
 

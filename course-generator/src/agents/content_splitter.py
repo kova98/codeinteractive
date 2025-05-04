@@ -1,67 +1,88 @@
 import os
 import re
 import yaml
+from typing import List
 
 class ContentSplitter:
     def __init__(self):
         pass
         
-    def split_chapter_content(self, chapter_num: int, chapter_content_path: str, course_structure_path: str, output_dir: str = 'out/content'):
+    def split_chapter_content(self, chapter_num: int, content_file: str, course_structure_file: str, output_dir: str) -> List[str]:
         """
-        Splits the chapter content into individual step files
+        Split chapter content into step files.
         
         Args:
-            chapter_num: The chapter number
-            chapter_content_path: Path to the chapter content file
-            course_structure_path: Path to the course structure YAML
-            output_dir: Output directory for individual step files
-        
+            chapter_num (int): Chapter number
+            content_file (str): Path to the chapter content markdown file
+            course_structure_file (str): Path to the course structure YAML file
+            output_dir (str): Directory to save the step files
+            
         Returns:
-            List of file paths that were created
+            List[str]: List of created file paths
         """
-        try:
-            # Load chapter content
-            with open(chapter_content_path, 'r') as f:
-                chapter_content = f.read()
+        print(f"Splitting chapter {chapter_num} content from {content_file}")
+        
+        # Read the chapter content
+        with open(content_file, 'r') as f:
+            content = f.read()
+        
+        # Get step titles from the course structure
+        with open(course_structure_file, 'r') as f:
+            course = yaml.safe_load(f)
+            
+        # Make sure the chapter exists
+        if not course or 'chapters' not in course or chapter_num > len(course['chapters']):
+            print(f"Chapter {chapter_num} not found in course structure")
+            return []
+            
+        chapter = course['chapters'][chapter_num - 1]
+        if 'steps' not in chapter:
+            print(f"No steps found for chapter {chapter_num}")
+            return []
+            
+        steps = chapter['steps']
+        step_titles = [step['title'] for step in steps]
+        print(f"Found {len(step_titles)} step titles in course structure")
+        
+        # Split content into sections by ## headings
+        sections = re.split(r'^##\s+', content, flags=re.MULTILINE)
+        
+        # Skip the first section if it's empty
+        if sections and not sections[0].strip():
+            sections = sections[1:]
+        
+        print(f"Found {len(sections)} sections in content")
+        
+        # Ensure we have the same number of sections as steps
+        if len(sections) != len(step_titles):
+            print(f"Warning: Number of sections ({len(sections)}) does not match number of steps ({len(step_titles)})")
+            
+        # Create output directory if it doesn't exist
+        os.makedirs(output_dir, exist_ok=True)
+        
+        created_files = []
+        
+        # Write each section to a separate file
+        for idx, section in enumerate(sections):
+            if idx >= len(step_titles):
+                print(f"Warning: No title found for section {idx + 1}, skipping")
+                continue
                 
-            # Load course structure
-            with open(course_structure_path, 'r') as f:
-                course_structure = yaml.safe_load(f)
+            # Use step title in filename
+            title = step_titles[idx]
+            step_number = idx + 1
+            
+            # Create filename as chapter.step.md
+            filename = f"{chapter_num}.{step_number}.md"
+            filepath = os.path.join(output_dir, filename)
+            
+            # Add the title back to the content
+            section_with_title = f"## {title}\n\n{section.strip()}"
+            
+            with open(filepath, 'w') as f:
+                f.write(section_with_title)
                 
-            # Get chapter info
-            if 'chapters' not in course_structure or chapter_num > len(course_structure['chapters']):
-                print(f"[ERROR] Invalid chapter number: {chapter_num}. The course has {len(course_structure['chapters'])} chapters.")
-                return None
-                
-            chapter = course_structure['chapters'][chapter_num - 1]
-            step_titles = [step['title'] for step in chapter['steps']]
+            print(f"Created {filepath}")
+            created_files.append(filepath)
             
-            # Create output directory if it doesn't exist
-            os.makedirs(output_dir, exist_ok=True)
-            
-            # Split content by step titles (## headings)
-            # This regex matches Markdown h2 headings (## Title)
-            step_contents = re.split(r'(?=^## )', chapter_content, flags=re.MULTILINE)
-            
-            # Remove any empty sections
-            step_contents = [content.strip() for content in step_contents if content.strip()]
-            
-            # Make sure step_contents doesn't exceed the number of steps in the course structure
-            if len(step_contents) > len(step_titles):
-                print(f"[WARNING] More content sections ({len(step_contents)}) than steps in the course structure ({len(step_titles)}). Extra sections will be ignored.")
-                step_contents = step_contents[:len(step_titles)]
-            
-            # Write each step to a separate file
-            created_files = []
-            for i, content in enumerate(step_contents, 1):
-                file_path = os.path.join(output_dir, f"{chapter_num}.{i}.md")
-                with open(file_path, 'w') as f:
-                    f.write(content.strip())
-                created_files.append(file_path)
-                print(f"[INFO] Created file: {file_path}")
-            
-            return created_files
-            
-        except Exception as e:
-            print(f"[ERROR] Failed to split chapter content: {e}")
-            return None 
+        return created_files 

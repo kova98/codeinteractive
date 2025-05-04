@@ -3,23 +3,69 @@ Design a concise, practical tutorial outline on {topic}.
 Requirements:
 
 - Keep the course minimal and focused, using only features necessary to teach the core topic.
-- Break the content into 3–5 sequential chapters, moving from basic to more advanced topics.
-- Each chapter must contain 3–6 concrete steps.
+- Break the content into 3-5 sequential chapters, moving from basic to more advanced topics.
+- Each chapter must contain 2-5 concrete steps.
 - Each step must:
   - Teach one specific, practical skill or concept only.
   - Be hands-on, with a testable outcome or result.
   - Depend on previous steps—the tutorial should progress logically.
-  - Have a clear, brief title that describes the goal of that step (e.g., "Adding Login Endpoint" rather than "Add a login endpoint").
+  - Have a clear, brief title that describes the goal of that step. Avoid imperative mood. 
+    - Example: prefer "Configuring JWT Bearer Auth" over "Configure JWT Bearer Auth"
+    - Example: prefer "JWT Authentication" over "Add JWT Bearer Auth"
   - An ideal title is only 1-3 words long.
-  - Avoid imperative mood (e.g., prefer “Configuring JWT Bearer Auth” over “Configure JWT Bearer Auth”).
+  
+- Each step should represent a significant and meaningful unit of work (not just a single command or trivial setup)
+- Focus only on the essentials: Avoid testing, logging, and other unimportant details
+- Focus on local development only (do NOT include deployment steps to IIS, Azure, or any hosting service)
+- Assume users already have an IDE/editor (do NOT include steps for installing any IDE)
+- Assume users already installed the necessary languages 
+- If you need to introduce a database, use SQLite (do NOT include SQL Server, MySQL, etc.)
+- Use minimal dependencies and modern practices
+- Start with an empty project - do NOT include steps like "Install X" or "Setup Y" that are just a couple of commands
+- Introduce concepts as the need arises, e.g. do not add and configure a database until there is a need to persist things.
+- Combine trivial setup tasks into a single meaningful step (e.g., "Project Initialization" rather than separate steps for creating project, adding packages)
+- For .NET projects specifically:
+  - Skip standard package installations or obvious commands like "dotnet new" 
+  - Skip steps that just install NuGet packages
+  - Focus instead on the actual code that implements functionality
+  - Combine minor configurations into one meaningful step
+  - Prefer minimal API approach where appropriate
 
 Focus: Practical implementation > theory. Minimize explanation and maximize useful actions.
-Response Format: Return valid, properly indented YAML. Every title MUST end with a newline. Return only this structure—no explanation or text outside the YAML:
+Response Format: Return valid, properly indented YAML. Every title MUST end with a newline. The outline MUST include a slug field that is a URL-friendly version of the title. Return only this structure—no explanation or text outside the YAML:
 
-title: Tutorial Title 
+title: Tutorial Title
+slug: tutorial-title
 chapters: 
   - title: First Chapter 
     steps: 
     - title: First Practical Step 
     - title: Second Practical Step 
-    - title: Third Practical Step 
+    - title: Third Practical Step
+
+Example of a good course outline:
+
+title: .NET URL Shortener Tutorial
+slug: dotnet-url-shortener
+chapters:
+  - title: Project Foundation
+    steps:
+      - title: Project Initialization
+      - title: Data Model Design
+      - title: Database Configuration
+
+  - title: Core Functionality
+    steps:
+      - title: URL Validation
+      - title: Shortening Algorithm
+      - title: Storage Implementation
+      - title: RESTful Endpoints
+      - title: Error Handling
+      - title: Redirect Logic
+
+  - title: User Interface
+    steps:
+      - title: Basic UI Layout
+      - title: Input Form
+      - title: Result Display
+      - title: Analytics Dashboard
