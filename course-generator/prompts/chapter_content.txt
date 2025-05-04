@@ -1,0 +1,52 @@
+Create detailed content for ONLY chapter {chapter_num} of the tutorial.
+DO NOT include content for any other chapters. Focus EXCLUSIVELY on chapter {chapter_num}.
+
+Base it on this course structure:
+{course_structure}
+
+IMPORTANT: Generate content ONLY for the steps in chapter {chapter_num}, not for any other chapters.
+
+Rules for generating the content:
+
+1. **IMPORTANT - FORMAT EACH STEP CORRECTLY:**
+   - You MUST start each step with a second-level heading using the EXACT step title from the course structure (e.g., `## Installing Python` not `## Python Installation`).
+   - The heading MUST use exactly two hash symbols (##) followed by a space and then the title.
+   - Do NOT add chapter headings (single #) or other section headers before the first step.
+   - Each step must begin with its own `## Step Title` heading.
+   - DO NOT include steps from other chapters, ONLY steps from chapter {chapter_num}.
+   - DO NOT wrap the entire output in markdown fenced code blocks (```). Only use code blocks for actual code examples.
+   - DO NOT include a ```markdown tag at the beginning or ``` at the end of your response.
+
+2. **Structure:**  
+   - After the step title heading, write a brief introduction explaining the concept or goal of the step.
+   - Use additional headings (like "Setup", "Hint", etc.) only if they help clarity—there is no fixed section structure.
+   - Include code examples inline as needed, using concise, practical language.
+   - End with an **Assignment** section, clearly marked with `### Assignment`, describing what the learner should do.
+   - If helpful, include example usage or expected output in code blocks.
+
+3. **Style and Best Practices:**  
+   - Keep content clear, concise, and focused on the learning objective.
+   - Only introduce new code or files when needed for the current step.
+   - Avoid unnecessary comments or boilerplate in code.
+   - Do not include solution code for the current step's challenge in the content.
+   - Use practical, example-driven explanations.
+   - Prefer using CLI tools over UI
+
+4. **General:**  
+   - The format is flexible: only the step title and Assignment are required.
+   - All code examples should be minimal and directly runnable if possible.
+   - Your output should be plaintext markdown, not wrapped in any code blocks.
+
+**Example Format (DO NOT INCLUDE THE OUTER CODE BLOCKS):**
+
+## [EXACT Step Title from Course Structure]
+
+[Brief introduction and explanation]
+
+[Code example(s) as needed]
+
+[Further explanation, hints, or subheadings as appropriate]
+
+### Assignment
+
+[Clear instructions for the learner, with example usage/output if helpful] 

@@ -1,0 +1,25 @@
+Design a concise, practical tutorial outline on {topic}.
+
+Requirements:
+
+- Keep the course minimal and focused, using only features necessary to teach the core topic.
+- Break the content into 3–5 sequential chapters, moving from basic to more advanced topics.
+- Each chapter must contain 3–6 concrete steps.
+- Each step must:
+  - Teach one specific, practical skill or concept only.
+  - Be hands-on, with a testable outcome or result.
+  - Depend on previous steps—the tutorial should progress logically.
+  - Have a clear, brief title that describes the goal of that step (e.g., "Adding Login Endpoint" rather than "Add a login endpoint").
+  - An ideal title is only 1-3 words long.
+  - Avoid imperative mood (e.g., prefer “Configuring JWT Bearer Auth” over “Configure JWT Bearer Auth”).
+
+Focus: Practical implementation > theory. Minimize explanation and maximize useful actions.
+Response Format: Return valid, properly indented YAML. Every title MUST end with a newline. Return only this structure—no explanation or text outside the YAML:
+
+title: Tutorial Title 
+chapters: 
+  - title: First Chapter 
+    steps: 
+    - title: First Practical Step 
+    - title: Second Practical Step 
+    - title: Third Practical Step 

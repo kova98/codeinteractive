@@ -1,0 +1,66 @@
+Create detailed content for all steps of the tutorial chapter 2.
+Base it on this course structure:
+
+title: .NET Message Buses Tutorial
+chapters:
+  - title: Getting Started with Message Buses
+    steps:
+      - title: Installing RabbitMQ Server
+      - title: Adding RabbitMQ NuGet Package
+      - title: Configuring the Bus in Startup.cs
+  - title: Publishing Messages
+    steps:
+      - title: Creating a Message Class
+      - title: Implementing a Message Publisher
+      - title: Sending a Message to a Queue
+  - title: Subscribing to Messages
+    steps:
+      - title: Defining a Consumer Class
+      - title: Setting Up the Consumer in Program.cs
+      - title: Handling Messages Asynchronously
+  - title: Advanced Topics and Patterns
+    steps:
+      - title: Implementing Message Routing
+      - title: Configuring Auto-Subscribe Attributes
+      - title: Adding Error Handling to Consumers
+  - title: Monitoring and Management
+    steps:
+      - title: Setting Up Exchange Types
+      - title: Implementing Dead Letter Exchanges
+      - title: Configuring Message Retries
+
+
+1. **Structure:**  
+   - Start with a clear, descriptive title as a top-level heading (e.g., `## Step Title`).
+   - Write a brief introduction explaining the concept or goal of the step.
+   - Use additional headings (like "Setup", "Hint", etc.) only if they help clarity—there is no fixed section structure.
+   - Include code examples inline as needed, using concise, practical language.
+   - End with an **Assignment** section, clearly marked with `### Assignment`, describing what the learner should do.
+   - If helpful, include example usage or expected output in code blocks.
+
+2. **Style and Best Practices:**  
+   - Keep content clear, concise, and focused on the learning objective.
+   - Only introduce new code or files when needed for the current step.
+   - Avoid unnecessary comments or boilerplate in code.
+   - Do not include solution code for the current step's challenge in the content.
+   - Use practical, example-driven explanations.
+
+3. **General:**  
+   - The format is flexible: only the step title and Assignment are required.
+   - All code examples should be minimal and directly runnable if possible.
+
+**Example Format:**
+
+```markdown
+## [Step Title]
+
+[Brief introduction and explanation]
+
+[Code example(s) as needed]
+
+[Further explanation, hints, or subheadings as appropriate]
+
+### Assignment
+
+[Clear instructions for the learner, with example usage/output if helpful]
+``` 
