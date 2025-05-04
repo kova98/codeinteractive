@@ -46,7 +46,7 @@ const features: Feature[] = [
   {
     title: 'Step-by-Step Guidance',
     description: 'Follow clear steps to complete each tutorial',
-    mediaUrl: '/steps.mp4', // Replace with your actual gif/video URL
+    mediaUrl: '/steps.mp4',
   },
 ];
 
@@ -59,7 +59,7 @@ const projects: Project[] = [
   },
   {
     title: 'File Upload Service',
-    description: 'Create a social media platform with feeds and profiles',
+    description: 'Build a service to upload and serve content',
     icon: <File className="w-8 h-8" />,
   },
   {
