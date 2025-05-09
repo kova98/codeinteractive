@@ -20,7 +20,7 @@ export function AuthForm({ mode, className, ...props }: AuthFormProps) {
   const [error, setError] = React.useState<string | null>(null);
   const router = useRouter();
 
-  const title = mode === 'sign-in' ? 'Sign In' : 'Sign Up';
+  const title = mode === 'sign-in' ? 'Sign In' : 'Ready to start your learning journey?';
   const buttonText = mode === 'sign-in' ? 'Sign In with Email' : 'Sign Up with Email';
   const altLink = mode === 'sign-in' 
     ? { text: "Don't have an account?", href: '/auth/sign-up', label: 'Sign up' }
@@ -57,10 +57,13 @@ export function AuthForm({ mode, className, ...props }: AuthFormProps) {
   }
 
   return (
-    <div className={cn('flex flex-col gap-6 w-96', className)} {...props}>
+    <div className={cn('flex flex-col gap-6 w-auto min-w-96', className)} {...props}>
       <Card>
         <CardHeader>
           <CardTitle className="text-2xl">{title}</CardTitle>
+          <CardDescription>
+            {mode === 'sign-in' ? 'Sign in to your account' : 'Sign up now to access all our courses.'}
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={onSubmit}>

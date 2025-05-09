@@ -44,7 +44,7 @@ export default function StartButton({ tutorialId }: StartButtonProps) {
 
     if (isAnon) {
       e.preventDefault();
-      router.push('/auth/sign-in?from=tutorials&tutorialId=' + tutorialId);
+      router.push('/auth/sign-up');
       return;
     }
 

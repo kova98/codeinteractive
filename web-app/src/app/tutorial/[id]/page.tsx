@@ -28,7 +28,7 @@ export default async function TutorialPage({ params }: PageProps) {
     // Require non anonymous account for all courses except demo
     if (data.user?.is_anonymous && params.id !== "demo") {
       // redirect
-      return redirect(`/auth/sign-in?redirect_to=/tutorials/${params.id}&from=course&courseId=${params.id}`);
+      return redirect(`/auth/sign-up`);
     }
 
     let username = getUsername(data.user);
