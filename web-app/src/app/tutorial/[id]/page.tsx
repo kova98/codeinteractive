@@ -5,7 +5,7 @@ import { createClient } from '@/utils/supabase/server';
 import { getApiUrl, initCourse, start } from '@/lib/api-provider';
 import { getUsername } from '@/lib/utils';
 import { PrismaClient } from '@prisma/client';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 
 interface PageProps {
   params: {
@@ -20,18 +20,30 @@ export default async function TutorialPage({ params }: PageProps) {
     // Get user data and setup
     const client = await createClient();
     const { data } = await client.auth.getUser();
-    const username = getUsername(data.user);
+
+    if (!data.user) {
+      return notFound()
+    }
+
+    // Require non anonymous account for all courses except demo
+    if (data.user?.is_anonymous && params.id !== "demo") {
+      // redirect
+      return redirect(`/auth/sign-in?redirect_to=/tutorials/${params.id}&from=course&courseId=${params.id}`);
+    }
+
+    let username = getUsername(data.user);
     const codeServerUrl = `${getApiUrl(username)}/?folder=/tmp/${username}/${params.id}`;
 
     // Initialize the course
     await start({ courseId: params.id, userId: username });
     await initCourse({ user: username, course: params.id });
+    
     // Fetch steps and chapters in parallel
     const [steps, chapters] = await Promise.all([
       prisma.tutorialStep.findMany({
         where: { tutorialId: params.id },
         orderBy: [{ chapter: 'asc' }, { part: 'asc' }],
-      }) as Promise<Step[]>,
+      }),
 
       prisma.tutorialChapter.findMany({
         where: { tutorialId: params.id },
@@ -51,7 +63,7 @@ export default async function TutorialPage({ params }: PageProps) {
     return (
       <TutorialRunner
         tutorial={params.id}
-        steps={steps}
+        steps={steps as Step[]}
         chapters={mappedChapters}
         user={username}
         userEmail={data.user?.email ?? ''}

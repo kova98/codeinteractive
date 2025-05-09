@@ -9,7 +9,7 @@ import { LoadingSpinner } from '@/components/loading-spinner';
 import { TestResultDisplay } from '@/components/tutorial-runner/test-result-display';
 import { Chapter, Step } from '@/lib/models';
 import { MarkdownRenderer } from '@/components/markdown-renderer';
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams, useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import Fireworks from 'react-canvas-confetti/dist/presets/fireworks';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
@@ -34,6 +34,7 @@ export default function TutorialRunner({
   codeServerUrl,
 }: TutorialRunnerProps) {
   const urlParams = useSearchParams();
+  const router = useRouter();
   const chapterNum = parseInt(urlParams.get('chapter') ?? '1');
   const partNum = parseInt(urlParams.get('part') ?? '1');
   const firstPart = (chapter: Chapter) => steps.find((x) => x.chapter === chapter.number && x.part === 1);
@@ -92,14 +93,14 @@ export default function TutorialRunner({
 
     const isLastChapter = chapter.number === chapters.length;
     if (isLastChapter) {
-      setNextButtonText('Finish');
+      setNextButtonText(tutorial === 'demo' ? 'Explore More Courses' : 'Finish');
       return;
     }
 
     const nextChapter = chapters.find((c) => c.number === chapter.number + 1);
     const nextChapterTitle = `Chapter ${nextChapter?.number}: ${nextChapter?.title}`;
     setNextButtonText(nextChapter ? nextChapterTitle : 'Next Chapter');
-  }, [step]);
+  }, [step, tutorial]);
 
   function lastOpenFile(startIndex: number): string {
     const previousParts = steps.slice(0, startIndex).reverse();
@@ -149,7 +150,7 @@ export default function TutorialRunner({
         toast({
           variant: 'destructive',
           title: 'Try again!',
-          description: [...new Set(result.errors ?? [])].join('\n'),
+          description: Array.from(new Set(result.errors ?? [])).join('\n'),
         });
       }
     } catch (err) {
@@ -174,6 +175,10 @@ export default function TutorialRunner({
     if (!nextStep) {
       const nextChapter = chapters.find((x) => x.number === chapter.number + 1);
       if (!nextChapter) {
+        if (tutorial === 'demo') {
+          router.push('/tutorials');
+          return;
+        }
         comingSoon();
         return;
       }

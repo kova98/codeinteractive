@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { createClient } from '@/utils/supabase/client';
 import posthog from 'posthog-js';
 import { NotifyDialog } from '@/components/notify-dialog';
+import { redirect, useRouter } from 'next/navigation';
 
 interface StartButtonProps {
   tutorialUrl: string;
@@ -17,6 +18,8 @@ export default function StartButton({ tutorialId }: StartButtonProps) {
   const [loading, setLoading] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [userEmail, setUserEmail] = useState<string | null>(null);
+  const [isAnon, setIsAnon] = useState(true);
+  const router = useRouter();
   let tutorialUrl = '/tutorial/' + tutorialId;
 
   useEffect(() => {
@@ -26,6 +29,7 @@ export default function StartButton({ tutorialId }: StartButtonProps) {
         data: { user },
       } = await supabase.auth.getUser();
       setUserEmail(user?.email ?? null);
+      setIsAnon(user?.is_anonymous ?? true);
     }
     loadUser();
   }, []);
@@ -37,6 +41,12 @@ export default function StartButton({ tutorialId }: StartButtonProps) {
       tutorialId,
       userEmail: userEmail,
     });
+
+    if (isAnon) {
+      e.preventDefault();
+      router.push('/auth/sign-in?from=tutorials&tutorialId=' + tutorialId);
+      return;
+    }
 
     if (!enabledCourses.includes(tutorialId)) {
       e.preventDefault();
