@@ -1,0 +1,50 @@
+repo: https://github.com/kova98/course-demo
+
+chapters:
+  - value: 1
+    label: Basic Calculator
+
+steps:
+  - id: 1
+    chapter: 1
+    part: 1
+    label: Basic Addition
+    canRun: true
+    openFile: Program.cs
+    checks:
+      - type: OutputContains
+        args: ["5 + 2"]
+        value: "7"
+        message: Your program should output 7 when given "5 + 2".
+      - type: OutputContains
+        args: ["5 + 10"]
+        value: "15"
+        message: Your program should output 15 when given "5 + 10".
+      - type: Builds
+        message: Make sure there are no errors. Run the program using 'dotnet run'.
+
+  - id: 2
+    chapter: 1
+    part: 2
+    label: Basic Operations
+    canRun: true
+    openFile: Program.cs
+    checks:
+      - type: FileContains
+        value: switch
+        file: Program.cs
+        message: Use a switch expression to handle different operations.
+      - type: OutputContains
+        args: ["4 * 3"]
+        value: "12"
+        message: Your program should handle multiplication.
+      - type: OutputContains
+        args: ["10 / 2"]
+        value: "5"
+        message: Your program should handle division.
+      - type: OutputContains
+        args: ["10 - 3"]
+        value: "7"
+        message: Your program should handle subtraction.
+      - type: Builds
+        message: Make sure there are no errors. Run the program using 'dotnet run'.
