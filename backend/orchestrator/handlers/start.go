@@ -32,11 +32,13 @@ type StartRequest struct {
 func (h *StartHandler) Handle(w http.ResponseWriter, r *http.Request) {
 	req := StartRequest{}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		h.l.Error("failed to decode request body", "error", err)
 		http.Error(w, "Invalid request body: "+err.Error(), http.StatusBadRequest)
 		return
 	}
 
 	if strings.Trim(req.UserId, " ") == "" {
+		h.l.Error("empty user ID")
 		http.Error(w, "Invalid user ID", http.StatusBadRequest)
 		return
 	}
@@ -45,14 +47,20 @@ func (h *StartHandler) Handle(w http.ResponseWriter, r *http.Request) {
 
 	if containerExists(user) {
 		if containerIsRunning(user) {
+			h.l.Info("container already running", "user", user)
 			return
 		}
+
+		h.l.Info("handling start request 6")
 
 		out, err := exec.Command("docker", "start", user).CombinedOutput()
 		if err != nil {
 			http.Error(w, "Failed to start container", http.StatusInternalServerError)
 			h.l.Error("failed to start container", "error", err, "output", out)
 		}
+
+		h.l.Info("container started", "user", user, "output", out)
+
 		return
 	}
 
@@ -81,6 +89,7 @@ func (h *StartHandler) Handle(w http.ResponseWriter, r *http.Request) {
 		DriverPort:     driverPort,
 	}
 
+	h.l.Info("container started", "user", user, "containerId", output, "codeServerPort", csPort, "driverPort", driverPort)
 	w.Write([]byte("Container started"))
 }
 
@@ -90,7 +99,11 @@ func (h *StartHandler) getFreePorts() (int, int) {
 }
 
 func containerIsRunning(name string) bool {
-	out, err := exec.Command("docker", "ps", "--filter", fmt.Sprintf("name=%s", name), "--filter", "status=running", "--format", "{{.ID}}").Output()
+	// Use ^/ and $ to match the full container name exactly (Docker prepends / to names internally)
+	pattern := fmt.Sprintf("^/%s$", name)
+	cmd := exec.Command("docker", "ps", "--no-trunc", "--filter", fmt.Sprintf("name=%s", pattern), "--filter", "status=running", "--format", "{{.ID}}")
+
+	out, err := cmd.Output()
 	return err == nil && strings.TrimSpace(string(out)) != ""
 }
 
