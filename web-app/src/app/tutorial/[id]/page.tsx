@@ -24,12 +24,10 @@ export default async function TutorialPage({ params }: PageProps) {
     if (!data.user) {
       return notFound()
     }
-    
-    if (params.id !== "demo") {
-      return <div className="text-center mt-10">
-        <h1 className="text-2xl font-bold mb-4">Currently unavailable</h1>
-        </div>;
-    }
+
+    return <div className="text-center mt-10">
+      <h1 className="text-2xl font-bold mb-4">Currently unavailable</h1>
+    </div>;
 
     // Require non anonymous account for all courses except demo
     if (data.user?.is_anonymous && params.id !== "demo") {
